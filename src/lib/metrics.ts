@@ -32,6 +32,11 @@ export const PRICE_FROM_CAP = 'Desde USD 997 al mes';
  *  datos, actualizaciones y mantenimiento"). "por proyecto": confirmado por Rik Landeros el 2026-11-13. */
 export const PRICES = {
   'software': 'desde USD 1,500 por proyecto',
+  // Licencia de GoHighLevel con Ingeniak y su promoción: Rik Landeros, 2026-11-30. La licencia cuesta 97 USD al mes. Es gratis
+  // al contratar un agente con Ingeniak, mientras el cliente pague el mantenimiento mensual. Solo la licencia: 47 USD al mes
+  // los primeros tres meses y después 97 USD. Los cargos por uso se pagan aparte. Sin fecha de vencimiento.
+  'ghl-licencia': 'USD 97 al mes',
+  'ghl-promo': 'USD 47 al mes',
 } as const;
 export type PriceId = keyof typeof PRICES;
 
@@ -69,7 +74,7 @@ export const METRICS_EN: Record<MetricId, { label: string; ctx: string; value?: 
 export const SOURCE_NOTE_EN = 'Ingeniak internal data, October 2026';
 export const PRICE_FROM_EN = 'from USD 997 per month';
 export const PRICE_FROM_CAP_EN = 'From USD 997 per month';
-export const PRICES_EN: Record<PriceId, string> = { 'software': 'from USD 1,500 per project' };
+export const PRICES_EN: Record<PriceId, string> = { 'software': 'from USD 1,500 per project', 'ghl-licencia': 'USD 97 per month', 'ghl-promo': 'USD 47 per month' };
 export const OFFERS_EN: Record<OfferId, string> = {
   'power-price': 'USD 297',
   'power-guarantee': "if you apply what we define and don't see benefits, we refund 100% of what you paid",

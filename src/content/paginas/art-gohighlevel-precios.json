@@ -5,7 +5,7 @@
   "autor": "Equipo de Ingeniak (redactado con IA)",
   "aprobadoPor": "Rik Landeros",
   "publicado": "2026-11-14",
-  "actualizado": "2026-11-14",
+  "actualizado": "2026-11-30",
   "articulo": {
     "categoria": "GoHighLevel",
     "about": [
@@ -48,7 +48,40 @@
       "_componente": "Prose (bloques) con CTA intermedio",
       "blocks": [
         "Si buscas GoHighLevel precios en México, la cifra del plan es lo de menos. Lo que define cuánto vas a pagar es cómo cobra HighLevel: una suscripción por cuenta, en dólares, más cargos por uso que cambian cada mes según tus SMS, correos, llamadas, mensajes de WhatsApp e IA. Y luego está lo que nunca aparece en la página de precios: la implementación y la capacitación.",
-        "En esta guía no copiamos montos, porque HighLevel los ajusta y cualquier número que pongamos aquí envejece rápido. Te explicamos la estructura completa, plan por plan y cargo por cargo, con la [página oficial de precios de HighLevel](https://www.gohighlevel.com/pricing) y su centro de ayuda consultados el 13 de noviembre de 2026, para que hagas la cuenta con tus propios números. Si todavía no sabes qué es la plataforma, empieza por nuestra guía de [qué es GoHighLevel y para qué sirve](/blog/gohighlevel-en-espanol/).",
+        {
+          "variant": "h2",
+          "id": "promocion-gohighlevel-ingeniak",
+          "text": "GoHighLevel gratis o en {{price:ghl-promo}} con Ingeniak",
+          "rail": "Promoción con Ingeniak"
+        },
+        "Con Ingeniak, la licencia de GoHighLevel cuesta {{price:ghl-licencia}}. Hay dos formas de pagar menos:",
+        {
+          "variant": "table",
+          "caption": "Promoción de la licencia de GoHighLevel con Ingeniak",
+          "head": [
+            "Opción",
+            "Qué pagas por la licencia",
+            "Hasta cuándo"
+          ],
+          "rows": [
+            [
+              "Contratas tu agente de IA con Ingeniak",
+              "Gratis",
+              "Mientras pagues el mantenimiento mensual de tu agente con Ingeniak"
+            ],
+            [
+              "Solo la licencia de GoHighLevel",
+              "{{price:ghl-promo}}",
+              "Los primeros tres meses; después, {{price:ghl-licencia}}"
+            ]
+          ]
+        },
+        {
+          "variant": "note",
+          "label": "Qué cubre la promoción",
+          "text": "Aplica a la licencia de GoHighLevel. Los cargos por uso, como WhatsApp, SMS, correo, llamadas e IA, se pagan aparte; más abajo explicamos cómo se calculan. Para pedirla, cotiza tu proyecto o escríbele a Kain por WhatsApp."
+        },
+        "En el resto de la guía no copiamos los montos de lista de HighLevel, porque los ajusta y cualquier número que pongamos aquí envejece rápido. Te explicamos la estructura completa, plan por plan y cargo por cargo, con la [página oficial de precios de HighLevel](https://www.gohighlevel.com/pricing) y su centro de ayuda consultados el 13 de noviembre de 2026, para que hagas la cuenta con tus propios números. Si todavía no sabes qué es la plataforma, empieza por nuestra guía de [qué es GoHighLevel y para qué sirve](/blog/gohighlevel-en-espanol/).",
         {
           "variant": "h2",
           "id": "cobra-gohighlevel-cuenta-no",

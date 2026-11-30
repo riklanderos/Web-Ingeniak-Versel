@@ -5,7 +5,7 @@
   "autor": "Equipo de Ingeniak (redactado con IA)",
   "aprobadoPor": "Rik Landeros",
   "publicado": "2026-11-14",
-  "actualizado": "2026-11-14",
+  "actualizado": "2026-11-30",
   "articulo": {
     "categoria": "Agentes de IA",
     "about": [
@@ -73,6 +73,46 @@
           "text": "Qué tienen en común los agentes de IA"
         },
         "Los agentes de IA combinan tres cosas: un modelo de lenguaje que entiende y redacta, herramientas que le permiten actuar (consultar una agenda, escribir en un CRM, crear una tarea) y reglas que delimitan qué puede hacer. WhatsApp es solo el canal. La misma lógica puede atender Instagram, el chat de tu sitio o el correo, pero en México y Latinoamérica la mayoría de las ventas empieza en WhatsApp.",
+        {
+          "variant": "h3",
+          "text": "Chatbot, agente de IA o persona: qué cambia"
+        },
+        {
+          "variant": "table",
+          "caption": "Chatbot de menú, agente de IA y persona de tu equipo",
+          "head": [
+            "",
+            "Chatbot de menú",
+            "Agente de IA",
+            "Persona de tu equipo"
+          ],
+          "rows": [
+            [
+              "Qué entiende",
+              "Las opciones que le programaste",
+              "Lo que el cliente escribe con sus propias palabras",
+              "Todo, con contexto"
+            ],
+            [
+              "Cuándo atiende",
+              "A cualquier hora",
+              "A cualquier hora",
+              "En su horario"
+            ],
+            [
+              "Qué hace con el lead",
+              "Lo deja donde termina el menú",
+              "Lo califica, lo registra en tu CRM y agenda la cita",
+              "Lo que alcance a capturar"
+            ],
+            [
+              "Cuándo conviene",
+              "Pocas preguntas, siempre las mismas",
+              "Mucho volumen y venta que empieza por chat",
+              "Casos delicados, negociación y cierre"
+            ]
+          ]
+        },
         {
           "variant": "h2",
           "id": "funciona-agente-ia-whatsapp",
@@ -265,6 +305,13 @@
             "**Dejarlo solo después del lanzamiento.** Revisa conversaciones cada semana, corrige respuestas y actualiza la base cuando cambien tus precios o servicios."
           ]
         },
+        {
+          "variant": "h2",
+          "id": "cuanto-cuesta-agente-ia-whatsapp",
+          "text": "¿Cuánto cuesta un agente de IA para WhatsApp?",
+          "rail": "Cuánto cuesta"
+        },
+        "No hay un precio único: depende de los canales que atiende, del volumen de conversaciones, de las integraciones con tu CRM y tu agenda y de los procesos que automatiza. En Ingeniak los proyectos empiezan {{price}}. El desglose completo, con los costos de terceros, está en [cuánto cuesta un agente de IA para WhatsApp en México](/blog/cuanto-cuesta-agente-ia-whatsapp-mexico/).",
         {
           "variant": "h2",
           "id": "donde-empezar-agente",
