@@ -1,0 +1,445 @@
+{
+  "pageId": "art-mejores-agentes",
+  "url": "/blog/mejores-agentes-ia-whatsapp-mexico/",
+  "estado": "borrador",
+  "autor": "Equipo de Ingeniak (redactado con IA)",
+  "aprobadoPor": null,
+  "publicado": "2026-12-01",
+  "actualizado": "2026-12-01",
+  "articulo": {
+    "categoria": "Agentes de IA",
+    "about": [
+      {
+        "type": "Service",
+        "name": "Agentes de IA para WhatsApp Business | Ingeniak",
+        "url": "/servicios/agentes-ia-whatsapp/"
+      }
+    ]
+  },
+  "pendientes": [
+    "APROBACIÓN (R1): estado \"borrador\". Solo una persona del cliente, con su nombre en aprobadoPor, puede pasar este artículo a \"aprobado\".",
+    "PREGUNTA AL CLIENTE · autoría (R8): mientras no se confirme autor por escrito, el crédito visible dice \"Equipo de Ingeniak\".",
+    "PLACA · portada y cierre usan placas compartidas por defecto (home-sistema-2-atender y cta-amanecer). Si el artículo pide placa propia, cambiarla en sitemap.json y aquí.",
+    "FAQ · B29, B30, B31, B32 entran al banco con validar: true: no se publican hasta que el cliente las apruebe.",
+    "PREGUNTA AL CLIENTE · competidores con nombre: el artículo nombra a Meta Business Agent, Kommo, GoHighLevel, respond.io y Leadsales, y describe lo que publica cada uno en su página oficial (consultadas el 2026-12-01). ¿Está bien nombrar a respond.io y a Leadsales, o prefieres hablar solo de «bandejas compartidas con IA» sin marcas?",
+    "PREGUNTA AL CLIENTE · fila de Ingeniak en la tabla: dice «{{Price}}, según el alcance; los mensajes los cobra Meta aparte» y «En tu CRM: Kommo o GoHighLevel». ¿Es correcto presentar a Kain así frente a las demás opciones, o hay que mencionar otro CRM o la promoción de la licencia de GoHighLevel?",
+    "PREGUNTA AL CLIENTE · el texto dice «si recibes pocos mensajes y casi todos preguntan lo mismo, un agente a la medida te queda grande, y te lo vamos a decir» y recomienda empezar por el agente de Meta o el del CRM en esos casos. ¿Lo apruebas tal cual?",
+    "DATO PENDIENTE · Leadsales: su página de precios muestra el agente de IA como «incluido» en los planes superiores y, a la vez, con cobro por volumen desde el segundo mes. El texto lo describe como «sin costo el primer mes y después se cobra según tu volumen». Revisar la redacción contra la página antes de publicar.",
+    "DATO PENDIENTE · GoHighLevel: que WhatsApp se activa como complemento sale del artículo ya publicado /blog/gohighlevel-whatsapp/ (fuentes del 2026-11-13); aquí solo se enlaza. La fuente 4 de este artículo cubre únicamente el cobro de la IA.",
+    "DATO PENDIENTE · volumen de búsqueda de «mejores agentes de ia para whatsapp» sin validar con herramienta de palabras clave (así lo indica la lista de temas).",
+    "PLACA · las dos escenas del cuerpo usan placas compartidas (gohighlevel-hero para Discovery Session y home-hero para Kain), como los artículos de costo y de chatbot.",
+    "CAMBIO DE TEXTO · el deck de la portada y la línea de las tres tarjetas de «Sigue explorando» son redacción propia de este borrador; revisar."
+  ],
+  "sections": {
+    "hero": {
+      "_componente": "ImageSection hero (placa compartida por defecto; ver pendientes)",
+      "eyebrow": "Agentes de IA",
+      "h1": {
+        "text": "Mejores agentes de IA para WhatsApp en México:",
+        "soft": "comparativa",
+        "lit": "agentes de IA"
+      },
+      "deck": "Seis opciones, cuatro tipos de agente y cinco criterios para elegir: cómo cobra cada una, a qué se conecta y cuándo te conviene.",
+      "byline": "Equipo de Ingeniak",
+      "jump": "Ir a la respuesta corta"
+    },
+    "respuesta": {
+      "_componente": "Intertitle + DefinitionBlock variant=answer",
+      "label": "Respuesta corta",
+      "heading": "La respuesta corta",
+      "text": "Los mejores agentes de IA para WhatsApp en México se dividen en cuatro tipos: el agente de Meta dentro de la app, los que viven en un CRM como Kommo o GoHighLevel, las bandejas con IA como respond.io o Leadsales y los agentes a la medida. El mejor es el que se conecta a tu CRM y tu agenda."
+    },
+    "indice": {
+      "label": "En este artículo"
+    },
+    "cuerpo": {
+      "_componente": "Prose (bloques) con CTA intermedio",
+      "blocks": [
+        {
+          "variant": "h2",
+          "id": "comparamos-no-hay-solo",
+          "text": "Qué comparamos y por qué no hay un solo «mejor»",
+          "rail": "Qué comparamos y por"
+        },
+        "Si buscas los mejores agentes de IA para WhatsApp vas a encontrar listas de diez herramientas, y casi todas las escribe una de las herramientas de la lista. Esta también la escribe una parte interesada: en Ingeniak diseñamos, implementamos y operamos agentes a la medida. Te lo decimos desde el principio para que leas todo lo demás con ese filtro.",
+        "Por eso no armamos un ranking del uno al diez. Agrupamos las opciones en cuatro tipos, porque la decisión real no es entre marcas, sino entre formas de trabajar: activar el agente que ya trae tu app, usar el que viene dentro de tu CRM, rentar una bandeja compartida con IA o mandar a hacer uno para tu operación.",
+        "Tomamos seis opciones que aparecen una y otra vez cuando una empresa mexicana compara: Meta Business Agent, Kommo, GoHighLevel, respond.io, Leadsales y un agente a la medida como los que construimos nosotros. De cada una revisamos su página oficial el 1 de diciembre de 2026. No copiamos sus precios, porque cambian y cualquier cifra que pongamos aquí envejece rápido: te explicamos cómo cobra cada una y te dejamos la fuente para que veas el monto vigente.",
+        "Si todavía no tienes clara la pieza, empieza por [qué es un agente de IA para WhatsApp y cómo funciona](/blog/que-es-agente-ia-whatsapp/). Aquí damos por hecho que ya sabes qué es y que estás eligiendo cuál.",
+        {
+          "variant": "h2",
+          "id": "cinco-criterios-comparar-agente",
+          "text": "Cinco criterios para comparar un agente de IA para WhatsApp",
+          "rail": "Cinco criterios para comparar"
+        },
+        "Las tablas de funciones se parecen todas: «IA incluida», «multicanal», «disponible a cualquier hora». Estos cinco criterios separan mejor una opción de otra, y son los que usamos en la comparativa.",
+        {
+          "variant": "ul",
+          "items": [
+            "**Conexión oficial.** El agente debe trabajar sobre la app de WhatsApp Business o sobre la plataforma oficial de Meta (la API). Una conexión por código QR o por WhatsApp Web no es la plataforma oficial y pone en riesgo el número con el que vendes.",
+            "**Dónde queda la conversación.** Si el chat no termina como un contacto en tu CRM, con su etapa y su historial, tu equipo no puede darle seguimiento. Pregunta si el agente escribe en el CRM que ya usas o solo en el suyo.",
+            "**Qué puede hacer además de contestar.** Responder preguntas es lo mínimo. Lo que mueve la venta es calificar, agendar en tu calendario real y avisar a la persona correcta.",
+            "**Cómo pasa la conversación a una persona.** Qué lo dispara, a quién le avisa y si entrega el resumen de lo que ya se habló.",
+            "**Cómo se cobra y quién lo ajusta.** Por usuario, por cuenta, por contactos activos o por consumo de IA. Y, sobre todo, quién revisa las conversaciones y corrige al agente cuando contesta mal: tú o un equipo."
+          ]
+        },
+        {
+          "variant": "cta-medio"
+        },
+        {
+          "variant": "h2",
+          "id": "comparativa-seis-opciones-lado",
+          "text": "Comparativa: seis opciones lado a lado",
+          "rail": "Comparativa: seis opciones lado"
+        },
+        "La tabla resume lo que publica cada proveedor en su página oficial. La columna de cobro describe la unidad, no el monto.",
+        {
+          "variant": "table",
+          "caption": "Seis opciones de agente de IA para WhatsApp en México",
+          "head": [
+            "Opción",
+            "Qué es",
+            "Cómo se cobra",
+            "Dónde queda la conversación",
+            "Quién lo configura",
+            "Cuándo conviene"
+          ],
+          "rows": [
+            [
+              "Meta Business Agent",
+              "El agente de IA de Meta, dentro de la app de WhatsApp Business",
+              "En la plataforma oficial, con una tarifa por tokens que cubre procesamiento y entrega",
+              "En la app; su página no describe una conexión con tu CRM",
+              "Tú, desde la app",
+              "Negocio pequeño, sin CRM, con preguntas de producto"
+            ],
+            [
+              "Kommo",
+              "CRM conversacional con agentes de IA",
+              "Por usuario al mes, con un mínimo de seis meses; la IA usa créditos por usuario",
+              "En el mismo CRM",
+              "Tú o un partner",
+              "Venta que se cierra dentro del chat"
+            ],
+            [
+              "GoHighLevel",
+              "Plataforma de CRM, embudos y calendarios con agente de conversación",
+              "Suscripción por cuenta; la IA, por uso o con un plan mensual por subcuenta; WhatsApp, como complemento",
+              "En el mismo CRM",
+              "Tú o una agencia",
+              "Venta con embudos, páginas y citas"
+            ],
+            [
+              "respond.io",
+              "Bandeja multicanal con agentes de IA",
+              "Por contactos activos al mes; la IA entra a partir del segundo plan",
+              "En su bandeja, con integraciones a otros CRM",
+              "Tú",
+              "Equipos que reparten muchos chats entre varias personas"
+            ],
+            [
+              "Leadsales",
+              "CRM de WhatsApp para equipos de ventas",
+              "Por plan, con usuarios incluidos; el agente de IA se cobra aparte según tu volumen",
+              "En su propio CRM",
+              "Tú",
+              "Equipo de ventas que hoy contesta desde un solo celular"
+            ],
+            [
+              "Agente a la medida (Kain, de Ingeniak)",
+              "Agente diseñado para tu proceso y operado por un equipo",
+              "{{Price}}, según el alcance; los mensajes los cobra Meta aparte",
+              "En tu CRM: Kommo o GoHighLevel",
+              "El equipo que lo implementa, contigo",
+              "Ventas o citas que dependen de WhatsApp, con equipo comercial"
+            ]
+          ],
+          "note": "Condiciones de terceros consultadas el 1 de diciembre de 2026 en sus páginas oficiales (fuentes 1 a 6). Cambian: revisa la versión vigente antes de decidir."
+        },
+        "Dos avisos para leerla bien. Primero, los mensajes de WhatsApp se pagan aparte casi siempre: Meta cobra por mensaje entregado según la categoría y el país, y desde octubre de 2026 también cobra las respuestas de servicio después de un bloque mensual gratuito por número.[^2] Segundo, ninguna fila incluye el trabajo de configurar el agente, que en las herramientas de autoservicio haces tú.",
+        {
+          "variant": "h2",
+          "id": "cuatro-tipos-agente-uno",
+          "text": "Los cuatro tipos de agente, uno por uno",
+          "rail": "Los cuatro tipos de"
+        },
+        {
+          "variant": "h3",
+          "text": "El agente de Meta en tu app: Meta Business Agent"
+        },
+        "Es el agente de IA de la propia Meta. Se activa desde las herramientas de la app de WhatsApp Business y aprende de tu página de Facebook, de tus chats anteriores, de tu sitio web y del catálogo o la lista de precios que le subas.[^1] Contesta preguntas sobre tu negocio, recomienda productos y le pide datos al cliente. Tú controlas cuatro cosas: qué sabe, cómo habla, a quién le responde y qué temas te pasa.[^1]",
+        "Su ventaja es que no hay nada que instalar. Sus límites: está disponible para empresas elegibles en algunos mercados, y su página de producto no describe una conexión con tu CRM ni con tu calendario.[^1] En la plataforma oficial (la API), Meta cobra sus mensajes con una tarifa por tokens que cubre el procesamiento y la entrega.[^2]",
+        "Lo comparamos a fondo con un agente a la medida en [agente de IA vs chatbot en WhatsApp](/blog/agente-ia-whatsapp-vs-chatbot/).",
+        {
+          "variant": "h3",
+          "text": "Agentes dentro de un CRM: Kommo y GoHighLevel"
+        },
+        "Aquí el agente es una función del CRM. La ventaja es obvia: la conversación ya vive donde tu equipo le da seguimiento, con su etapa y sus tareas.",
+        "Kommo cobra por usuario al mes, con un periodo mínimo de seis meses. WhatsApp está en todos sus planes, pero los agentes de IA empiezan en el plan intermedio, con un tope de agentes por plan y créditos mensuales de IA por usuario.[^3] Conviene cuando casi toda tu venta se cierra en el chat. El detalle está en [Kommo precios](/blog/kommo-precios/).",
+        "GoHighLevel cobra por cuenta, no por usuario. Su agente de conversación (Conversation AI) no viene incluido: se paga por uso, según los tokens que procesa, o con un plan mensual de IA por subcuenta.[^4] WhatsApp se activa como complemento, como explicamos en [GoHighLevel WhatsApp](/blog/gohighlevel-whatsapp/). Conviene cuando vendes con embudos, páginas y calendarios, además del chat.",
+        "En los dos casos el agente lo configuras tú, o alguien que lo haga por ti: las instrucciones, la base de conocimiento, las reglas de traspaso y las pruebas. La herramienta pone el motor; el guion de venta lo pone tu negocio.",
+        {
+          "variant": "h3",
+          "text": "Bandejas compartidas con IA: respond.io y Leadsales"
+        },
+        "Una bandeja compartida junta los chats de varios canales para que varias personas atiendan el mismo número. Los agentes de IA llegaron después, como una capa encima.",
+        "respond.io cobra según tus contactos activos al mes, es decir, las personas con las que hablaste en ese periodo. Sus agentes de IA están incluidos a partir del segundo plan, no en el de entrada, y las tarifas de WhatsApp no están incluidas en ninguna suscripción.[^5] Su fuerte son las integraciones: su página menciona HubSpot, Salesforce, Zapier, Make, n8n, calendarios y webhooks.[^5]",
+        "Leadsales es un CRM de WhatsApp hecho para equipos de ventas, con cobro en pesos o en dólares y un número de usuarios incluido en cada plan. Ojo con dos detalles de su página de precios: el plan básico no trabaja sobre la API oficial de WhatsApp, y su agente de IA no está incluido en ese plan. En los planes superiores, que sí usan la API oficial, el agente es sin costo el primer mes y después se cobra según tu volumen.[^6]",
+        "Estas opciones convienen cuando lo que te urge es ordenar a un equipo que hoy contesta desde un solo celular. Si ya tienes un CRM, revisa antes cómo se conectan con él, para no terminar con dos sistemas que guardan lo mismo.",
+        {
+          "variant": "h3",
+          "text": "Agente a la medida conectado a tu CRM"
+        },
+        "Aquí no rentas una función: alguien diseña el agente alrededor de tu proceso. Se escriben tus criterios de calificación, se arma la base de conocimiento con tus conversaciones reales, se conecta a tu CRM y a tu agenda, y un equipo lo mide y lo ajusta después del lanzamiento.",
+        "Es lo que hacemos en Ingeniak con Kain, nuestro agente de IA. Atiende WhatsApp, Instagram, Facebook Messenger, el chat de tu web y el correo, y lo conectamos sobre todo a Kommo, del que somos partner oficial, y a GoHighLevel. Implementar un sistema toma de 7 a 30 días, según el alcance, y los proyectos empiezan {{price}}.",
+        "No es para todos. Si recibes pocos mensajes y casi todos preguntan lo mismo, un agente a la medida te queda grande, y te lo vamos a decir.",
+        {
+          "variant": "h2",
+          "id": "te-conviene-segun-negocio",
+          "text": "Cuál te conviene según tu negocio",
+          "rail": "Cuál te conviene según"
+        },
+        "Más que elegir la mejor herramienta, elige la que encaja con cómo vendes hoy.",
+        {
+          "variant": "table",
+          "caption": "Qué opción encaja con cada caso",
+          "head": [
+            "Si tu caso es…",
+            "Empieza por…",
+            "Por qué"
+          ],
+          "rows": [
+            [
+              "Vendes desde la app de WhatsApp Business, sin CRM, y casi todo son preguntas de producto",
+              "Meta Business Agent, si está disponible para tu cuenta",
+              "No hay nada que instalar y aprende de lo que ya publicaste"
+            ],
+            [
+              "Ya usas Kommo o GoHighLevel",
+              "El agente de tu propio CRM",
+              "La conversación ya vive donde tu equipo le da seguimiento"
+            ],
+            [
+              "Varias personas contestan el mismo número y nadie sabe quién atendió a quién",
+              "Una bandeja compartida con IA",
+              "Primero ordena al equipo; el agente viene después"
+            ],
+            [
+              "Tus ventas o tus citas dependen de WhatsApp, tienes equipo comercial y nadie tiene tiempo de configurar ni de ajustar un agente",
+              "Un agente a la medida, operado por un equipo",
+              "Se diseña con tus reglas y alguien lo mide y lo corrige"
+            ]
+          ]
+        },
+        "Si no sabes en cuál caso estás, revisa tus últimas cincuenta conversaciones y cuenta cuántas necesitaron a una persona para cerrar. Si fueron pocas, empieza por lo más sencillo. Si fue la mayoría, lo que te falta no es una herramienta, sino un agente diseñado alrededor de tu proceso.",
+        {
+          "variant": "scene",
+          "id": "escena-discovery",
+          "plate": {
+            "id": "gohighlevel-hero",
+            "layout": "subject-right",
+            "mirror": false
+          },
+          "eyebrow": "Discovery Session",
+          "title": "¿No sabes cuál es tu caso? Lo vemos contigo",
+          "text": "En una Discovery Session, una llamada sin costo, mapeamos contigo cómo te llegan los clientes y sales con sugerencias concretas: qué tipo de agente te conviene y qué puede esperar.",
+          "links": [
+            {
+              "label": "Agendar mi Discovery Session",
+              "href": "/discovery/",
+              "cta": "discovery"
+            }
+          ]
+        },
+        {
+          "variant": "h2",
+          "id": "lo-ninguna-tabla-precios",
+          "text": "Lo que ninguna tabla de precios te dice",
+          "rail": "Lo que ninguna tabla"
+        },
+        "El precio del plan es la parte más fácil de comparar y la que menos explica lo que vas a pagar.",
+        {
+          "variant": "ul",
+          "items": [
+            "**Los mensajes de WhatsApp van aparte.** Los cobra Meta según la categoría y el país, contrates a quien contrates.[^2]",
+            "**El consumo de IA casi siempre tiene tope.** Créditos por usuario, respuestas por mes o tokens: pregunta qué pasa cuando te lo acabas.",
+            "**Alguien tiene que configurarlo.** Instrucciones, base de conocimiento, reglas de traspaso, plantillas y pruebas. En el autoservicio ese alguien eres tú.",
+            "**Alguien tiene que cuidarlo.** Un agente que nadie revisa contesta con los precios del mes pasado.",
+            "**Cambiar de herramienta cuesta.** Antes de firmar, pregunta cómo exportas tus contactos y tus conversaciones, y a nombre de quién queda el número."
+          ]
+        },
+        "El desglose completo, con los costos de terceros, está en [cuánto cuesta un agente de IA para WhatsApp en México](/blog/cuanto-cuesta-agente-ia-whatsapp-mexico/).",
+        {
+          "variant": "h2",
+          "id": "probar-agente-antes-contratarlo",
+          "text": "Cómo probar un agente antes de contratarlo",
+          "rail": "Cómo probar un agente"
+        },
+        "Una demostración con preguntas fáciles no te dice nada. Haz esta prueba con cualquier opción de la lista, incluida la nuestra.",
+        {
+          "variant": "ol",
+          "items": [
+            "**Escríbele como escriben tus clientes:** con faltas de ortografía, audios y dos preguntas en el mismo mensaje.",
+            "**Pregúntale algo que no sabe.** Un buen agente lo dice y pasa el caso; uno malo inventa.",
+            "**Pide hablar con una persona** y mira a quién le avisa y con qué contexto.",
+            "**Agenda una cita** y revisa que aparezca en el calendario real, no solo en el chat.",
+            "**Abre el CRM** y confirma que el contacto quedó registrado, con sus respuestas y su etapa."
+          ]
+        },
+        "Si quieres ver cómo responde un agente en una conversación real, escríbele a Kain desde tu propio WhatsApp y hazle esas cinco pruebas.",
+        {
+          "variant": "scene",
+          "id": "escena-kain",
+          "plate": {
+            "id": "home-hero",
+            "layout": "subject-right",
+            "mirror": false
+          },
+          "eyebrow": "Kain",
+          "title": "Haz la prueba con Kain",
+          "text": "Kain atiende el WhatsApp de Ingeniak. Escríbele como le escribirían tus clientes y mira cómo responde, qué pregunta y en qué momento te pasa con una persona.",
+          "links": [
+            {
+              "label": "Escríbele a Kain",
+              "cta": "whatsapp",
+              "waMessage": "Hola Kain, leí la comparativa de agentes de IA para WhatsApp y quiero ver cómo respondes."
+            }
+          ]
+        },
+        {
+          "variant": "h2",
+          "id": "donde-entra-ingeniak-esta",
+          "text": "Dónde entra Ingeniak en esta comparativa",
+          "rail": "Dónde entra Ingeniak en"
+        },
+        "No vendemos una plataforma: implementamos el sistema completo. Elegimos contigo el CRM, conectamos tu número a la plataforma oficial, diseñamos el agente con tus reglas y lo operamos junto con tu equipo. Lo hacemos con la experiencia de {{metric:sistemas|full}}.",
+        "Si después de leer esto crees que te basta con el agente de Meta o con el de tu CRM, empieza por ahí: es la decisión correcta para muchos negocios. Y si lo que necesitas es que cada conversación termine en una cita o en una venta registrada, conoce cómo trabajamos en nuestra página de [agentes de IA para WhatsApp](/servicios/agentes-ia-whatsapp/) o cotiza tu proyecto con tu proceso de venta en la mano."
+      ]
+    },
+    "cta-medio": {
+      "_componente": "EditorNote variant=cta (InlineCTA) dentro del cuerpo",
+      "label": "Siguiente paso",
+      "text": "¿Quieres ver un agente funcionando antes de comparar? Escríbele a Kain y cuéntale cómo te llegan tus clientes.",
+      "link": {
+        "label": "Agentes de IA para WhatsApp Business",
+        "href": "/servicios/agentes-ia-whatsapp/"
+      },
+      "ctaPrimary": {
+        "label": "Cotizar proyecto"
+      },
+      "ctaSecondary": {
+        "label": "Escríbele a Kain",
+        "waMessage": "Hola Kain, leí mejores agentes de IA para WhatsApp en México: comparativa y quiero ver cómo aplica a mi negocio."
+      }
+    },
+    "faq": {
+      "_componente": "FAQAccordion (banco src/data/faq.json)",
+      "eyebrow": "Preguntas frecuentes",
+      "h2": {
+        "text": "Lo que más nos preguntan"
+      },
+      "faqIds": [
+        "B29",
+        "B30",
+        "B31",
+        "B32"
+      ]
+    },
+    "autor": {
+      "_componente": "AuthorCard (Organization hasta confirmar autor, R8)",
+      "bio": "Lo escribe el equipo que diseña, implementa y opera agentes de IA, CRM y automatizaciones en Ingeniak."
+    },
+    "fuentes": {
+      "eyebrow": "Fuentes",
+      "h2": {
+        "text": "Fuentes y fecha de consulta"
+      },
+      "lede": "Los datos de terceros cambian; antes de decidir, revisa la versión vigente de cada fuente.",
+      "items": [
+        {
+          "title": "Meta Business Agent on WhatsApp",
+          "publisher": "WhatsApp Business (Meta)",
+          "href": "https://whatsappbusiness.com/products/business-app-ai-agent/",
+          "consultado": "2026-12-01",
+          "nota": "Se activa desde las herramientas de la app de WhatsApp Business; aprende de la página de Facebook, los chats anteriores, el sitio web y el catálogo o lista de precios; responde preguntas, recomienda productos y pide datos al cliente; controles de conocimiento, personalidad, audiencia y traspaso; disponible para empresas elegibles en algunos mercados; la página no describe conexión con CRM ni con calendario."
+        },
+        {
+          "title": "Pricing on the WhatsApp Business Platform",
+          "publisher": "Meta for Developers",
+          "href": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing",
+          "consultado": "2026-12-01",
+          "nota": "Cobro por mensaje entregado según categoría y país; desde el 1 de octubre de 2026 los mensajes de servicio se cobran después de un bloque mensual gratuito por número; los mensajes de Meta Business Agent se cobran con una tarifa por tokens que cubre procesamiento y entrega; las tarifas solo cambian el primer día de cada trimestre."
+        },
+        {
+          "title": "Pricing",
+          "publisher": "Kommo",
+          "href": "https://www.kommo.com/pricing/",
+          "consultado": "2026-12-01",
+          "nota": "Cobro por usuario al mes con periodo mínimo de seis meses; WhatsApp en todos los planes; agentes de IA a partir del plan intermedio, con tope de agentes por plan y créditos mensuales de IA por usuario."
+        },
+        {
+          "title": "AI Products Pricing",
+          "publisher": "Centro de ayuda de HighLevel",
+          "href": "https://help.gohighlevel.com/support/solutions/articles/155000006652-ai-product-pricing",
+          "consultado": "2026-12-01",
+          "nota": "Conversation AI no está incluido sin un plan AI Employee; se paga por uso según los tokens procesados o con un plan mensual por subcuenta."
+        },
+        {
+          "title": "Pricing",
+          "publisher": "respond.io",
+          "href": "https://respond.io/pricing",
+          "consultado": "2026-12-01",
+          "nota": "Cobro por contactos activos al mes; agentes de IA incluidos a partir del segundo plan; las tarifas de WhatsApp no están incluidas en ninguna suscripción; integraciones con HubSpot, Salesforce, Zapier, Make, n8n, calendarios y webhooks."
+        },
+        {
+          "title": "Precios",
+          "publisher": "Leadsales",
+          "href": "https://leadsales.io/precios/",
+          "consultado": "2026-12-01",
+          "nota": "Tres planes con usuarios incluidos; cobro en pesos mexicanos o en dólares; el plan básico no usa la API oficial de WhatsApp ni incluye el agente de IA; en los planes superiores, sobre la API oficial, el agente es sin costo el primer mes y después se cobra según el volumen."
+        }
+      ],
+      "internas": "Cifras de Ingeniak: {{source}}."
+    },
+    "relacionados": {
+      "eyebrow": "Sigue explorando",
+      "h2": {
+        "text": "Sigue explorando"
+      },
+      "items": [
+        {
+          "href": "/servicios/agentes-ia-whatsapp/",
+          "label": "Servicios",
+          "title": "Agentes de IA para WhatsApp Business",
+          "line": "Cómo implementamos un agente que responde, califica y agenda en tu WhatsApp, conectado a tu CRM."
+        },
+        {
+          "href": "/blog/cuanto-cuesta-agente-ia-whatsapp-mexico/",
+          "label": "Blog",
+          "title": "Cuánto cuesta un agente de IA para WhatsApp",
+          "line": "Qué mueve el precio, qué costos de terceros no se ven y cómo calcular si te conviene."
+        },
+        {
+          "href": "/kain/",
+          "label": "Empresa",
+          "title": "Conoce a Kain",
+          "line": "El agente de IA de Ingeniak: responde, agenda y confirma en tus canales, y registra todo en tu CRM."
+        }
+      ]
+    },
+    "cta-final": {
+      "_componente": "Dawn (cta-amanecer, placa compartida)",
+      "eyebrow": "Siguiente paso",
+      "h2": {
+        "text": "¿Comparamos con tu caso?",
+        "soft": "Te lo cotizamos con tus números."
+      },
+      "ctaPrimary": {
+        "label": "Cotizar proyecto"
+      },
+      "ctaSecondary": {
+        "label": "Escríbele a Kain",
+        "waMessage": "Hola Kain, leí mejores agentes de IA para WhatsApp en México: comparativa y quiero ver cómo aplica a mi negocio."
+      }
+    }
+  }
+}

@@ -15027,5 +15027,211 @@
     },
     "lang": "en",
     "alternate": "/casos/logistica-n8n/"
+  },
+  {
+    "id": "art-mejores-agentes",
+    "group": "Recursos",
+    "url": "/blog/mejores-agentes-ia-whatsapp-mexico/",
+    "canonical": "https://ingeniak.mx/blog/mejores-agentes-ia-whatsapp-mexico/",
+    "indexable": true,
+    "status": "nueva",
+    "template": "T-ARTICLE",
+    "purpose": "Intención comparativa · Buyer/etapa: dueño o director comercial de una pyme mexicana que ya decidió poner un agente de IA en su WhatsApp y está comparando opciones antes de contratar",
+    "primaryKeyword": "mejores agentes de ia para whatsapp",
+    "secondaryKeywords": [
+      "agente de ia para whatsapp méxico",
+      "comparativa de agentes de ia para whatsapp",
+      "mejor chatbot con ia para whatsapp",
+      "agente de ia para whatsapp business",
+      "alternativas a meta business agent"
+    ],
+    "title": "Mejores agentes de IA para WhatsApp en México: comparativa",
+    "titleLength": 58,
+    "metaDescription": "Compara los mejores agentes de IA para WhatsApp en México: Meta, Kommo, GoHighLevel, respond.io, Leadsales y a la medida. Elige según tu CRM.",
+    "metaLength": 141,
+    "h1": "Mejores agentes de IA para WhatsApp en México: comparativa",
+    "breadcrumbs": [
+      {
+        "name": "Inicio",
+        "url": "/"
+      },
+      {
+        "name": "Blog",
+        "url": "/blog/"
+      },
+      {
+        "name": "Mejores agentes de IA para WhatsApp",
+        "url": "/blog/mejores-agentes-ia-whatsapp-mexico/"
+      }
+    ],
+    "sections": [
+      {
+        "order": 1,
+        "id": "hero",
+        "name": "Portada",
+        "spec": "Breadcrumb + categoría + H1 + byline + fecha. Keyword: mejores agentes de ia para whatsapp.",
+        "cinematic": true,
+        "plate": {
+          "id": "home-sistema-2-atender",
+          "component": "ImageSection hero",
+          "layout": "subject-right",
+          "mirror": false,
+          "height": "hero",
+          "tone": "sol",
+          "mobile": "top",
+          "srcsetMax": 2752,
+          "priority": "P1"
+        }
+      },
+      {
+        "order": 2,
+        "id": "respuesta",
+        "name": "Respuesta corta",
+        "spec": "40–60 palabras citables que responden \"mejores agentes de ia para whatsapp\" en la primera oración.",
+        "cinematic": false
+      },
+      {
+        "order": 3,
+        "id": "indice",
+        "name": "Índice",
+        "spec": "Tabla de contenidos fija en escritorio, plegable en celular.",
+        "cinematic": false
+      },
+      {
+        "order": 4,
+        "id": "cuerpo",
+        "name": "Cuerpo (H2)",
+        "spec": "1) Qué comparamos y por qué no hay un solo «mejor» · 2) Cinco criterios para comparar un agente de IA para WhatsApp · 3) Comparativa: seis opciones lado a lado · 4) Los cuatro tipos de agente, uno por uno · 5) Cuál te conviene según tu negocio · 6) Lo que ninguna tabla de precios te dice · 7) Cómo probar un agente antes de contratarlo · 8) Dónde entra Ingeniak en esta comparativa",
+        "cinematic": false
+      },
+      {
+        "order": 5,
+        "id": "cta-medio",
+        "name": "CTA intermedio",
+        "spec": "Tarjeta a /servicios/agentes-ia-whatsapp/ + WhatsApp.",
+        "cinematic": false
+      },
+      {
+        "order": 6,
+        "id": "faq",
+        "name": "Preguntas frecuentes",
+        "spec": "Acordeón (B29, B30, B31, B32); texto idéntico al FAQPage del <head>.",
+        "cinematic": false
+      },
+      {
+        "order": 7,
+        "id": "autor",
+        "name": "Sobre el autor",
+        "spec": "Tarjeta de Equipo de Ingeniak hasta confirmar autor (R8).",
+        "cinematic": false
+      },
+      {
+        "order": 8,
+        "id": "fuentes",
+        "name": "Fuentes",
+        "spec": "6 fuente(s) con fecha de consulta; cifras de Ingeniak con nota \"datos internos\".",
+        "cinematic": false
+      },
+      {
+        "order": 9,
+        "id": "relacionados",
+        "name": "Sigue explorando",
+        "spec": "3 tarjetas: /servicios/agentes-ia-whatsapp/ · /blog/cuanto-cuesta-agente-ia-whatsapp-mexico/ · /kain/.",
+        "cinematic": false
+      },
+      {
+        "order": 10,
+        "id": "cta-final",
+        "name": "Cierre",
+        "spec": "Cierre cinematográfico compartido (cta-amanecer).",
+        "cinematic": true,
+        "plate": {
+          "id": "cta-amanecer",
+          "component": "Dawn",
+          "layout": "subject-left",
+          "mirror": true,
+          "height": "cta",
+          "tone": "sol",
+          "mobile": "top",
+          "srcsetMax": 1920,
+          "priority": "P1"
+        }
+      }
+    ],
+    "cinematicSections": [
+      "hero",
+      "cta-final"
+    ],
+    "primaryCta": {
+      "label": "Cotizar proyecto",
+      "href": "/contacto/#cotizar",
+      "action": "cotizar"
+    },
+    "secondaryCta": {
+      "label": "Escríbele a Kain",
+      "waMessage": "Hola Kain, leí mejores agentes de IA para WhatsApp en México: comparativa y quiero ver cómo aplica a mi negocio.",
+      "href": "https://wa.me/523321017799?text=Hola%20Kain%2C%20le%C3%AD%20mejores%20agentes%20de%20IA%20para%20WhatsApp%20en%20M%C3%A9xico%3A%20comparativa%20y%20quiero%20ver%20c%C3%B3mo%20aplica%20a%20mi%20negocio."
+    },
+    "internalLinks": [
+      "/servicios/agentes-ia-whatsapp/",
+      "/blog/cuanto-cuesta-agente-ia-whatsapp-mexico/",
+      "/kain/"
+    ],
+    "jsonLd": [
+      "BlogPosting (author Person, datePublished, dateModified)",
+      "BreadcrumbList",
+      "FAQPage"
+    ],
+    "faq": [
+      {
+        "id": "B29",
+        "q": "¿Cuál es el mejor agente de IA para WhatsApp en México?",
+        "a": "No hay uno solo. Si vendes desde la app y sin CRM, prueba Meta Business Agent. Si ya usas Kommo o GoHighLevel, empieza por el agente de tu CRM. Si tus ventas o tus citas dependen de WhatsApp y tienes equipo comercial, conviene un agente a la medida, conectado a tu CRM y a tu agenda.",
+        "estado": "por validar"
+      },
+      {
+        "id": "B30",
+        "q": "¿El agente de IA de Meta es suficiente para mi negocio?",
+        "a": "Puede serlo si tu negocio es pequeño, vendes desde la app de WhatsApp Business y casi todo son preguntas de producto. Meta Business Agent aprende de tu página, tus chats, tu sitio y tu catálogo. Se queda corto cuando necesitas que cada conversación quede registrada en tu CRM y termine en una cita agendada.",
+        "estado": "por validar"
+      },
+      {
+        "id": "B31",
+        "q": "¿Qué conviene más: el agente de mi CRM o un agente a la medida?",
+        "a": "El agente de tu CRM conviene si tienes a alguien que lo configure y lo revise cada semana: instrucciones, base de conocimiento y reglas de traspaso. Un agente a la medida conviene cuando nadie en tu equipo tiene ese tiempo, o cuando tu proceso de venta tiene reglas que una configuración estándar no cubre.",
+        "estado": "por validar"
+      },
+      {
+        "id": "B32",
+        "q": "¿El precio de estas herramientas incluye los mensajes de WhatsApp?",
+        "a": "Casi nunca. En la plataforma oficial de WhatsApp Business, Meta cobra por mensaje entregado según su categoría y el país del destinatario, y ese cargo va aparte de la suscripción de la herramienta. Antes de comparar planes, revisa la página oficial de precios de Meta y estima cuántos mensajes envías al mes.",
+        "estado": "por validar"
+      }
+    ],
+    "sitemap": {
+      "priority": 0.6,
+      "changefreq": "monthly"
+    },
+    "author": "Equipo de Ingeniak",
+    "wordCount": 1820,
+    "outline": [
+      "Qué comparamos y por qué no hay un solo «mejor»",
+      "Cinco criterios para comparar un agente de IA para WhatsApp",
+      "Comparativa: seis opciones lado a lado",
+      "Los cuatro tipos de agente, uno por uno",
+      "Cuál te conviene según tu negocio",
+      "Lo que ninguna tabla de precios te dice",
+      "Cómo probar un agente antes de contratarlo",
+      "Dónde entra Ingeniak en esta comparativa"
+    ],
+    "sources": "Meta Business Agent on WhatsApp · Pricing on the WhatsApp Business Platform · Pricing · AI Products Pricing · Pricing · Precios",
+    "notes": "POR QUÉ: en Google México las comparativas con tabla ocupan los primeros lugares de «mejores agentes de ia para whatsapp» y de «agente de ia para whatsapp»; Ingeniak aparece con un artículo de definición. Esta pieza toma la intención de comparar antes de comprar. NO PISA: /blog/que-es-agente-ia-whatsapp/ (definición), /blog/agente-ia-whatsapp-vs-chatbot/ (chatbot y Meta Business Agent a detalle) ni /blog/cuanto-cuesta-agente-ia-whatsapp-mexico/ (costos); los tres se enlazan. ÁNGULO: comparar por tipo de opción, sin ranking numerado, diciendo que Ingeniak es parte interesada. DATOS DE TERCEROS: consultados el 2026-12-01 en la página oficial de cada proveedor, sin copiar montos. Cifras propias: solo {{price}} y {{metric:sistemas|full}}; el plazo «de 7 a 30 días, según el alcance» es el confirmado por el cliente el 2026-10-19.",
+    "folio": "514",
+    "copy": {
+      "status": "borrador",
+      "minWords": 1200,
+      "owner": "Equipo SEO (brief) + agente (redacción)",
+      "note": "Generado por scripts/blog-nuevo.mjs desde materiales/briefs/2026-12-01-mejores-agentes-ia-whatsapp-mexico.md el 2026-12-01. No se publica hasta estado \"aprobado\" (R1)."
+    }
   }
 ]

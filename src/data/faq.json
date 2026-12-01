@@ -1203,5 +1203,53 @@
     "categoria": "Agentes de IA",
     "validar": false,
     "editada": false
+  },
+  {
+    "id": "B29",
+    "q": "¿Cuál es el mejor agente de IA para WhatsApp en México?",
+    "a": "No hay uno solo. Si vendes desde la app y sin CRM, prueba Meta Business Agent. Si ya usas Kommo o GoHighLevel, empieza por el agente de tu CRM. Si tus ventas o tus citas dependen de WhatsApp y tienes equipo comercial, conviene un agente a la medida, conectado a tu CRM y a tu agenda.",
+    "short": "No hay uno solo.",
+    "pages": [
+      "/blog/mejores-agentes-ia-whatsapp-mexico/"
+    ],
+    "categoria": "Agentes de IA",
+    "validar": true,
+    "editada": false
+  },
+  {
+    "id": "B30",
+    "q": "¿El agente de IA de Meta es suficiente para mi negocio?",
+    "a": "Puede serlo si tu negocio es pequeño, vendes desde la app de WhatsApp Business y casi todo son preguntas de producto. Meta Business Agent aprende de tu página, tus chats, tu sitio y tu catálogo. Se queda corto cuando necesitas que cada conversación quede registrada en tu CRM y termine en una cita agendada.",
+    "short": "Puede serlo si tu negocio es pequeño, vendes desde la app de WhatsApp Business y casi todo son preguntas de producto.",
+    "pages": [
+      "/blog/mejores-agentes-ia-whatsapp-mexico/"
+    ],
+    "categoria": "Agentes de IA",
+    "validar": true,
+    "editada": false
+  },
+  {
+    "id": "B31",
+    "q": "¿Qué conviene más: el agente de mi CRM o un agente a la medida?",
+    "a": "El agente de tu CRM conviene si tienes a alguien que lo configure y lo revise cada semana: instrucciones, base de conocimiento y reglas de traspaso. Un agente a la medida conviene cuando nadie en tu equipo tiene ese tiempo, o cuando tu proceso de venta tiene reglas que una configuración estándar no cubre.",
+    "short": "El agente de tu CRM conviene si tienes a alguien que lo configure y lo revise cada semana: instrucciones, base de conocimiento…",
+    "pages": [
+      "/blog/mejores-agentes-ia-whatsapp-mexico/"
+    ],
+    "categoria": "Agentes de IA",
+    "validar": true,
+    "editada": false
+  },
+  {
+    "id": "B32",
+    "q": "¿El precio de estas herramientas incluye los mensajes de WhatsApp?",
+    "a": "Casi nunca. En la plataforma oficial de WhatsApp Business, Meta cobra por mensaje entregado según su categoría y el país del destinatario, y ese cargo va aparte de la suscripción de la herramienta. Antes de comparar planes, revisa la página oficial de precios de Meta y estima cuántos mensajes envías al mes.",
+    "short": "Casi nunca.",
+    "pages": [
+      "/blog/mejores-agentes-ia-whatsapp-mexico/"
+    ],
+    "categoria": "Agentes de IA",
+    "validar": true,
+    "editada": false
   }
 ]
