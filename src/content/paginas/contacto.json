@@ -9,7 +9,7 @@
   "pendientes": [
     "RESUELTO 2026-11-11 · aprobación R1 por escrito en el chat de construcción · aprobado por Rik Landeros.",
     "PREGUNTA AL CLIENTE · Tiempo de respuesta esperado por ruta (Cotizar proyecto, WhatsApp, correo). D lo pedía en la tabla de rutas [VALIDAR]; la página no promete tiempos hasta confirmarlos (tampoco el formulario de cotización).",
-    "PREGUNTA AL CLIENTE · Horario de la oficina (D proponía L–V 09:00–18:00 [VALIDAR]) y si se recibe a visitas sin cita. La página pide escribir antes para coordinar la visita y no publica horario.",
+    "RESUELTO 2026-11-30 · cliente en chat · horario: lunes a viernes de 9:00 a 19:00 y sábados de 10:00 a 15:00 (ficha de datos de contacto y JSON-LD). Sigue sin confirmarse si se recibe a visitas sin cita: la página pide escribir antes.",
     "PREGUNTA AL CLIENTE · ¿El +52 33 2101 7799 recibe llamadas de voz, además de WhatsApp? La ficha lo lista como 'Teléfono y WhatsApp' (igual que /agentes-ia-guadalajara/); D advierte que el Sales Brief usa otro número (+52 33 2101 2962): se publica solo el del sitio.",
     "PREGUNTA AL CLIENTE · ¿Confirmas que en ese WhatsApp contesta Kain y que pasa la conversación a una persona del equipo cuando hace falta? La portada simula ese primer mensaje (SIMULACIÓN) y la tabla de rutas lo dice.",
     "RESUELTO 2026-10-20 · pedido del cliente ('Todos los CTA deberán ser para Cotizar proyecto… formulario que brinque como pop up… los datos se llevan a Kommo CRM') · Formulario de contacto: en lugar del webform de Kommo, el formulario de cotización del sitio (modal de 3 pasos → Kommo). La sección 'formulario' pasa a 'cotizar' (#cotizar) y ya se publica.",
@@ -157,7 +157,7 @@
       "address": "Av. Punto Sur 312",
       "addressLine": "Tlajomulco de Zúñiga, Jalisco 45640, México",
       "mapsLabel": "Abrir en Google Maps",
-      "mapsHref": "https://www.google.com/maps/search/?api=1&query=Av.+Punto+Sur+312%2C+Tlajomulco+de+Z%C3%BA%C3%B1iga%2C+Jalisco+45640",
+      "mapsHref": "https://www.google.com/maps?cid=13704755207610741309",
       "visit": "Si quieres visitarnos, escríbenos antes para coordinar la cita.",
       "napLabel": "Datos de contacto",
       "nap": [
@@ -172,6 +172,10 @@
         {
           "term": "Teléfono y WhatsApp",
           "value": "+52 33 2101 7799"
+        },
+        {
+          "term": "Horario",
+          "value": "Lunes a viernes, de 9:00 a 19:00 · Sábados, de 10:00 a 15:00"
         },
         {
           "term": "Correo",

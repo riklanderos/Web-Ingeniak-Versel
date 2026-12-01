@@ -158,7 +158,7 @@
       "address": "Av. Punto Sur 312",
       "addressLine": "Tlajomulco de Zúñiga, Jalisco 45640, Mexico",
       "mapsLabel": "Open in Google Maps",
-      "mapsHref": "https://www.google.com/maps/search/?api=1&query=Av.+Punto+Sur+312%2C+Tlajomulco+de+Z%C3%BA%C3%B1iga%2C+Jalisco+45640",
+      "mapsHref": "https://www.google.com/maps?cid=13704755207610741309",
       "visit": "If you'd like to visit, message us first so we can set up a time.",
       "napLabel": "Contact details",
       "nap": [
@@ -173,6 +173,10 @@
         {
           "term": "Phone and WhatsApp",
           "value": "+52 33 2101 7799"
+        },
+        {
+          "term": "Hours",
+          "value": "Monday to Friday, 9:00 a.m. to 7:00 p.m. · Saturday, 10:00 a.m. to 3:00 p.m."
         },
         {
           "term": "Email",

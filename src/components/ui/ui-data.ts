@@ -260,7 +260,7 @@ export const VKTOR = byLang([
  *  misma altura (Credits variant="team"). Con la sesión de R6 basta con reemplazar las fotos y ajustar estos tres números. */
 export type TeamCrop = { fx: number; ey: number; hw: number };
 export type TeamMember = { slug: string; name: string; role: string; photo: string; linkedin?: string; crop?: TeamCrop };
-/** Equipo de 6 (ESPEC §5.1 ESC 11). Las fotos actuales traen la placa del nombre impresa: Credits/AuthorCard las recortan. */
+/** Equipo de 7 (ESPEC §5.1 ESC 11; Berenice Galarza se sumó el 2026-11-30). Las fotos actuales traen la placa del nombre impresa: Credits/AuthorCard las recortan. */
 const TEAM_ES: TeamMember[] = [
   { slug: 'rik-landeros', name: 'Rik Landeros', role: 'Director de Estrategia Comercial', photo: '/img/equipo/rik-landeros.webp', crop: { fx: 0.535, ey: 0.3, hw: 0.2 } },
   { slug: 'alonso-vega', name: 'Alonso Vega', role: 'Arquitecto de IA y Automatización', photo: '/img/equipo/alonso-vega.webp', crop: { fx: 0.47, ey: 0.39, hw: 0.175 } },
@@ -268,10 +268,12 @@ const TEAM_ES: TeamMember[] = [
   { slug: 'richard-vela', name: 'Richard Vela', role: 'Medios de Performance', photo: '/img/equipo/richard-vela.webp', crop: { fx: 0.5, ey: 0.355, hw: 0.23 } },
   { slug: 'barb-mendoza', name: 'Barb Mendoza', role: 'Project Manager', photo: '/img/equipo/barb-mendoza.webp', crop: { fx: 0.5, ey: 0.37, hw: 0.3 } },
   { slug: 'marcos-gonzalez', name: 'Marcos González', role: 'Líder Comercial', photo: '/img/equipo/marcos-gonzalez.webp', crop: { fx: 0.5, ey: 0.33, hw: 0.165 } },
+  { slug: 'berenice-galarza', name: 'Berenice Galarza', role: 'Agente Comercial', photo: '/img/equipo/berenice-galarza.webp', crop: { fx: 0.505, ey: 0.36, hw: 0.27 } },
 ];
 const ROLE_EN: Record<string, string> = {
   'rik-landeros': 'Director of Sales Strategy', 'alonso-vega': 'AI & Automation Architect', 'cesar-ovalle': 'Creative Director',
   'richard-vela': 'Performance Media', 'barb-mendoza': 'Project Manager', 'marcos-gonzalez': 'Sales Lead',
+  'berenice-galarza': 'Sales Representative',
 };
 export const TEAM: TeamMember[] = byLang(TEAM_ES, TEAM_ES.map((m) => ({ ...m, role: ROLE_EN[m.slug] ?? m.role })));
 

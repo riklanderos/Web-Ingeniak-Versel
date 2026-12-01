@@ -8,6 +8,9 @@
 //   indice        TOC: fijo a la izquierda en escritorio (≥ 1024 px, se retira sobre escenas a sangre), plegable en móvil
 //   cuerpo        Prose por bloques (h2/h3, párrafos, listas, tablas, notas, pasos, calculadora) + escenas a sangre
 //                 (ImageSection mid dentro del artículo) + CTA intermedio en la posición que marque el copy
+//                 · video (2026-11-30): bloque {variant:'video', youtube, title, description, poster, length, duration,
+//                   uploadDate, caption?}. Se pinta el cartel propio (poster) como enlace a YouTube; con JS, al pulsarlo
+//                   se carga el reproductor en la página (dominio sin cookies). Emite un VideoObject en el JSON-LD.
 //                 · escena con CTA (cambio 2026-11-14, petición del cliente): un enlace de la escena con `cta`
 //                   ('discovery' | 'power-session' | 'whatsapp') se pinta como botón de cristal (.btn--ghost: el azul
 //                   sigue siendo solo «Cotizar proyecto», F15). Los dos primeros llevan a la landing abierta
@@ -296,6 +299,20 @@ const articleExtra = [{
   isAccessibleForFree: true,
   ...(fuentes.length ? { citation: fuentes.map((f) => ({ '@type': 'CreativeWork', name: f.title, url: f.href, publisher: { '@type': 'Organization', name: f.publisher } })) } : {}),
 }];
+/* Videos del cuerpo → VideoObject (uno por bloque `video`; el primero lleva el @id #video) */
+const videoLd = blocks.filter((b) => b?.variant === 'video' && b.youtube).map((b, i) => ({
+  '@type': 'VideoObject',
+  '@id': `${pageUrl}#video${i ? `-${i + 1}` : ''}`,
+  name: b.title,
+  description: b.description ?? b.title,
+  thumbnailUrl: [`${SITE.url}${b.poster}`],
+  uploadDate: `${b.uploadDate}T12:00:00-06:00`,
+  ...(b.duration ? { duration: b.duration } : {}),
+  embedUrl: `https://www.youtube.com/embed/${b.youtube}`,
+  contentUrl: `https://www.youtube.com/watch?v=${b.youtube}`,
+  inLanguage: 'es-MX',
+  isPartOf: { '@id': `${pageUrl}#article` },
+}));
 const dates = { datePublished: publicado, dateModified: actualizado };
 const H = (h: any) => h ?? { text: '' };
 ---
@@ -305,7 +322,7 @@ const H = (h: any) => h ?? { text: '' };
   lcpSrcsetMax={heroMax}
   rail={false}
   articleAbout={about.length ? about : undefined}
-  jsonLd={articleExtra}
+  jsonLd={[...articleExtra, ...videoLd]}
   {...dates}
   bodyClass="t-art"
 >
@@ -466,6 +483,18 @@ const H = (h: any) => h ?? { text: '' };
                       <p class="art-note__t" set:html={inl(b.text)} />
                     </aside>
                   );
+                  case 'video': return b.youtube ? (
+                    <figure class="art-video">
+                      <a class="art-video__frame" href={`https://www.youtube.com/watch?v=${b.youtube}`} target="_blank" rel="noopener"
+                        data-art-video={b.youtube} data-video-title={b.title} aria-label={`Reproducir el video: ${b.title}`}>
+                        <img src={b.poster} alt="" width="1280" height="720" loading="lazy" decoding="async" />
+                        <span class="art-video__meta t-label" data-allow-number>
+                          <span class="art-video__play" aria-hidden="true"><Icon name="play" size={14} /></span>{b.label ?? 'Ver el video'}{b.length ? ` · ${b.length}` : ''}
+                        </span>
+                      </a>
+                      {b.caption && <figcaption class="t-micro art-video__cap" set:html={inl(b.caption)} />}
+                    </figure>
+                  ) : null;
                   case 'table': return (
                     <figure class="art-table">
                       <table>
@@ -658,6 +687,23 @@ const H = (h: any) => h ?? { text: '' };
   const read = document.querySelector<HTMLElement>('[data-art-read]');
   const bar = document.querySelector<HTMLElement>('[data-art-progress]');
   const toc = document.querySelector<HTMLElement>('[data-art-toc]');
+
+  /* Video: el cartel es un enlace a YouTube. Con JS, al pulsarlo se carga el reproductor aquí mismo (nada de YouTube antes) */
+  document.querySelectorAll<HTMLAnchorElement>('[data-art-video]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      const f = document.createElement('iframe');
+      f.className = 'art-video__frame';
+      f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.artVideo}?autoplay=1&rel=0`;
+      f.title = a.dataset.videoTitle ?? 'Video';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      a.replaceWith(f);
+      f.focus();
+    });
+  });
 
   /* Barra de lectura de 2 px bajo el encabezado: avance desde la respuesta corta hasta el final de las fuentes */
   if (read && bar) {

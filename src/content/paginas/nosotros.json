@@ -5,22 +5,23 @@
   "estado": "aprobado",
   "autor": "Equipo de Ingeniak (redactado con IA)",
   "aprobadoPor": "Rik Landeros",
-  "actualizado": "2026-10-22",
+  "actualizado": "2026-11-30",
   "pendientes": [
     "RESUELTO 2026-11-11 · aprobación R1 por escrito en el chat de construcción · aprobado por Rik Landeros.",
     "PREGUNTA AL CLIENTE · portada (ESPEC §12.2 R6): sin la sesión de fotos del equipo, la portada usa la escena de Kain sobre Guadalajara (nosotros-manifiesto) y el equipo vive en la sección 'El equipo' con sus fotos reales. ¿Fecha de la sesión de fotos? Y mientras tanto: ¿una persona de Ingeniak aprueba por escrito la composición cta-equipo (los retratos actuales sobre el horizonte del amanecer) como 'no se ve collage' para usarla de portada?",
     "PREGUNTA AL CLIENTE · cargos y líneas del equipo (cada persona confirma el suyo): Rik Landeros (Director de Estrategia Comercial), Barb Mendoza (Project Manager; sustituye a Andy Pizano por indicación del cliente 2026-10-21), Alonso Vega (Arquitecto de IA y Automatización), César Ovalle (Director Creativo), Richard Vela (Medios de Performance), Marcos González (Líder Comercial). Rik, Barb y Alonso van al centro de la línea de retratos del inicio. El texto no dice cuántas personas son (RESPUESTAS-CLIENTE 2026-10-19 #7).",
-    "PREGUNTA AL CLIENTE · LinkedIn de cada persona (equipo.credits[].linkedin y sameAs del JSON-LD). Hoy no se publica ninguno.",
+    "RESUELTO 2026-11-30 · cliente en chat · LinkedIn publicados: Rik Landeros, Barb Mendoza y Berenice Galarza (equipo.credits[].linkedin y sameAs de su Person). Alonso Vega, César Ovalle, Richard Vela y Marcos González no tienen LinkedIn.",
     "PREGUNTA AL CLIENTE · razón social ('Ingeniak Technology, LLC' en el aviso de privacidad actual, 'Radik Soluciones' en la ficha del sitio actual). No se imprime en la ficha ni en el JSON-LD (legalName) hasta confirmarla por escrito.",
     "PREGUNTA AL CLIENTE · 'Cómo empezamos' (historia): año de fundación, origen e hitos. La sección existe con _omitir y no se publica (el sitio actual dice 'fundada en 2022' sin confirmar).",
     "PREGUNTA AL CLIENTE · valores.items[3] 'estratega asignado y acceso directo al equipo después del lanzamiento' (del sitio actual y de D): ¿sigue siendo así para todos los clientes?",
-    "PREGUNTA AL CLIENTE · horario de la oficina: no se publica (v1 usaba L–V 09:00–18:00 sin confirmar).",
+    "RESUELTO 2026-11-30 · cliente en chat · horario: lunes a viernes de 9:00 a 19:00 y sábados de 10:00 a 15:00 (SITE.hours; va en el JSON-LD del negocio local y en las fichas de Guadalajara y Contacto).",
     "CAMBIO DE TEXTO · manifiesto: sin 'sistema de dominación comercial' ni 'automáticamente' (RESPUESTAS-CLIENTE #5 y #6). Ahora: 'El marketing es una pieza. Nosotros construimos el sistema completo.' + 'lo operamos con IA y con nuestro equipo' + la firma aprobada (#20) 'Construimos empresarios libres, no héroes cansados.'",
     "CAMBIO DE TEXTO · presencia: sin mapa con pines (ESPEC §5.9): los países van tipográficos y salen de metrics.ts. Los sectores son las ocho industrias del sitio (el sitio actual lista seis 'estratégicos': salud, belleza, nutrición, finanzas, inmobiliario e industrial). ¿De acuerdo con la lista de ocho?",
     "CAMBIO DE TEXTO · ficha.lede dice que los datos son los mismos del pie de página y del marcado que leen los buscadores (no menciona Google Business Profile porque no está confirmado que exista).",
-    "DATO PENDIENTE · Person ×6 en el JSON-LD: nombre, cargo (el de esta página), foto y worksFor; sin sameAs hasta tener los LinkedIn.",
+    "DATO PENDIENTE · Person ×7 en el JSON-LD: nombre, cargo (el de esta página), foto y worksFor; sameAs solo en quien tiene LinkedIn.",
     "CAMBIO DE TEXTO (2026-10-20) · CTA «Cotizar proyecto»: portada y cierre pasan a 'Cotizar proyecto' y sale la microcopia de 30 minutos. Ficha 'Primer paso': 'Discovery Session: 30 min · 1:1 · Google Meet · sin costo' → 'Cotizar proyecto · te contactamos por WhatsApp y correo' (el componente enlaza 'Cotizar proyecto'). Cierre: eyebrow 'El primer paso no cuesta nada' → 'El primer paso'; H2 'Conócenos en 30 minutos, con tu operación sobre la mesa.' → 'Conozcámonos con tu proyecto y tu operación sobre la mesa.'.",
-    "RESUELTO 2026-10-22 · cliente en chat · partners: Ingeniak es partner de Kommo (LATAM), GoHighLevel, Google y Meta. #alianzas y la ficha dejan de decir \"única alianza oficial\"; la franja PartnerBadges muestra los cuatro logos (también en el pie y en el inicio #stack)."
+    "RESUELTO 2026-10-22 · cliente en chat · partners: Ingeniak es partner de Kommo (LATAM), GoHighLevel, Google y Meta. #alianzas y la ficha dejan de decir \"única alianza oficial\"; la franja PartnerBadges muestra los cuatro logos (también en el pie y en el inicio #stack).",
+    "RESUELTO 2026-11-30 · cliente en chat · se suma Berenice Galarza (Agente Comercial; \"Prospección y propuestas comerciales\") con su foto y su LinkedIn."
   ],
   "sections": {
     "hero": {
@@ -174,13 +175,15 @@
           "slug": "rik-landeros",
           "role": "Director de Estrategia Comercial",
           "name": "Rik Landeros",
-          "line": "Construye el sistema comercial completo: oferta, embudo, CRM y métricas claras de crecimiento. Conecta tu objetivo de negocio con la tecnología correcta para escalar."
+          "line": "Construye el sistema comercial completo: oferta, embudo, CRM y métricas claras de crecimiento. Conecta tu objetivo de negocio con la tecnología correcta para escalar.",
+          "linkedin": "https://www.linkedin.com/in/riklanderos/"
         },
         {
           "slug": "barb-mendoza",
           "role": "Project Manager",
           "name": "Barb Mendoza",
-          "line": "Coordina tu proyecto de principio a fin: tiempos, entregables y comunicación entre tu equipo y el nuestro, para que la implementación avance sin fricción."
+          "line": "Coordina tu proyecto de principio a fin: tiempos, entregables y comunicación entre tu equipo y el nuestro, para que la implementación avance sin fricción.",
+          "linkedin": "https://www.linkedin.com/in/barbstudio/"
         },
         {
           "slug": "alonso-vega",
@@ -205,6 +208,13 @@
           "role": "Líder Comercial",
           "name": "Marcos González",
           "line": "Diagnostica tu operación de ventas, califica las oportunidades reales y la convierte en un proceso que escala."
+        },
+        {
+          "slug": "berenice-galarza",
+          "role": "Agente Comercial",
+          "name": "Berenice Galarza",
+          "line": "Se encarga de la prospección y de las propuestas comerciales.",
+          "linkedin": "https://www.linkedin.com/in/berenice-galarza-b58abb1b7/"
         }
       ]
     },

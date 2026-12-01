@@ -23,7 +23,21 @@ export const SITE = {
     instagram: 'https://www.instagram.com/ingeniakmx/',
     facebook: 'https://www.facebook.com/ingeniakmx',
     linkedin: 'https://www.linkedin.com/company/ingeniakmx',
+    youtube: 'https://www.youtube.com/@Ingeniakmx',
   },
+  /** Horario de atención (Rik Landeros, 2026-11-30): el mismo de la ficha de Google. `text` es lo que se lee en las fichas;
+   *  `spec` alimenta openingHoursSpecification del negocio local. */
+  hours: {
+    text: 'Lunes a viernes, de 9:00 a 19:00 · Sábados, de 10:00 a 15:00',
+    textEn: 'Monday to Friday, 9:00 a.m. to 7:00 p.m. · Saturday, 10:00 a.m. to 3:00 p.m.',
+    spec: [
+      { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '19:00' },
+      { days: ['Saturday'], opens: '10:00', closes: '15:00' },
+    ],
+  },
+  /** Perfil de Negocio de Google (Rik Landeros, 2026-11-30). Enlace estable por identificador de la ficha: es el hasMap del
+   *  negocio local, va en sameAs de la organización y es el destino de «Abrir en Google Maps». */
+  googleBusiness: 'https://www.google.com/maps?cid=13704755207610741309',
   /** Acción primaria del sitio público (CAMBIO-COTIZAR §1, ESPEC §12.6 R15): abre el modal <dialog id="cotizar">; sin JS,
    *  href lleva a la sección real /contacto/#cotizar. La etiqueta visible sale del copy (_comun.cta.cotizar); esta es su respaldo. */
   quote: { label: 'Cotizar proyecto', short: 'Cotizar', href: '/contacto/#cotizar', hash: 'cotizar' },

@@ -1,6 +1,6 @@
 // src/components/layout/jsonld.ts — @graph JSON-LD por plantilla (ESPEC §8.5), con @id estables.
 // Los tipos salen de sitemap.json → page.jsonLd ("Service (Offer price 0)" → Service con oferta de 0, etc.).
-// Reglas: sin legalName (razón social sin confirmar, §12.1-14); sin geo ni horario ([POR CONFIRMAR]);
+// Reglas: sin legalName (razón social sin confirmar, §12.1-14); sin geo ([POR CONFIRMAR]); el horario sale de SITE.hours (confirmado el 2026-11-30);
 // FAQPage solo con las preguntas visibles que la página pasa (texto idéntico); autor = Organization mientras no se confirme (R8).
 import { allPages, SITE, isBuilt, type Page } from '../../lib/site';
 import { priceText } from '../../lib/metrics';
@@ -84,7 +84,7 @@ export function organization(lang: Lang = currentLang()) {
     email: SITE.email,
     address,
     contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', telephone: SITE.phoneE164, email: SITE.email, availableLanguage: ['es', 'en'] }],
-    sameAs: Object.values(SITE.social),
+    sameAs: [...Object.values(SITE.social), SITE.googleBusiness],
     brand: { '@type': 'Brand', name: 'kain', url: `${SITE.kainApp}/` },
     knowsAbout: TXT[lang].knowsAbout,
   };
@@ -101,6 +101,8 @@ export function localBusiness(areaServed?: string[], lang: Lang = currentLang())
     // Teléfono del negocio local (peticiones · nosotros-local #1 y faq-contacto-legal #5): el mismo número de la ficha visible.
     telephone: SITE.phoneE164,
     address,
+    hasMap: SITE.googleBusiness,
+    openingHoursSpecification: SITE.hours.spec.map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.opens, closes: h.closes })),
     parentOrganization: { '@id': ORG_ID },
     areaServed: (areaServed ?? TXT[lang].areaServed).map((n) => ({ '@type': 'Place', name: n })),
     priceRange: priceText('Price', lang),

@@ -49,6 +49,18 @@
       "blocks": [
         "Si buscas GoHighLevel precios en México, la cifra del plan es lo de menos. Lo que define cuánto vas a pagar es cómo cobra HighLevel: una suscripción por cuenta, en dólares, más cargos por uso que cambian cada mes según tus SMS, correos, llamadas, mensajes de WhatsApp e IA. Y luego está lo que nunca aparece en la página de precios: la implementación y la capacitación.",
         {
+          "variant": "video",
+          "youtube": "7qwwtpZ5Gvo",
+          "title": "GoHighLevel: precios en México (cómo cobra, planes y costos extra)",
+          "description": "Kain, el agente de IA de Ingeniak, explica cómo cobra GoHighLevel en México: la suscripción por cuenta, los planes, los cargos por uso, lo que se suma en México y la promoción de la licencia con Ingeniak.",
+          "poster": "/img/blog/gohighlevel-precios-video-1280.webp",
+          "label": "Ver el video",
+          "length": "1:43",
+          "duration": "PT1M43S",
+          "uploadDate": "2026-11-30",
+          "caption": "El resumen de esta guía en video, con Kain. También está en [YouTube](https://www.youtube.com/watch?v=7qwwtpZ5Gvo)."
+        },
+        {
           "variant": "h2",
           "id": "promocion-gohighlevel-ingeniak",
           "text": "GoHighLevel gratis o en {{price:ghl-promo}} con Ingeniak",

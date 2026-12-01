@@ -184,6 +184,21 @@ html[data-overlay] .art-progress{opacity:0}
 .art-note__k{display:flex;align-items:center;gap:10px;margin:0}
 .art-note__t{margin:12px 0 0;font:300 clamp(1.25rem,1rem + .7vw,1.625rem)/1.4 var(--f-display);letter-spacing:-.012em;color:#fff;text-wrap:pretty}
 
+/* Video: cartel 16:9 propio; sin JS es un enlace a YouTube y con JS se cambia por el reproductor al pulsarlo */
+.art-video{margin:2.3em 0 0;max-width:none}
+.art-video__frame{position:relative;display:block;width:100%;overflow:hidden;border:1px solid var(--hair-2);border-radius:14px;background:#05080f}
+iframe.art-video__frame{aspect-ratio:16/9}
+.art-prose a.art-video__frame{text-decoration:none}
+.art-video__frame img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.art-video__meta{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:10px;margin:0;padding:7px 16px 7px 7px;border:1px solid rgb(0 229 255 / .55);
+  border-radius:999px;background:rgba(5,8,16,.78);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:border-color .25s ease,box-shadow .25s ease}
+.art-video__play{display:grid;place-items:center;width:32px;aspect-ratio:1;border-radius:50%;background:var(--cyan);color:#05080f}
+a.art-video__frame:hover .art-video__meta,a.art-video__frame:focus-visible .art-video__meta{border-color:var(--cyan);box-shadow:var(--glow-cyan)}
+.art-video__cap{margin-top:12px;color:var(--muted)}
+/* En pantallas angostas el rótulo baja a una franja bajo el cartel: no tapa su texto */
+@media (max-width:640px){.art-video__meta{position:static;display:flex;padding:10px 12px;border:0;border-top:1px solid var(--hair-2);border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-reduced-motion:reduce){.art-video__meta{transition:none}}
+
 /* Tablas: semánticas, sin caja; filetes, encabezado mono y la primera celda como encabezado de fila */
 .art-table{margin:2.3em 0 0;max-width:none}
 .art-table table{width:100%;border-collapse:collapse;font:400 .9375rem/1.5 var(--f-body)}
