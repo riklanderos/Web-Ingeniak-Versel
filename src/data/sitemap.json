@@ -15233,5 +15233,215 @@
       "owner": "Equipo SEO (brief) + agente (redacción)",
       "note": "Generado por scripts/blog-nuevo.mjs desde materiales/briefs/2026-12-01-mejores-agentes-ia-whatsapp-mexico.md el 2026-12-01. No se publica hasta estado \"aprobado\" (R1)."
     }
+  },
+  {
+    "id": "art-agencia-gohighlevel",
+    "group": "Recursos",
+    "url": "/blog/agencia-gohighlevel-mexico/",
+    "canonical": "https://ingeniak.mx/blog/agencia-gohighlevel-mexico/",
+    "indexable": true,
+    "status": "nueva",
+    "template": "T-ARTICLE",
+    "purpose": "Intención transaccional · Buyer/etapa: dueño o director comercial de una pyme mexicana que ya eligió GoHighLevel y está comparando quién se lo implementa",
+    "primaryKeyword": "agencia gohighlevel méxico",
+    "secondaryKeywords": [
+      "agencia de gohighlevel",
+      "implementación de gohighlevel",
+      "experto en gohighlevel",
+      "go high level mexico",
+      "gohighlevel en español"
+    ],
+    "title": "Agencia GoHighLevel México: cómo elegir quién lo implementa",
+    "titleLength": 59,
+    "metaDescription": "Elige agencia de GoHighLevel en México con siete criterios: idioma, dueño de la cuenta, cargos por uso, WhatsApp, capacitación, soporte y resultados.",
+    "metaLength": 149,
+    "h1": "Agencia de GoHighLevel en México: cómo elegir quién lo implementa",
+    "breadcrumbs": [
+      {
+        "name": "Inicio",
+        "url": "/"
+      },
+      {
+        "name": "Blog",
+        "url": "/blog/"
+      },
+      {
+        "name": "Agencia de GoHighLevel en México",
+        "url": "/blog/agencia-gohighlevel-mexico/"
+      }
+    ],
+    "sections": [
+      {
+        "order": 1,
+        "id": "hero",
+        "name": "Portada",
+        "spec": "Breadcrumb + categoría + H1 + byline + fecha. Keyword: agencia gohighlevel méxico.",
+        "cinematic": true,
+        "plate": {
+          "id": "home-sistema-2-atender",
+          "component": "ImageSection hero",
+          "layout": "subject-right",
+          "mirror": false,
+          "height": "hero",
+          "tone": "sol",
+          "mobile": "top",
+          "srcsetMax": 2752,
+          "priority": "P1"
+        }
+      },
+      {
+        "order": 2,
+        "id": "respuesta",
+        "name": "Respuesta corta",
+        "spec": "40–60 palabras citables que responden \"agencia gohighlevel méxico\" en la primera oración.",
+        "cinematic": false
+      },
+      {
+        "order": 3,
+        "id": "indice",
+        "name": "Índice",
+        "spec": "Tabla de contenidos fija en escritorio, plegable en celular.",
+        "cinematic": false
+      },
+      {
+        "order": 4,
+        "id": "cuerpo",
+        "name": "Cuerpo (H2)",
+        "spec": "1) Qué hace una agencia de GoHighLevel · 2) Agencia, freelancer o por tu cuenta: qué conviene · 3) Siete criterios para elegir agencia de GoHighLevel en México · 4) Señales de alerta antes de contratar · 5) Qué pedir por escrito · 6) Cómo trabajamos GoHighLevel en Ingeniak",
+        "cinematic": false
+      },
+      {
+        "order": 5,
+        "id": "cta-medio",
+        "name": "CTA intermedio",
+        "spec": "Tarjeta a /gohighlevel/ + WhatsApp.",
+        "cinematic": false
+      },
+      {
+        "order": 6,
+        "id": "faq",
+        "name": "Preguntas frecuentes",
+        "spec": "Acordeón (B29, B30, B31, B32, H04); texto idéntico al FAQPage del <head>.",
+        "cinematic": false
+      },
+      {
+        "order": 7,
+        "id": "autor",
+        "name": "Sobre el autor",
+        "spec": "Tarjeta de Equipo de Ingeniak hasta confirmar autor (R8).",
+        "cinematic": false
+      },
+      {
+        "order": 8,
+        "id": "fuentes",
+        "name": "Fuentes",
+        "spec": "5 fuente(s) con fecha de consulta; cifras de Ingeniak con nota \"datos internos\".",
+        "cinematic": false
+      },
+      {
+        "order": 9,
+        "id": "relacionados",
+        "name": "Sigue explorando",
+        "spec": "3 tarjetas: /gohighlevel/ · /blog/gohighlevel-precios-mexico/ · /blog/gohighlevel-en-espanol/.",
+        "cinematic": false
+      },
+      {
+        "order": 10,
+        "id": "cta-final",
+        "name": "Cierre",
+        "spec": "Cierre cinematográfico compartido (cta-amanecer).",
+        "cinematic": true,
+        "plate": {
+          "id": "cta-amanecer",
+          "component": "Dawn",
+          "layout": "subject-left",
+          "mirror": true,
+          "height": "cta",
+          "tone": "sol",
+          "mobile": "top",
+          "srcsetMax": 1920,
+          "priority": "P1"
+        }
+      }
+    ],
+    "cinematicSections": [
+      "hero",
+      "cta-final"
+    ],
+    "primaryCta": {
+      "label": "Cotizar proyecto",
+      "href": "/contacto/#cotizar",
+      "action": "cotizar"
+    },
+    "secondaryCta": {
+      "label": "Escríbele a Kain",
+      "waMessage": "Hola Kain, leí agencia de GoHighLevel en México: cómo elegir quién lo implementa y quiero ver cómo aplica a mi negocio.",
+      "href": "https://wa.me/523321017799?text=Hola%20Kain%2C%20le%C3%AD%20agencia%20de%20GoHighLevel%20en%20M%C3%A9xico%3A%20c%C3%B3mo%20elegir%20qui%C3%A9n%20lo%20implementa%20y%20quiero%20ver%20c%C3%B3mo%20aplica%20a%20mi%20negocio."
+    },
+    "internalLinks": [
+      "/gohighlevel/",
+      "/blog/gohighlevel-precios-mexico/",
+      "/blog/gohighlevel-en-espanol/"
+    ],
+    "jsonLd": [
+      "BlogPosting (author Person, datePublished, dateModified)",
+      "BreadcrumbList",
+      "FAQPage"
+    ],
+    "faq": [
+      {
+        "id": "B33",
+        "q": "¿Qué hace una agencia de GoHighLevel?",
+        "a": "Configura la plataforma con tu proceso de venta: pipelines, embudos, formularios, calendarios, WhatsApp y automatizaciones de seguimiento. Después capacita a tu equipo y ajusta lo que la operación pida. Algunas además te dan la licencia como subcuenta dentro de su propia cuenta, así que conviene preguntar a nombre de quién queda la tuya.",
+        "estado": "por validar"
+      },
+      {
+        "id": "B34",
+        "q": "¿Cómo verifico que una agencia sabe de GoHighLevel?",
+        "a": "Pide casos con cifras y contexto, un flujo completo en español y la explicación de cómo conecta WhatsApp. También puedes buscarla en el directorio oficial de HighLevel, que lista a quienes obtuvieron su certificación de administrador. Estar ahí acredita conocimiento de la plataforma, no experiencia en tu giro, así que úsalo como un filtro más.",
+        "estado": "por validar"
+      },
+      {
+        "id": "B35",
+        "q": "¿Qué pasa con mi cuenta de GoHighLevel si cambio de agencia?",
+        "a": "Si la cuenta está a tu nombre, solo cambias de proveedor. Si es una subcuenta dentro de la cuenta de la agencia, HighLevel permite transferirla completa a otra agencia, pero la solicitud la inicia la agencia que la tiene y la que recibe debe aprobarla. Por eso conviene que el contrato diga que te la transfieren cuando la pidas.",
+        "estado": "por validar"
+      },
+      {
+        "id": "B36",
+        "q": "¿Cuánto cobra una agencia por implementar GoHighLevel en México?",
+        "a": "Depende del alcance: cuántos canales se conectan, cuántos embudos, calendarios y automatizaciones se configuran y cuánta gente usa la plataforma. Pide que la propuesta separe la implementación, la licencia y los cargos por uso. En Ingeniak la inversión es {{price}}, y el alcance exacto se define al cotizar con tu proceso de venta.",
+        "estado": "por validar"
+      },
+      {
+        "id": "H04",
+        "q": "¿Ingeniak es partner de GoHighLevel?",
+        "a": "Sí. Somos partners de GoHighLevel: implementamos la plataforma completa en español —configuración, embudos, calendarios, automatizaciones y agentes de IA— y la dejamos operando con tu equipo. También somos partners oficiales de Kommo en Latinoamérica, de Google y de Meta; el CRM que te recomendamos depende de tu proceso comercial, no de la etiqueta.",
+        "estado": "aprobada"
+      }
+    ],
+    "sitemap": {
+      "priority": 0.6,
+      "changefreq": "monthly"
+    },
+    "author": "Equipo de Ingeniak",
+    "wordCount": 1722,
+    "outline": [
+      "Qué hace una agencia de GoHighLevel",
+      "Agencia, freelancer o por tu cuenta: qué conviene",
+      "Siete criterios para elegir agencia de GoHighLevel en México",
+      "Señales de alerta antes de contratar",
+      "Qué pedir por escrito",
+      "Cómo trabajamos GoHighLevel en Ingeniak"
+    ],
+    "sources": "HighLevel Pricing · Sub-Account Transfer Guide · The HighLevel Partner Program · Certified Admin Directory · Sub Account Transfers: Eject Sub-Account to a New Agency",
+    "notes": "Intención de contratar. Sin lista de agencias ni competidores con nombre: la guía da criterios y deja que el lector compare. Sin montos de terceros: los planes de HighLevel se describen y se enlazan. Cifras propias solo con tokens ({{price:ghl-licencia}}, {{price:ghl-promo}}, {{price}}, {{metric:dental-citas|full}}). El plazo «de 7 a 30 días» es el rango general confirmado por el cliente el 2026-10-19. No se afirma que Ingeniak tenga la certificación de administrador de HighLevel ni que aparezca en su directorio: es pregunta para Rik.",
+    "folio": "514",
+    "copy": {
+      "status": "borrador",
+      "minWords": 1200,
+      "owner": "Equipo SEO (brief) + agente (redacción)",
+      "note": "Generado por scripts/blog-nuevo.mjs desde materiales/briefs/2026-12-03-agencia-gohighlevel-mexico.md el 2026-12-03. No se publica hasta estado \"aprobado\" (R1)."
+    }
   }
 ]

@@ -1251,5 +1251,53 @@
     "categoria": "Agentes de IA",
     "validar": true,
     "editada": false
+  },
+  {
+    "id": "B33",
+    "q": "¿Qué hace una agencia de GoHighLevel?",
+    "a": "Configura la plataforma con tu proceso de venta: pipelines, embudos, formularios, calendarios, WhatsApp y automatizaciones de seguimiento. Después capacita a tu equipo y ajusta lo que la operación pida. Algunas además te dan la licencia como subcuenta dentro de su propia cuenta, así que conviene preguntar a nombre de quién queda la tuya.",
+    "short": "Configura la plataforma con tu proceso de venta: pipelines, embudos, formularios, calendarios, WhatsApp y automatizaciones de seguimiento.",
+    "pages": [
+      "/blog/agencia-gohighlevel-mexico/"
+    ],
+    "categoria": "GoHighLevel",
+    "validar": true,
+    "editada": false
+  },
+  {
+    "id": "B34",
+    "q": "¿Cómo verifico que una agencia sabe de GoHighLevel?",
+    "a": "Pide casos con cifras y contexto, un flujo completo en español y la explicación de cómo conecta WhatsApp. También puedes buscarla en el directorio oficial de HighLevel, que lista a quienes obtuvieron su certificación de administrador. Estar ahí acredita conocimiento de la plataforma, no experiencia en tu giro, así que úsalo como un filtro más.",
+    "short": "Pide casos con cifras y contexto, un flujo completo en español y la explicación de cómo conecta WhatsApp.",
+    "pages": [
+      "/blog/agencia-gohighlevel-mexico/"
+    ],
+    "categoria": "GoHighLevel",
+    "validar": true,
+    "editada": false
+  },
+  {
+    "id": "B35",
+    "q": "¿Qué pasa con mi cuenta de GoHighLevel si cambio de agencia?",
+    "a": "Si la cuenta está a tu nombre, solo cambias de proveedor. Si es una subcuenta dentro de la cuenta de la agencia, HighLevel permite transferirla completa a otra agencia, pero la solicitud la inicia la agencia que la tiene y la que recibe debe aprobarla. Por eso conviene que el contrato diga que te la transfieren cuando la pidas.",
+    "short": "Si la cuenta está a tu nombre, solo cambias de proveedor.",
+    "pages": [
+      "/blog/agencia-gohighlevel-mexico/"
+    ],
+    "categoria": "GoHighLevel",
+    "validar": true,
+    "editada": false
+  },
+  {
+    "id": "B36",
+    "q": "¿Cuánto cobra una agencia por implementar GoHighLevel en México?",
+    "a": "Depende del alcance: cuántos canales se conectan, cuántos embudos, calendarios y automatizaciones se configuran y cuánta gente usa la plataforma. Pide que la propuesta separe la implementación, la licencia y los cargos por uso. En Ingeniak la inversión es {{price}}, y el alcance exacto se define al cotizar con tu proceso de venta.",
+    "short": "Depende del alcance: cuántos canales se conectan, cuántos embudos, calendarios y automatizaciones se configuran y cuánta gente usa la plataforma.",
+    "pages": [
+      "/blog/agencia-gohighlevel-mexico/"
+    ],
+    "categoria": "GoHighLevel",
+    "validar": true,
+    "editada": false
   }
 ]
