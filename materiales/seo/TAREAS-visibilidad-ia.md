@@ -10,10 +10,12 @@ Marca cada una al terminarla: `[ ]` pendiente · `[x]` hecha (con la fecha).
 | [ ] | Perfil en G2 | Perfil de Ingeniak como proveedor de servicios, con reseñas reales | Rik |
 | [ ] | Perfil en Capterra | Perfil de servicios con reseñas reales | Rik |
 | [ ] | Canal de YouTube | Un video por artículo de GoHighLevel y de agente de IA, con el enlace al artículo en la descripción; los videos los arma el equipo del sitio y Rik los aprueba. Avance: 1 publicado (2026-11-30, precios de GoHighLevel: https://youtu.be/7qwwtpZ5Gvo), incrustado en su artículo | El sitio produce y sube; Rik aprueba |
-| [ ] | Verificar el canal de YouTube | Verificación única con teléfono en https://www.youtube.com/verify (mensaje de texto, país México, número y código): sin ella los enlaces de la descripción no se pueden pulsar y no acepta miniatura propia. Después, subir `materiales/video/gohighlevel-precios/miniatura.jpg` | Rik |
+| [x] | Verificar el canal de YouTube | Hecho el 2026-11-30 con teléfono: el canal ya acepta miniatura propia y el video de precios ya la tiene. Los enlaces de la descripción siguen sin poder pulsarse: YouTube pide otra verificación (funciones avanzadas), opcional | Rik |
 | [x] | Ficha de Google igual al sitio | Hecho el 2026-11-30: teléfono 33 2101 7799 y horario de lunes a viernes de 9:00 a 19:00 y sábados de 10:00 a 15:00, en la ficha y en el sitio. Google deja los cambios «pendientes» unos minutos mientras los revisa | Hecho |
 | [ ] | Reddit y foros | Dos respuestas útiles por semana en hilos sobre Kommo, GoHighLevel y agentes de IA para WhatsApp; con la cuenta personal, sin enlaces forzados | Rik o Marcos |
 | [ ] | Páginas de respuesta corta y comparativas | Cubierto por los borradores de martes y jueves (`materiales/briefs/_BACKLOG-organico.md`) | Automático |
+| [ ] | Alta en Bing Webmaster Tools | Entrar a https://www.bing.com/webmasters con la cuenta de Google que tiene Search Console, elegir «Importar desde Google Search Console» e importar ingeniak.mx. De ahí lee ChatGPT. El aviso de páginas nuevas ya sale solo al publicar (`npm run indexnow`) | Rik |
+| [ ] | Video de «qué es GoHighLevel» | Es el artículo con más apariciones en Google (unas 300 al mes por «qué es» y «para qué sirve», lugares 7 a 9) y en esa búsqueda Google muestra videos. Va antes que el de agente de IA | El sitio produce; Rik aprueba |
 
 ## Reglas
 

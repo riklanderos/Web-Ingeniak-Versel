@@ -5,7 +5,7 @@
   "autor": "Equipo de Ingeniak (redactado con IA)",
   "aprobadoPor": "Rik Landeros",
   "publicado": "2026-11-14",
-  "actualizado": "2026-11-30",
+  "actualizado": "2026-12-03",
   "articulo": {
     "categoria": "Agentes de IA",
     "about": [
@@ -206,8 +206,8 @@
         {
           "variant": "h2",
           "id": "ejemplos-industria-responde-califica",
-          "text": "Ejemplos por industria: qué responde, qué califica y qué agenda",
-          "rail": "Ejemplos por industria: qué"
+          "text": "Ejemplos de agentes de IA para WhatsApp por industria",
+          "rail": "Ejemplos por industria"
         },
         "El agente cambia según el negocio. Estos son los usos que más implementamos, con el punto en el que la conversación pasa a una persona.",
         {

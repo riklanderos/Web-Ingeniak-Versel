@@ -20,7 +20,7 @@
   "autor": "Equipo de Ingeniak (redactado con IA)",
   "aprobadoPor": "Rik Landeros",
   "publicado": "2026-10-19",
-  "actualizado": "2026-11-14",
+  "actualizado": "2026-12-03",
   "articulo": {
     "categoria": "CRM",
     "about": [
@@ -78,7 +78,7 @@
       "_componente": "Intertitle (rack sobre la portada desenfocada) + DefinitionBlock variant=answer",
       "label": "Respuesta corta",
       "heading": "Una plataforma, configurada en tu idioma",
-      "text": "GoHighLevel, también llamado HighLevel o GHL, es una plataforma que junta CRM, embudos, páginas, calendarios, campañas y automatizaciones en una sola cuenta, y cada subcuenta puede usarse en español. Implementarlo en español va más allá del idioma: es configurar pipelines, mensajes, automatizaciones y agente de IA con tu proceso, y capacitar a tu equipo."
+      "text": "GoHighLevel, también escrito Go High Level y conocido como HighLevel o GHL, es una plataforma que junta CRM, embudos, páginas, calendarios, campañas y automatizaciones en una sola cuenta, y cada subcuenta puede usarse en español. Implementarlo en español va más allá del idioma: es configurar pipelines, mensajes, automatizaciones y agente de IA con tu proceso, y capacitar a tu equipo."
     },
     "indice": {
       "label": "En este artículo"
@@ -89,11 +89,16 @@
         {
           "variant": "h2",
           "id": "que-es-gohighlevel",
-          "text": "Qué es GoHighLevel (HighLevel o GHL)",
+          "text": "Qué es GoHighLevel (Go High Level, HighLevel o GHL)",
           "rail": "Qué es"
         },
-        "GoHighLevel es una plataforma de software que junta en una sola cuenta lo que muchos negocios tienen repartido en cinco o seis herramientas: el CRM, las páginas y embudos para captar prospectos, los calendarios de citas, el correo y los SMS, la bandeja de conversaciones y las automatizaciones que conectan todo eso.[^1] La empresa detrás se llama HighLevel; por eso vas a encontrar tres nombres para lo mismo: GoHighLevel, HighLevel y GHL.",
+        "GoHighLevel es una plataforma de software que junta en una sola cuenta lo que muchos negocios tienen repartido en cinco o seis herramientas: el CRM, las páginas y embudos para captar prospectos, los calendarios de citas, el correo y los SMS, la bandeja de conversaciones y las automatizaciones que conectan todo eso.[^1] La empresa detrás se llama HighLevel; por eso vas a encontrar varios nombres para lo mismo: GoHighLevel (también escrito Go High Level), HighLevel y GHL.",
         "Nació pensando en agencias de marketing, y se nota en su estructura: hay una cuenta de agencia y cada negocio vive en una subcuenta propia, con sus contactos, sus embudos y sus calendarios.[^1] Eso no la hace exclusiva de agencias. HighLevel describe su plan de entrada, con hasta tres subcuentas, como adecuado para el dueño de un solo negocio o para una agencia que empieza.[^1] Si eres una empresa, piensa en la subcuenta como tu GoHighLevel: ahí trabaja tu equipo y ahí entra cada prospecto.",
+        {
+          "variant": "h3",
+          "text": "¿GoHighLevel es un CRM?"
+        },
+        "Sí, y algo más. GoHighLevel incluye un CRM: guarda cada contacto con su historial y mueve cada oportunidad por las etapas de tu pipeline.[^1] La diferencia con un CRM tradicional es que en la misma cuenta están las páginas, los calendarios, los mensajes y las automatizaciones que alimentan ese CRM. Si hoy solo necesitas ordenar contactos y oportunidades, te sirve como CRM; su ventaja aparece cuando usas las demás piezas.",
         {
           "variant": "h3",
           "text": "Lo que no es"
