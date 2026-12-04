@@ -24,11 +24,12 @@
     "PREGUNTA AL CLIENTE · competidores con nombre: el artículo nombra a Meta Business Agent, Kommo, GoHighLevel, respond.io y Leadsales, y describe lo que publica cada uno en su página oficial (consultadas el 2026-12-01). ¿Está bien nombrar a respond.io y a Leadsales, o prefieres hablar solo de «bandejas compartidas con IA» sin marcas?",
     "PREGUNTA AL CLIENTE · fila de Ingeniak en la tabla: dice «{{Price}}, según el alcance; los mensajes los cobra Meta aparte» y «En tu CRM: Kommo o GoHighLevel». ¿Es correcto presentar a Kain así frente a las demás opciones, o hay que mencionar otro CRM o la promoción de la licencia de GoHighLevel?",
     "PREGUNTA AL CLIENTE · el texto dice «si recibes pocos mensajes y casi todos preguntan lo mismo, un agente a la medida te queda grande, y te lo vamos a decir» y recomienda empezar por el agente de Meta o el del CRM en esos casos. ¿Lo apruebas tal cual?",
-    "DATO PENDIENTE · Leadsales: su página de precios muestra el agente de IA como «incluido» en los planes superiores y, a la vez, con cobro por volumen desde el segundo mes. El texto lo describe como «sin costo el primer mes y después se cobra según tu volumen». Revisar la redacción contra la página antes de publicar.",
+    "RESUELTO 2026-12-03 · Leadsales: revisada su página de precios ese día. Dice que el plan básico usa WhatsApp Web y no incluye el agente; en Profesional y Avanzado el agente no tiene costo el primer mes y «después se paga aparte». El texto ya lo dice así, sin «según tu volumen».",
     "DATO PENDIENTE · GoHighLevel: que WhatsApp se activa como complemento sale del artículo ya publicado /blog/gohighlevel-whatsapp/ (fuentes del 2026-11-13); aquí solo se enlaza. La fuente 4 de este artículo cubre únicamente el cobro de la IA.",
     "DATO PENDIENTE · volumen de búsqueda de «mejores agentes de ia para whatsapp» sin validar con herramienta de palabras clave (así lo indica la lista de temas).",
     "PLACA · las dos escenas del cuerpo usan placas compartidas (gohighlevel-hero para Discovery Session y home-hero para Kain), como los artículos de costo y de chatbot.",
-    "CAMBIO DE TEXTO · el deck de la portada y la línea de las tres tarjetas de «Sigue explorando» son redacción propia de este borrador; revisar."
+    "CAMBIO DE TEXTO · el deck de la portada y la línea de las tres tarjetas de «Sigue explorando» son redacción propia de este borrador; revisar.",
+    "VERIFICADO 2026-12-03 · página de precios de Meta: cobra los mensajes de servicio desde el 1 de octubre de 2026 después de un bloque mensual gratuito por número, y el agente de Meta se cobra por tokens. Coincide con el texto."
   ],
   "sections": {
     "hero": {
@@ -139,7 +140,7 @@
             [
               "Leadsales",
               "CRM de WhatsApp para equipos de ventas",
-              "Por plan, con usuarios incluidos; el agente de IA se cobra aparte según tu volumen",
+              "Por plan, con usuarios incluidos; el agente de IA se paga aparte después del primer mes",
               "En su propio CRM",
               "Tú",
               "Equipo de ventas que hoy contesta desde un solo celular"
@@ -183,7 +184,7 @@
         },
         "Una bandeja compartida junta los chats de varios canales para que varias personas atiendan el mismo número. Los agentes de IA llegaron después, como una capa encima.",
         "respond.io cobra según tus contactos activos al mes, es decir, las personas con las que hablaste en ese periodo. Sus agentes de IA están incluidos a partir del segundo plan, no en el de entrada, y las tarifas de WhatsApp no están incluidas en ninguna suscripción.[^5] Su fuerte son las integraciones: su página menciona HubSpot, Salesforce, Zapier, Make, n8n, calendarios y webhooks.[^5]",
-        "Leadsales es un CRM de WhatsApp hecho para equipos de ventas, con cobro en pesos o en dólares y un número de usuarios incluido en cada plan. Ojo con dos detalles de su página de precios: el plan básico no trabaja sobre la API oficial de WhatsApp, y su agente de IA no está incluido en ese plan. En los planes superiores, que sí usan la API oficial, el agente es sin costo el primer mes y después se cobra según tu volumen.[^6]",
+        "Leadsales es un CRM de WhatsApp hecho para equipos de ventas, con cobro en pesos o en dólares y un número de usuarios incluido en cada plan. Ojo con dos detalles de su página de precios: el plan básico no trabaja sobre la API oficial de WhatsApp, y su agente de IA no está incluido en ese plan. En los planes superiores, que sí usan la API oficial, el agente no tiene costo el primer mes y después se paga aparte.[^6]",
         "Estas opciones convienen cuando lo que te urge es ordenar a un equipo que hoy contesta desde un solo celular. Si ya tienes un CRM, revisa antes cómo se conectan con él, para no terminar con dos sistemas que guardan lo mismo.",
         {
           "variant": "h3",
