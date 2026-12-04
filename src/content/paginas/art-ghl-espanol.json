@@ -20,7 +20,7 @@
   "autor": "Equipo de Ingeniak (redactado con IA)",
   "aprobadoPor": "Rik Landeros",
   "publicado": "2026-10-19",
-  "actualizado": "2026-12-03",
+  "actualizado": "2026-12-04",
   "articulo": {
     "categoria": "CRM",
     "about": [
@@ -86,6 +86,18 @@
     "cuerpo": {
       "_componente": "Prose (bloques) con escena a sangre (caso dental) y CTA intermedio",
       "blocks": [
+        {
+          "variant": "video",
+          "youtube": "tQYuY8_LwnI",
+          "title": "GoHighLevel: qué es y para qué sirve (y cómo usarlo en español)",
+          "description": "Kain, el agente de IA de Ingeniak, explica qué es GoHighLevel, las siete piezas que junta en una sola cuenta, si es un CRM, si se puede usar en español, para quién conviene y cómo se implementa.",
+          "poster": "/img/blog/gohighlevel-que-es-video-1280.webp",
+          "label": "Ver el video",
+          "length": "1:48",
+          "duration": "PT1M48S",
+          "uploadDate": "2026-12-04",
+          "caption": "El resumen de esta guía en video, con Kain. También está en [YouTube](https://www.youtube.com/watch?v=tQYuY8_LwnI)."
+        },
         {
           "variant": "h2",
           "id": "que-es-gohighlevel",
