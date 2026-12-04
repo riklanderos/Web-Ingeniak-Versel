@@ -271,6 +271,8 @@ body.plt .plt-cred__cert-a{display:block;overflow:hidden;border-radius:2.6% / 3.
 body.plt .plt-cred__cert-a:hover,body.plt .plt-cred__cert-a:focus-visible{outline-color:var(--cyan)}
 body.plt .plt-cred__cert img{display:block;width:100%;height:auto}
 body.plt .plt-cred__cert-cap{margin:0;color:var(--muted);max-width:44ch}
+body.plt .plt-cred__dir{margin:0}
+body.plt .plt-cred__dir .lnk{font-size:.9375rem;text-align:left}
 body.plt .plt-cred__foot{margin:0;color:var(--muted);max-width:40ch}
 body.plt .plt-lic__steps{grid-column:1 / -1;width:100%}
 body.plt .plt-lic__foot{grid-column:1 / span 8;display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-4)}

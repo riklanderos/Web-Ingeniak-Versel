@@ -28,8 +28,10 @@ Te escribo porque a la lista le falta un tipo de agencia que hoy piden mucho las
 
 Eso hacemos en Ingeniak, desde Guadalajara. Diseñamos, implementamos y operamos agentes de IA para WhatsApp conectados al CRM y a la agenda del cliente, y los unimos con sus campañas. Tenemos más de 73 sistemas en producción para empresas de siete países.
 
-Un caso publicado, por si te sirve como referencia de pauta medida por ventas: un cliente de hoteles y restaurantes sostuvo un ROAS de 4.8× con campañas en Meta Ads.
-https://ingeniak.mx/casos/horeca-roas/
+Dos referencias que puedes comprobar por tu cuenta:
+
+1. Somos partner oficial de Kommo, el CRM para ventas por WhatsApp. Nuestra ficha está en su directorio de socios: https://www.kommo.com/partners/ingeniak/
+2. Un caso publicado de pauta medida por ventas: un cliente de hoteles y restaurantes sostuvo un ROAS de 4.8× con campañas en Meta Ads. https://ingeniak.mx/casos/horeca-roas/
 
 Si en la próxima actualización quieres sumar esa categoría, te dejo abajo una ficha lista para pegar, en el mismo formato de las demás. Y si prefieres platicarlo, con gusto.
 
@@ -41,11 +43,12 @@ contacto@ingeniak.mx
 
 ## Ficha lista para pegar
 
-**Ingeniak.** Agentes de IA para WhatsApp, CRM y automatización, con base en Guadalajara. Diseña, implementa y opera el agente junto con el CRM y las campañas del cliente. Buena opción para empresas que venden o agendan citas por WhatsApp y quieren que cada conversación quede registrada y con seguimiento.
+**Ingeniak.** Agentes de IA para WhatsApp, CRM y automatización, con base en Guadalajara. Partner oficial de Kommo. Diseña, implementa y opera el agente junto con el CRM y las campañas del cliente. Buena opción para empresas que venden o agendan citas por WhatsApp y quieren que cada conversación quede registrada y con seguimiento.
 
 ## Antes de enviarlo
 
 - La guía mide a las agencias con cuatro criterios: el cliente es dueño de sus cuentas y datos, equipo senior, sin contratos forzosos y reportes claros. El correo no afirma nada sobre esos cuatro puntos porque no están confirmados por escrito. Si los cumples, una línea con tus respuestas lo hace mucho más fuerte.
-- No menciona a Kommo, mientras confirmas con ellos si la relación de partner sigue vigente.
+- Ya menciona a Kommo. El 2026-12-04 Kommo publicó la ficha de Ingeniak en su directorio de socios (https://www.kommo.com/partners/ingeniak/), así que es un dato que cualquiera puede comprobar en un sitio ajeno al nuestro.
 - Dinametra también es una agencia y vende servicios parecidos, así que puede decir que no. El costo de intentarlo es un correo.
+- Si lo mandas por LinkedIn, deja solo el saludo, el párrafo del hueco, la línea de Kommo con su enlace y la oferta de la ficha.
 - Las dos cifras salen del sitio tal como están publicadas: «+73 sistemas en producción» y «ROAS 4.8× sostenido».

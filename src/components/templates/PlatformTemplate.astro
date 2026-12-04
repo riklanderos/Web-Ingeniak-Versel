@@ -708,6 +708,10 @@ for (const s of list) if (kindOf(s) === 'scene') { const x = scenePlate(s); scen
                     {c.certificate.caption && <figcaption class="t-micro plt-cred__cert-cap">{c.certificate.caption}</figcaption>}
                   </figure>
                 )}
+                {/* Ficha pública en el directorio de socios de Kommo: prueba en un sitio ajeno al nuestro */}
+                {c.directory?.href && (
+                  <p class="plt-cred__dir"><a class="lnk" href={c.directory.href} target="_blank" rel="noopener">{c.directory.label}<Icon name="external" size={16} /></a></p>
+                )}
                 {c.credentialNote &&<Copy text={c.credentialNote} as="p" class="t-micro plt-cred__foot" />}
               </div>
             </div>

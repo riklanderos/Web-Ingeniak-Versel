@@ -5,7 +5,7 @@ Marca cada una al terminarla: `[ ]` pendiente · `[x]` hecha (con la fecha).
 
 | Estado | Tarea | Qué hay que dejar hecho | Quién |
 |---|---|---|---|
-| [ ] | Ficha de partner de Kommo | URGENTE. El 2026-12-03 Ingeniak no aparece en el directorio público de socios de Kommo (revisado con y sin filtro de idioma). Primero confirmar con Kommo si la relación de partner sigue vigente; si sí, pedir la ficha con descripción, servicios, países, logotipo y enlace a https://ingeniak.mx/kommo/. Si no, hay que ajustar el sitio, que lo afirma en muchas páginas | Rik |
+| [x] | Ficha de partner de Kommo | Hecho el 2026-12-04. La relación de partner está vigente (hay certificado, ya publicado en https://ingeniak.mx/kommo/) y Kommo publicó la ficha en su directorio: https://www.kommo.com/partners/ingeniak/. Con descripción, ocho servicios, tres regiones, logotipo y enlace al sitio | Rik |
 | [ ] | Perfil en Clutch | Perfil de empresa con servicios, enlace al sitio y al menos tres reseñas reales de clientes | Rik |
 | [ ] | Perfil en G2 | Perfil de Ingeniak como proveedor de servicios, con reseñas reales | Rik |
 | [ ] | Perfil en Capterra | Perfil de servicios con reseñas reales | Rik |

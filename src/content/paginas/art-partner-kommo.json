@@ -20,7 +20,7 @@
   "autor": "Equipo de Ingeniak (redactado con IA)",
   "aprobadoPor": "Rik Landeros",
   "publicado": "2026-10-19",
-  "actualizado": "2026-11-14",
+  "actualizado": "2026-12-04",
   "articulo": {
     "categoria": "CRM",
     "about": [
@@ -32,7 +32,7 @@
   "pendientes": [
     "CAMBIO DE TEXTO · 2026-11-14, pedido por Rik Landeros (revisión SEO): se agrega al final del cuerpo un párrafo con enlaces a los artículos nuevos del blog, que no recibían enlaces desde aquí. Ninguna afirmación cambia.",
     "RESUELTO 2026-11-11 · aprobación R1 por escrito en el chat de construcción · aprobado por Rik Landeros.",
-    "PREGUNTA AL CLIENTE · URGENTE · ficha de Ingeniak en el directorio de Kommo: el 2026-10-19 Ingeniak NO aparece en el directorio público, ni en la versión en español (236 fichas) ni en la versión en inglés (458 fichas); tampoco con otro nombre que reconozcamos. D pide enlazar la ficha real antes de publicar, y este artículo le dice al lector que busque ahí primero. Kommo pide para listarse: una sección de Kommo en el sitio (ya está: /kommo/), el sello en el sitio con enlace a kommo.com (ya está: KommoBadge), un logo de buena calidad y la solicitud en el Portal de partners (Resources → Get listed), que revisa su equipo. ¿Tienen ficha con otro nombre o razón social? Si no, recomendamos solicitarla ya. Mientras tanto, la sección 7 se llama 'Cómo verificar a Ingeniak' (D: 'Ingeniak en el directorio de Kommo') y no dice que estemos en el directorio.",
+    "RESUELTO 2026-12-04 · Kommo publicó la ficha (https://www.kommo.com/partners/ingeniak/) y la sección 7 ya la enlaza, junto con el certificado publicado en /kommo/; el cierre no se cambió · Pregunta original · ficha de Ingeniak en el directorio de Kommo: el 2026-10-19 Ingeniak NO aparece en el directorio público, ni en la versión en español (236 fichas) ni en la versión en inglés (458 fichas); tampoco con otro nombre que reconozcamos. D pide enlazar la ficha real antes de publicar, y este artículo le dice al lector que busque ahí primero. Kommo pide para listarse: una sección de Kommo en el sitio (ya está: /kommo/), el sello en el sitio con enlace a kommo.com (ya está: KommoBadge), un logo de buena calidad y la solicitud en el Portal de partners (Resources → Get listed), que revisa su equipo. ¿Tienen ficha con otro nombre o razón social? Si no, recomendamos solicitarla ya. Mientras tanto, la sección 7 se llama 'Cómo verificar a Ingeniak' (D: 'Ingeniak en el directorio de Kommo') y no dice que estemos en el directorio.",
     "PREGUNTA AL CLIENTE · certificado: la sección 7 invita a pedir nuestro certificado de partner por WhatsApp o por correo (antes, en la Discovery Session; Kommo lo entrega al aprobar el examen). ¿Lo tienen y se puede mostrar? Si no, se quita ese renglón.",
     "PREGUNTA AL CLIENTE · cuentas de Kommo: la guía recomienda que la cuenta quede a nombre y con el correo del cliente (así lo describe el portal de partners). No lo afirmamos de Ingeniak: ¿así crean las cuentas? Si sí, se suma a la sección 7.",
     "PREGUNTA AL CLIENTE · ¿Ingeniak revende las licencias de Kommo en pesos? Kommo dice que algunos partners oficiales revenden en moneda local; no lo afirmamos de Ingeniak hasta confirmarlo.",
@@ -135,8 +135,9 @@
         { "variant": "h2", "id": "verifica-a-ingeniak", "text": "Cómo verificar a Ingeniak", "rail": "Verifica a Ingeniak" },
         "Somos partner oficial y distribuidor de Kommo en Latinoamérica. Esta guía también aplica para nosotros, así que te decimos cómo comprobarlo:",
         { "variant": "ul", "items": [
+          "**El directorio.** Nuestra ficha está en el directorio de partners de Kommo: [Ingeniak en kommo.com](https://www.kommo.com/partners/ingeniak/). Compara sus datos con los de este sitio.",
           "**El sello.** El sello de partner de [nuestra página de Kommo](/kommo/) enlaza a kommo.com.",
-          "**El certificado.** Pídenos nuestro certificado de partner por WhatsApp o por correo.",
+          "**El certificado.** Está publicado junto al sello en [nuestra página de Kommo](/kommo/#licencias). Si lo quieres por WhatsApp o por correo, pídenoslo.",
           "**Qué incluye.** Te ayudamos a contratar las licencias de Kommo que necesitas, que dependen del plan y de cuántas personas de tu equipo lo usarán, y también implementamos el CRM: embudos, conexión de WhatsApp, automatizaciones y agentes de IA. Lo detallamos en [CRM con IA](/servicios/crm-con-ia/).",
           "**Los casos.** Te mostramos casos con cifra, sector, herramienta y fuente, como el del retail multimarca que viste arriba."
         ] },

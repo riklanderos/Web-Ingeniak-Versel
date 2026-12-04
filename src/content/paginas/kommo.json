@@ -9,7 +9,7 @@
   "pendientes": [
     "CAMBIO DE TEXTO · 2026-11-14, pedido por Rik Landeros (revisión SEO): \"Sigue explorando\" muestra tres tarjetas; ahora la primera es la guía nueva \"Kommo precios 2026\".",
     "RESUELTO 2026-11-11 · aprobación R1 por escrito en el chat de construcción · aprobado por Rik Landeros.",
-    "PREGUNTA AL CLIENTE · URL de la ficha de Ingeniak en el directorio de partners de Kommo (D la pide en #licencias, '[VALIDAR URL]'). Mientras no la tengamos, #licencias no enlaza al directorio: solo el sello, que enlaza a kommo.com como pide el programa de partners.",
+    "RESUELTO 2026-12-04 · Kommo publicó la ficha de Ingeniak en su directorio de partners (https://www.kommo.com/partners/ingeniak/) y Rik Landeros pidió enlazarla · #licencias la enlaza desde la credencial (licencias.directory), además del sello, que sigue enlazando a kommo.com como pide el programa de partners.",
     "PREGUNTA AL CLIENTE · TikTok: la página v1 decía 'Conectamos WhatsApp Business, Instagram y TikTok'. Los canales confirmados el 2026-10-19 son WhatsApp, Instagram, Facebook Messenger, el chat de la web y el correo, así que esta página no promete TikTok. ¿Lo conectan a Kommo? Si sí, se agrega a #que-hacemos y #como-funciona.",
     "PREGUNTA AL CLIENTE · licencias: ¿se publican los planes de Kommo o algún rango? Por defecto no (ESPEC §11-7): la página dice que se cotizan aparte, según plan y usuarios (texto de la FAQ K04 aprobada).",
     "PREGUNTA AL CLIENTE · #agente-chat: el guion de ejemplo termina pasando la venta a una persona de ventas ('Ana', nombre genérico) con la conversación completa. ¿Así lo operan en Kommo (asignación de responsable y tarea)?",
@@ -154,7 +154,7 @@
       "note": "Las herramientas exactas se definen en la fase Koncept de VKTOR™, con lo que tu equipo ya usa."
     },
     "licencias": {
-      "_componente": "Credencial de partner: KommoBadge (sello oficial, enlazado a kommo.com) + certificado de partnership (imagen que abre su versión grande; Rik Landeros, 2026-12-04) + ScriptList variant=steps (3 pasos) + nota de precios; sin precios publicados",
+      "_componente": "Credencial de partner: KommoBadge (sello oficial, enlazado a kommo.com) + certificado de partnership (imagen que abre su versión grande; Rik Landeros, 2026-12-04) + enlace a la ficha del directorio de Kommo (directory) + ScriptList variant=steps (3 pasos) + nota de precios; sin precios publicados",
       "rail": "Licencias",
       "eyebrow": "Licencias con un partner oficial",
       "h2": { "text": "Tus licencias de Kommo,", "soft": "con quien también las implementa." },
@@ -171,6 +171,7 @@
         "alt": "Certificado de Partnership de Kommo a nombre de Rik Landeros: superó el examen de certificación Kommo Partner y recibe el título de Partner Oficial de Kommo.",
         "caption": "Certificado de Partner Oficial de Kommo, emitido por Kommo a nombre de Rik Landeros. Ábrelo para verlo completo."
       },
+      "directory": { "label": "Ver la ficha de Ingeniak en el directorio de Kommo", "href": "https://www.kommo.com/partners/ingeniak/" },
       "credentialNote": "Verifica el sello: enlaza al sitio oficial de Kommo.",
       "items": [
         { "n": "01", "title": "Vemos quién lo usará", "line": "Revisamos tu equipo, tus canales y cuántas conversaciones atiendes." },
