@@ -14,7 +14,7 @@ Marca cada una al terminarla: `[ ]` pendiente · `[x]` hecha (con la fecha).
 | [x] | Ficha de Google igual al sitio | Hecho el 2026-11-30: teléfono 33 2101 7799 y horario de lunes a viernes de 9:00 a 19:00 y sábados de 10:00 a 15:00, en la ficha y en el sitio. Google deja los cambios «pendientes» unos minutos mientras los revisa | Hecho |
 | [ ] | Reddit y foros | Dos respuestas útiles por semana en hilos sobre Kommo, GoHighLevel y agentes de IA para WhatsApp; con la cuenta personal, sin enlaces forzados | Rik o Marcos |
 | [ ] | Páginas de respuesta corta y comparativas | Cubierto por los borradores de martes y jueves (`materiales/briefs/_BACKLOG-organico.md`) | Automático |
-| [ ] | Alta en Bing Webmaster Tools | Entrar a https://www.bing.com/webmasters con la cuenta de Google que tiene Search Console, elegir «Importar desde Google Search Console» e importar ingeniak.mx. De ahí lee ChatGPT. El aviso de páginas nuevas ya sale solo al publicar (`npm run indexnow`) | Rik |
+| [x] | Alta en Bing Webmaster Tools | Hecho el 2026-12-03: ingeniak.mx importado desde Search Console, con su mapa del sitio en estado correcto. Bing avisa que los datos tardan hasta 48 horas. El aviso de páginas nuevas sale al publicar (`npm run indexnow`) | Hecho |
 | [ ] | Video de «qué es GoHighLevel» | Es el artículo con más apariciones en Google (unas 300 al mes por «qué es» y «para qué sirve», lugares 7 a 9) y en esa búsqueda Google muestra videos. Va antes que el de agente de IA | El sitio produce; Rik aprueba |
 
 ## Reglas

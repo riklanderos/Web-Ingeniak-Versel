@@ -1,9 +1,9 @@
 {
   "pageId": "art-mejores-agentes",
   "url": "/blog/mejores-agentes-ia-whatsapp-mexico/",
-  "estado": "borrador",
+  "estado": "aprobado",
   "autor": "Equipo de Ingeniak (redactado con IA)",
-  "aprobadoPor": null,
+  "aprobadoPor": "Rik Landeros",
   "publicado": "2026-12-01",
   "actualizado": "2026-12-01",
   "articulo": {
@@ -17,13 +17,13 @@
     ]
   },
   "pendientes": [
-    "APROBACIÓN (R1): estado \"borrador\". Solo una persona del cliente, con su nombre en aprobadoPor, puede pasar este artículo a \"aprobado\".",
+    "RESUELTO 2026-12-03 · aprobación R1 por escrito en el chat de construcción, tras revisar la vista previa · aprobado por Rik Landeros.",
     "PREGUNTA AL CLIENTE · autoría (R8): mientras no se confirme autor por escrito, el crédito visible dice \"Equipo de Ingeniak\".",
     "PLACA · portada y cierre usan placas compartidas por defecto (home-sistema-2-atender y cta-amanecer). Si el artículo pide placa propia, cambiarla en sitemap.json y aquí.",
-    "FAQ · B29, B30, B31, B32 entran al banco con validar: true: no se publican hasta que el cliente las apruebe.",
-    "PREGUNTA AL CLIENTE · competidores con nombre: el artículo nombra a Meta Business Agent, Kommo, GoHighLevel, respond.io y Leadsales, y describe lo que publica cada uno en su página oficial (consultadas el 2026-12-01). ¿Está bien nombrar a respond.io y a Leadsales, o prefieres hablar solo de «bandejas compartidas con IA» sin marcas?",
-    "PREGUNTA AL CLIENTE · fila de Ingeniak en la tabla: dice «{{Price}}, según el alcance; los mensajes los cobra Meta aparte» y «En tu CRM: Kommo o GoHighLevel». ¿Es correcto presentar a Kain así frente a las demás opciones, o hay que mencionar otro CRM o la promoción de la licencia de GoHighLevel?",
-    "PREGUNTA AL CLIENTE · el texto dice «si recibes pocos mensajes y casi todos preguntan lo mismo, un agente a la medida te queda grande, y te lo vamos a decir» y recomienda empezar por el agente de Meta o el del CRM en esos casos. ¿Lo apruebas tal cual?",
+    "RESUELTO 2026-12-03 · FAQ B29, B30, B31 y B32 aprobadas por Rik Landeros (validar: false).",
+    "RESUELTO 2026-12-03 · aprobado con el artículo por Rik Landeros, tras ver esta pregunta en el chat · competidores con nombre: el artículo nombra a Meta Business Agent, Kommo, GoHighLevel, respond.io y Leadsales, y describe lo que publica cada uno en su página oficial (consultadas el 2026-12-01). ¿Está bien nombrar a respond.io y a Leadsales, o prefieres hablar solo de «bandejas compartidas con IA» sin marcas?",
+    "RESUELTO 2026-12-03 · aprobado con el artículo por Rik Landeros, tras ver esta pregunta en el chat · fila de Ingeniak en la tabla: dice «{{Price}}, según el alcance; los mensajes los cobra Meta aparte» y «En tu CRM: Kommo o GoHighLevel». ¿Es correcto presentar a Kain así frente a las demás opciones, o hay que mencionar otro CRM o la promoción de la licencia de GoHighLevel?",
+    "RESUELTO 2026-12-03 · aprobado con el artículo por Rik Landeros, tras ver esta pregunta en el chat · el texto dice «si recibes pocos mensajes y casi todos preguntan lo mismo, un agente a la medida te queda grande, y te lo vamos a decir» y recomienda empezar por el agente de Meta o el del CRM en esos casos. ¿Lo apruebas tal cual?",
     "RESUELTO 2026-12-03 · Leadsales: revisada su página de precios ese día. Dice que el plan básico usa WhatsApp Web y no incluye el agente; en Profesional y Avanzado el agente no tiene costo el primer mes y «después se paga aparte». El texto ya lo dice así, sin «según tu volumen».",
     "DATO PENDIENTE · GoHighLevel: que WhatsApp se activa como complemento sale del artículo ya publicado /blog/gohighlevel-whatsapp/ (fuentes del 2026-11-13); aquí solo se enlaza. La fuente 4 de este artículo cubre únicamente el cobro de la IA.",
     "DATO PENDIENTE · volumen de búsqueda de «mejores agentes de ia para whatsapp» sin validar con herramienta de palabras clave (así lo indica la lista de temas).",

@@ -8,8 +8,8 @@ Cada tema se marca al avanzar: `[ ]` pendiente · `[b]` borrador listo en su ram
 
 | Estado | Tema | Palabra clave principal | Intención | Por qué |
 |---|---|---|---|---|
-| [b] | Mejores agentes de IA para WhatsApp en México: comparativa | mejores agentes de ia para whatsapp | Comparar antes de comprar | En Google México las comparativas con tabla ocupan los lugares 2 y 6 de «agente de ia para whatsapp»; hoy Ingeniak sale en el 7 con un artículo de definición |
-| [b] | Agencia de GoHighLevel en México: cómo elegir quién te lo implementa | agencia gohighlevel méxico | Contratar | La consulta «go high level mexico» ya trae clics; el artículo actual gana apariciones por «gohighlevel», que es de navegación |
+| [x] | Mejores agentes de IA para WhatsApp en México: comparativa | mejores agentes de ia para whatsapp | Comparar antes de comprar | En Google México las comparativas con tabla ocupan los lugares 2 y 6 de «agente de ia para whatsapp»; hoy Ingeniak sale en el 7 con un artículo de definición |
+| [x] | Agencia de GoHighLevel en México: cómo elegir quién te lo implementa | agencia gohighlevel méxico | Contratar | La consulta «go high level mexico» ya trae clics; el artículo actual gana apariciones por «gohighlevel», que es de navegación |
 | [ ] | Cuánto cuesta implementar Kommo en México | implementación de kommo | Contratar | «kommo precios» lo ocupa kommo.com; la implementación es donde Ingeniak sí compite, como partner oficial |
 | [ ] | Agente de IA para clínicas y consultorios por WhatsApp | agente de ia para clínicas | Resolver un problema de su giro | Hay casos y cifras propias de salud en el sitio |
 | [ ] | Agente de IA para inmobiliarias por WhatsApp | agente de ia para inmobiliarias | Resolver un problema de su giro | Existe la página de industria; falta la pieza de búsqueda |

@@ -15187,25 +15187,25 @@
         "id": "B29",
         "q": "¿Cuál es el mejor agente de IA para WhatsApp en México?",
         "a": "No hay uno solo. Si vendes desde la app y sin CRM, prueba Meta Business Agent. Si ya usas Kommo o GoHighLevel, empieza por el agente de tu CRM. Si tus ventas o tus citas dependen de WhatsApp y tienes equipo comercial, conviene un agente a la medida, conectado a tu CRM y a tu agenda.",
-        "estado": "por validar"
+        "estado": "aprobada"
       },
       {
         "id": "B30",
         "q": "¿El agente de IA de Meta es suficiente para mi negocio?",
         "a": "Puede serlo si tu negocio es pequeño, vendes desde la app de WhatsApp Business y casi todo son preguntas de producto. Meta Business Agent aprende de tu página, tus chats, tu sitio y tu catálogo. Se queda corto cuando necesitas que cada conversación quede registrada en tu CRM y termine en una cita agendada.",
-        "estado": "por validar"
+        "estado": "aprobada"
       },
       {
         "id": "B31",
         "q": "¿Qué conviene más: el agente de mi CRM o un agente a la medida?",
         "a": "El agente de tu CRM conviene si tienes a alguien que lo configure y lo revise cada semana: instrucciones, base de conocimiento y reglas de traspaso. Un agente a la medida conviene cuando nadie en tu equipo tiene ese tiempo, o cuando tu proceso de venta tiene reglas que una configuración estándar no cubre.",
-        "estado": "por validar"
+        "estado": "aprobada"
       },
       {
         "id": "B32",
         "q": "¿El precio de estas herramientas incluye los mensajes de WhatsApp?",
         "a": "Casi nunca. En la plataforma oficial de WhatsApp Business, Meta cobra por mensaje entregado según su categoría y el país del destinatario, y ese cargo va aparte de la suscripción de la herramienta. Antes de comparar planes, revisa la página oficial de precios de Meta y estima cuántos mensajes envías al mes.",
-        "estado": "por validar"
+        "estado": "aprobada"
       }
     ],
     "sitemap": {
@@ -15228,7 +15228,7 @@
     "notes": "POR QUÉ: en Google México las comparativas con tabla ocupan los primeros lugares de «mejores agentes de ia para whatsapp» y de «agente de ia para whatsapp»; Ingeniak aparece con un artículo de definición. Esta pieza toma la intención de comparar antes de comprar. NO PISA: /blog/que-es-agente-ia-whatsapp/ (definición), /blog/agente-ia-whatsapp-vs-chatbot/ (chatbot y Meta Business Agent a detalle) ni /blog/cuanto-cuesta-agente-ia-whatsapp-mexico/ (costos); los tres se enlazan. ÁNGULO: comparar por tipo de opción, sin ranking numerado, diciendo que Ingeniak es parte interesada. DATOS DE TERCEROS: consultados el 2026-12-01 en la página oficial de cada proveedor, sin copiar montos. Cifras propias: solo {{price}} y {{metric:sistemas|full}}; el plazo «de 7 a 30 días, según el alcance» es el confirmado por el cliente el 2026-10-19.",
     "folio": "514",
     "copy": {
-      "status": "borrador",
+      "status": "aprobado",
       "minWords": 1200,
       "owner": "Equipo SEO (brief) + agente (redacción)",
       "note": "Generado por scripts/blog-nuevo.mjs desde materiales/briefs/2026-12-01-mejores-agentes-ia-whatsapp-mexico.md el 2026-12-01. No se publica hasta estado \"aprobado\" (R1)."
@@ -15393,25 +15393,25 @@
         "id": "B33",
         "q": "¿Qué hace una agencia de GoHighLevel?",
         "a": "Configura la plataforma con tu proceso de venta: pipelines, embudos, formularios, calendarios, WhatsApp y automatizaciones de seguimiento. Después capacita a tu equipo y ajusta lo que la operación pida. Algunas además te dan la licencia como subcuenta dentro de su propia cuenta, así que conviene preguntar a nombre de quién queda la tuya.",
-        "estado": "por validar"
+        "estado": "aprobada"
       },
       {
         "id": "B34",
         "q": "¿Cómo verifico que una agencia sabe de GoHighLevel?",
         "a": "Pide casos con cifras y contexto, un flujo completo en español y la explicación de cómo conecta WhatsApp. También puedes buscarla en el directorio oficial de HighLevel, que lista a quienes obtuvieron su certificación de administrador. Estar ahí acredita conocimiento de la plataforma, no experiencia en tu giro, así que úsalo como un filtro más.",
-        "estado": "por validar"
+        "estado": "aprobada"
       },
       {
         "id": "B35",
         "q": "¿Qué pasa con mi cuenta de GoHighLevel si cambio de agencia?",
         "a": "Si la cuenta está a tu nombre, solo cambias de proveedor. Si es una subcuenta dentro de la cuenta de la agencia, HighLevel permite transferirla completa a otra agencia, pero la solicitud la inicia la agencia que la tiene y la que recibe debe aprobarla. Por eso conviene que el contrato diga que te la transfieren cuando la pidas.",
-        "estado": "por validar"
+        "estado": "aprobada"
       },
       {
         "id": "B36",
         "q": "¿Cuánto cobra una agencia por implementar GoHighLevel en México?",
         "a": "Depende del alcance: cuántos canales se conectan, cuántos embudos, calendarios y automatizaciones se configuran y cuánta gente usa la plataforma. Pide que la propuesta separe la implementación, la licencia y los cargos por uso. En Ingeniak la inversión es {{price}}, y el alcance exacto se define al cotizar con tu proceso de venta.",
-        "estado": "por validar"
+        "estado": "aprobada"
       },
       {
         "id": "H04",
@@ -15438,7 +15438,7 @@
     "notes": "Intención de contratar. Sin lista de agencias ni competidores con nombre: la guía da criterios y deja que el lector compare. Sin montos de terceros: los planes de HighLevel se describen y se enlazan. Cifras propias solo con tokens ({{price:ghl-licencia}}, {{price:ghl-promo}}, {{price}}, {{metric:dental-citas|full}}). El plazo «de 7 a 30 días» es el rango general confirmado por el cliente el 2026-10-19. No se afirma que Ingeniak tenga la certificación de administrador de HighLevel ni que aparezca en su directorio: es pregunta para Rik.",
     "folio": "514",
     "copy": {
-      "status": "borrador",
+      "status": "aprobado",
       "minWords": 1200,
       "owner": "Equipo SEO (brief) + agente (redacción)",
       "note": "Generado por scripts/blog-nuevo.mjs desde materiales/briefs/2026-12-03-agencia-gohighlevel-mexico.md el 2026-12-03. No se publica hasta estado \"aprobado\" (R1)."
