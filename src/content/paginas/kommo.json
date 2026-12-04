@@ -5,7 +5,7 @@
   "estado": "aprobado",
   "autor": "Equipo de Ingeniak (redactado con IA)",
   "aprobadoPor": "Rik Landeros",
-  "actualizado": "2026-11-14",
+  "actualizado": "2026-12-04",
   "pendientes": [
     "CAMBIO DE TEXTO · 2026-11-14, pedido por Rik Landeros (revisión SEO): \"Sigue explorando\" muestra tres tarjetas; ahora la primera es la guía nueva \"Kommo precios 2026\".",
     "RESUELTO 2026-11-11 · aprobación R1 por escrito en el chat de construcción · aprobado por Rik Landeros.",
@@ -154,7 +154,7 @@
       "note": "Las herramientas exactas se definen en la fase Koncept de VKTOR™, con lo que tu equipo ya usa."
     },
     "licencias": {
-      "_componente": "Credencial de partner: KommoBadge (sello oficial, enlazado a kommo.com) + ScriptList variant=steps (3 pasos) + nota de precios; sin precios publicados",
+      "_componente": "Credencial de partner: KommoBadge (sello oficial, enlazado a kommo.com) + certificado de partnership (imagen que abre su versión grande; Rik Landeros, 2026-12-04) + ScriptList variant=steps (3 pasos) + nota de precios; sin precios publicados",
       "rail": "Licencias",
       "eyebrow": "Licencias con un partner oficial",
       "h2": { "text": "Tus licencias de Kommo,", "soft": "con quien también las implementa." },
@@ -165,6 +165,12 @@
         { "term": "Incluye", "value": "Licencias, implementación, agentes de IA y capacitación" },
         { "term": "Atención", "value": "En español, desde Guadalajara, por WhatsApp y correo" }
       ],
+      "certificate": {
+        "src": "/img/kommo/certificado-partner-kommo-880.webp",
+        "full": "/img/kommo/certificado-partner-kommo-1600.webp",
+        "alt": "Certificado de Partnership de Kommo a nombre de Rik Landeros: superó el examen de certificación Kommo Partner y recibe el título de Partner Oficial de Kommo.",
+        "caption": "Certificado de Partner Oficial de Kommo, emitido por Kommo a nombre de Rik Landeros. Ábrelo para verlo completo."
+      },
       "credentialNote": "Verifica el sello: enlaza al sitio oficial de Kommo.",
       "items": [
         { "n": "01", "title": "Vemos quién lo usará", "line": "Revisamos tu equipo, tus canales y cuántas conversaciones atiendes." },

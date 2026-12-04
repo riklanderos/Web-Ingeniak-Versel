@@ -699,7 +699,16 @@ for (const s of list) if (kindOf(s) === 'scene') { const x = scenePlate(s); scen
                     ))}
                   </dl>
                 )}
-                {c.credentialNote && <Copy text={c.credentialNote} as="p" class="t-micro plt-cred__foot" />}
+                {/* Certificado de partnership emitido por Kommo: la miniatura abre la versión grande en otra pestaña */}
+                {c.certificate?.src && (
+                  <figure class="plt-cred__cert">
+                    <a class="plt-cred__cert-a" href={c.certificate.full ?? c.certificate.src} target="_blank" rel="noopener">
+                      <img src={c.certificate.src} alt={c.certificate.alt} width="880" height="640" loading="lazy" decoding="async" />
+                    </a>
+                    {c.certificate.caption && <figcaption class="t-micro plt-cred__cert-cap">{c.certificate.caption}</figcaption>}
+                  </figure>
+                )}
+                {c.credentialNote &&<Copy text={c.credentialNote} as="p" class="t-micro plt-cred__foot" />}
               </div>
             </div>
             {steps.length > 0 && <ScriptList variant="steps" rows={steps} label={c.eyebrow} class="plt-lic__steps" />}
