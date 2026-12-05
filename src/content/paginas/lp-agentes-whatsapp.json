@@ -1,0 +1,231 @@
+{
+  "pageId": "lp-agentes-whatsapp",
+  "url": "/lp/agentes-ia-whatsapp/",
+  "estado": "aprobado",
+  "autor": "Equipo de Ingeniak (redactado con IA)",
+  "aprobadoPor": "Rik Landeros",
+  "actualizado": "2026-12-04",
+  "pendientes": [
+    "LANDING DE ANUNCIOS · 2026-12-04, pedida por Rik Landeros: destino de los anuncios de agentes de IA para WhatsApp, con una sola acción (pedir cotización llenando el formulario). Oculta y sin indexar.",
+    "TEXTO REUTILIZADO · definicion, senales, capacidades, inversion, faq y cta-final son el texto ya aprobado de /servicios/agentes-ia-whatsapp/ (src/content/paginas/agentes-whatsapp.json), sin cifras ni hechos nuevos. En capacidades se quitó el enlace de la fila 04 para que la visita no salga de la landing; en faq salió G02 porque su texto ya es la definición de arriba.",
+    "TEXTO NUEVO · aprobado por Rik Landeros el 2026-12-04 («Sí, publícala») · hero.eyebrow, hero.h1 (repite el título y la descripción del anuncio: «Agentes de IA para WhatsApp» + «responde, califica y agenda 24/7»), hero.lede (primera oración armada con frases ya publicadas), hero.starter (rótulos de la tarjeta; las opciones son las del formulario, de src/data/cotizar.json), hero.ctaSecondary.waMessage y la sección que-sigue (pasos de la pantalla de éxito del formulario más el plazo de 7 a 30 días de inversion.remate)."
+  ],
+  "sections": {
+    "hero": {
+      "_componente": "SharedTake + ImageSection hero (home-sistema-2-atender) + UI registrada en el teléfono + QuoteStarter (primera pregunta del formulario)",
+      "rail": "Portada",
+      "eyebrow": "Ingeniak · Agentes de IA",
+      "h1": {
+        "text": "Agentes de IA para WhatsApp",
+        "soft": "que responden, califican y agendan 24/7",
+        "lit": "IA"
+      },
+      "lede": "Un agente de IA conectado a tu CRM atiende cada conversación con la información de tu negocio. En una clínica dental de Monterrey, el tiempo de respuesta bajó {{metric:dental-respuesta|prose}}.",
+      "starter": {
+        "label": "Cotizar proyecto",
+        "question": "¿Qué quieres lograr primero?",
+        "hint": "Elige una opción y sigue con tu cotización.",
+        "objetivos": ["respuesta", "prospectos", "orden", "tiempo"],
+        "otro": "Otro objetivo"
+      },
+      "ctaPrimary": {
+        "label": "Cotizar proyecto"
+      },
+      "ctaSecondary": {
+        "label": "Escríbele a Kain",
+        "waMessage": "Hola Kain, vi su anuncio de agentes de IA para WhatsApp y quiero ver cómo atenderías a mis clientes."
+      },
+      "ui": {
+        "bubbles": [
+          {
+            "who": "cliente",
+            "text": "Hola, ¿tienen lugar mañana?",
+            "time": "11:48 p. m."
+          },
+          {
+            "who": "kain",
+            "text": "¡Hola! Sí: mañana a las 10:30 o a las 17:00. ¿Cuál te aparto?"
+          }
+        ],
+        "status": "Respondido en segundos",
+        "timeLabel": "Hora ilustrativa"
+      }
+    },
+    "definicion": {
+      "_componente": "Intertitle sobre la toma desenfocada + DefinitionBlock (G02) + MetricRow",
+      "rail": "Resultados",
+      "eyebrow": "Definición",
+      "definition": {
+        "heading": "¿Qué es un agente de IA para WhatsApp?",
+        "faqId": "G02"
+      },
+      "body": [
+        "Las respuestas automáticas de WhatsApp Business mandan un texto fijo, el mismo para todos. Un agente de IA para WhatsApp Business conversa: entiende la pregunta como la escribió el cliente, consulta tu información y ejecuta el siguiente paso, ya sea apartar la cita, crear el lead o avisarle a tu equipo."
+      ],
+      "metricRow": {
+        "title": "Resultados medidos en producción",
+        "metricIds": ["dental-citas", "salud-citas-mes", "sistemas"],
+        "sourceNote": true
+      }
+    },
+    "senales": {
+      "_componente": "ImageSection mid (persona, tone=dolor, subject-left, mobile split) + PainList mode=draw",
+      "rail": "Señales",
+      "eyebrow": "Señales de que lo necesitas",
+      "h2": {
+        "text": "Tu WhatsApp",
+        "soft": "ya no da abasto."
+      },
+      "lede": "Si reconoces dos o más, un agente de IA te devuelve horas de trabajo y conversaciones que hoy se enfrían.",
+      "items": [
+        {
+          "pain": "Contestas horas después, o al día siguiente.",
+          "painLine": "Para entonces, el cliente ya le escribió a alguien más.",
+          "fix": "Kain responde en segundos, con la información de tu negocio."
+        },
+        {
+          "pain": "Las mismas preguntas, todo el día.",
+          "painLine": "Precio, horario, ubicación, si hay lugar. Tu equipo copia y pega.",
+          "fix": "Kain las contesta con tus datos, no con un menú de opciones."
+        },
+        {
+          "pain": "Citas que nadie confirma.",
+          "painLine": "Y al día siguiente, huecos en la agenda.",
+          "fix": "Kain confirma y manda recordatorios sin que nadie se lo pida."
+        },
+        {
+          "pain": "Fuera de horario, nadie atiende.",
+          "painLine": "Las noches y los fines de semana se pierden.",
+          "fix": "Kain atiende 24/7 y pasa a una persona cuando hace falta."
+        }
+      ]
+    },
+    "capacidades": {
+      "_componente": "ScriptList (6 filas) + ChatSim mode=inline (script default) en teléfono de cristal sobre aura",
+      "rail": "Qué hace",
+      "eyebrow": "Qué hace tu agente",
+      "h2": {
+        "text": "Atiende, califica y agenda por ti,",
+        "soft": "a cualquier hora."
+      },
+      "items": [
+        {
+          "n": "01",
+          "title": "Responde en segundos",
+          "line": "Atención automática en WhatsApp a cualquier hora: el cliente recibe respuesta mientras todavía tiene el teléfono en la mano."
+        },
+        {
+          "n": "02",
+          "title": "Califica a cada prospecto",
+          "line": "Entiende lo que escribe el cliente en lenguaje natural y hace las preguntas que haría tu equipo."
+        },
+        {
+          "n": "03",
+          "title": "Agenda en tu calendario",
+          "line": "Le ofrece horarios al cliente y aparta la cita sin que nadie la capture."
+        },
+        {
+          "n": "04",
+          "title": "Registra todo en tu CRM",
+          "line": "Cada conversación y cada lead quedan en Kommo o GoHighLevel, en su etapa: un CRM con IA que se mantiene al día sin capturas a mano."
+        },
+        {
+          "n": "05",
+          "title": "Da seguimiento",
+          "line": "Manda recordatorios para que nadie falte y retoma las conversaciones pendientes."
+        },
+        {
+          "n": "06",
+          "title": "Con el modelo correcto",
+          "line": "Trabajamos con OpenAI, Anthropic (Claude) y Google (Gemini), y elegimos el que mejor resuelve tu proceso."
+        }
+      ],
+      "body": [
+        "Antes de encenderlo, cargamos lo que tu equipo contesta todos los días: servicios, horarios, políticas, zonas de entrega o requisitos. Y definimos contigo cuándo entra una persona de tu equipo y qué datos recibe."
+      ],
+      "chat": {
+        "mode": "inline",
+        "script": "default"
+      }
+    },
+    "inversion": {
+      "_componente": "Intertitle (una línea + 3 factores, sin tabla)",
+      "rail": "Inversión",
+      "eyebrow": "Inversión",
+      "h2": {
+        "text": "{{Price}}."
+      },
+      "lede": "El precio depende de tres cosas, no de un paquete:",
+      "items": [
+        {
+          "title": "Canales",
+          "line": "Dónde atiende el agente: WhatsApp, Instagram, Facebook Messenger, el chat de tu web o el correo."
+        },
+        {
+          "title": "Integraciones",
+          "line": "Tu CRM, tu calendario y los sistemas que el agente deba consultar."
+        },
+        {
+          "title": "Volumen",
+          "line": "Cuántas conversaciones atiende y cuántos procesos se automatizan alrededor."
+        }
+      ],
+      "remate": "Cotizas desde cualquier parte de México y te contactamos por WhatsApp y correo; el alcance exacto queda por escrito. Según lo que incluya, la implementación toma de 7 a 30 días."
+    },
+    "que-sigue": {
+      "_componente": "Intertitle + ScriptList (3 filas) + primario «Cotizar proyecto»",
+      "rail": "Qué sigue",
+      "eyebrow": "Qué sigue",
+      "h2": {
+        "text": "Pides tu cotización",
+        "soft": "y esto pasa después."
+      },
+      "items": [
+        {
+          "n": "01",
+          "title": "Nos cuentas tu proyecto",
+          "line": "Tres pasos cortos: qué necesitas, tu negocio y cómo te contactamos."
+        },
+        {
+          "n": "02",
+          "title": "Te contactamos en menos de 2 horas hábiles",
+          "line": "Por WhatsApp y por correo, para conocer los detalles de tu proyecto."
+        },
+        {
+          "n": "03",
+          "title": "Preparamos tu cotización",
+          "line": "Si tiene sentido para los dos, con alcance, tiempos y costo. Según lo que incluya, la implementación toma de 7 a 30 días."
+        }
+      ],
+      "cta": true
+    },
+    "faq": {
+      "_componente": "FAQAccordion",
+      "rail": "Preguntas",
+      "eyebrow": "Preguntas frecuentes",
+      "h2": {
+        "text": "Preguntas sobre agentes de IA",
+        "soft": "para WhatsApp."
+      },
+      "faqIds": ["W03", "W02", "W01", "G03", "G09"],
+      "footer": "¿Te quedó otra duda? Escríbele a Kain por WhatsApp o escríbenos a contacto@ingeniak.mx."
+    },
+    "cta-final": {
+      "_componente": "Dawn (cta-amanecer)",
+      "rail": "Cierre",
+      "eyebrow": "Tu siguiente paso",
+      "h2": {
+        "text": "¿Qué respondería un agente de IA",
+        "soft": "en tu WhatsApp?"
+      },
+      "lede": "Cuéntanos cómo atiendes y vendes hoy: con eso vemos qué puede resolver un agente de IA en tu WhatsApp y qué conviene automatizar primero.",
+      "ctaPrimary": {
+        "label": "Cotizar proyecto"
+      },
+      "ctaSecondary": {
+        "label": "Escríbele a Kain",
+        "waMessage": "Hola Kain, vi su anuncio de agentes de IA para WhatsApp y quiero ver cómo atenderías a mis clientes."
+      }
+    }
+  }
+}

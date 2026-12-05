@@ -15443,5 +15443,159 @@
       "owner": "Equipo SEO (brief) + agente (redacción)",
       "note": "Generado por scripts/blog-nuevo.mjs desde materiales/briefs/2026-12-03-agencia-gohighlevel-mexico.md el 2026-12-03. No se publica hasta estado \"aprobado\" (R1)."
     }
+  },
+  {
+    "id": "lp-agentes-whatsapp",
+    "group": "Conversión",
+    "url": "/lp/agentes-ia-whatsapp/",
+    "canonical": "https://ingeniak.mx/lp/agentes-ia-whatsapp/",
+    "indexable": false,
+    "status": "landing de anuncios (2026-12-04, pedido de Rik Landeros): destino de las campañas pagadas de agentes de IA para WhatsApp (anuncios en ChatGPT; Google Ads si se abre). Oculta y sin indexar para no competir con /servicios/agentes-ia-whatsapp/.",
+    "template": "T-ADS",
+    "purpose": "Recibir el clic del anuncio de agentes de IA para WhatsApp y llevarlo a una sola acción: pedir cotización llenando el formulario (la primera pregunta está en la portada; el resto, en el formulario de cotización).",
+    "primaryKeyword": "agentes de IA para WhatsApp",
+    "secondaryKeywords": [],
+    "title": "Agentes de IA para WhatsApp: cotiza tu proyecto | Ingeniak",
+    "titleLength": 58,
+    "metaDescription": "Tu WhatsApp responde, califica y agenda 24/7 con un agente de IA conectado a tu CRM. Cotiza tu proyecto: te contactamos en menos de 2 horas hábiles.",
+    "metaLength": 148,
+    "h1": "Agentes de IA para WhatsApp que responden, califican y agendan 24/7",
+    "breadcrumbs": [
+      {
+        "name": "Inicio",
+        "url": "/"
+      },
+      {
+        "name": "Agentes de IA para WhatsApp",
+        "url": "/lp/agentes-ia-whatsapp/"
+      }
+    ],
+    "sections": [
+      {
+        "order": 1,
+        "id": "hero",
+        "name": "Portada",
+        "cinematic": true,
+        "plate": {
+          "id": "home-sistema-2-atender",
+          "component": "SharedTake + ImageSection hero",
+          "layout": "subject-right",
+          "mirror": false,
+          "height": "hero",
+          "tone": "sol",
+          "mobile": "top",
+          "srcsetMax": 2752,
+          "priority": "P1"
+        }
+      },
+      {
+        "order": 2,
+        "id": "definicion",
+        "name": "Qué es y resultados",
+        "cinematic": false
+      },
+      {
+        "order": 3,
+        "id": "senales",
+        "name": "Señales de que lo necesitas",
+        "cinematic": true,
+        "plate": {
+          "id": "home-problema-a",
+          "component": "ImageSection mid tone=dolor",
+          "layout": "subject-left",
+          "mirror": false,
+          "height": "mid",
+          "tone": "dolor",
+          "mobile": "split",
+          "srcsetMax": 1920,
+          "priority": "P1"
+        }
+      },
+      {
+        "order": 4,
+        "id": "capacidades",
+        "name": "Qué hace tu agente",
+        "cinematic": false
+      },
+      {
+        "order": 5,
+        "id": "inversion",
+        "name": "Inversión",
+        "cinematic": false
+      },
+      {
+        "order": 6,
+        "id": "que-sigue",
+        "name": "Qué sigue",
+        "cinematic": false
+      },
+      {
+        "order": 7,
+        "id": "faq",
+        "name": "Preguntas frecuentes",
+        "cinematic": false
+      },
+      {
+        "order": 8,
+        "id": "cta-final",
+        "name": "Cierre",
+        "cinematic": true,
+        "plate": {
+          "id": "cta-amanecer",
+          "component": "Dawn",
+          "layout": "subject-right",
+          "mirror": false,
+          "height": "cta",
+          "tone": "sol",
+          "mobile": "top",
+          "srcsetMax": 1920,
+          "priority": "P1"
+        }
+      }
+    ],
+    "cinematicSections": [
+      "hero",
+      "senales",
+      "cta-final"
+    ],
+    "primaryCta": {
+      "label": "Cotizar proyecto",
+      "short": "Cotizar",
+      "href": "/contacto/#cotizar",
+      "action": "cotizar"
+    },
+    "secondaryCta": {
+      "label": "Escríbele a Kain",
+      "waMessage": "Hola Kain, vi su anuncio de agentes de IA para WhatsApp y quiero ver cómo atenderías a mis clientes.",
+      "href": "https://wa.me/523321017799?text=Hola%20Kain%2C%20vi%20su%20anuncio%20de%20agentes%20de%20IA%20para%20WhatsApp%20y%20quiero%20ver%20c%C3%B3mo%20atender%C3%ADas%20a%20mis%20clientes."
+    },
+    "internalLinks": [
+      "/aviso-privacidad/"
+    ],
+    "jsonLd": [
+      "WebPage"
+    ],
+    "redirectsFrom": [],
+    "notes": "Landing oculta de anuncios: nav reducida (logo + «Cotizar»), barra móvil propia y footer mínimo. Reutiliza la plantilla de servicio (ServiceTemplate en modo anuncios) con la primera pregunta del formulario en la portada. Una versión por anuncio: cada una es una entrada T-ADS con su texto en src/content/paginas/<id>.json y se sirve desde src/pages/lp/[slug].astro.",
+    "folio": "607",
+    "hidden": true,
+    "footerAnchors": [
+      {
+        "label": "Resultados",
+        "href": "#definicion"
+      },
+      {
+        "label": "Qué hace",
+        "href": "#capacidades"
+      },
+      {
+        "label": "Inversión",
+        "href": "#inversion"
+      },
+      {
+        "label": "Preguntas",
+        "href": "#faq"
+      }
+    ]
   }
 ]

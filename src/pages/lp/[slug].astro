@@ -1,0 +1,22 @@
+---
+// /lp/<slug>/ · T-ADS · landings de anuncios (pedido de Rik Landeros, 2026-12-04). Una por anuncio o grupo de anuncios:
+// cada entrada de sitemap.json con template "T-ADS" bajo /lp/ que ya tenga su texto en src/content/paginas/<page.id>.json.
+// Son páginas ocultas y sin indexar (hidden: true, indexable: false): encabezado reducido (logo + «Cotizar»), barra móvil
+// propia y footer mínimo; fuera de sitemap.xml, llms*.txt, ⌘K y menús. Usan la plantilla de servicio en su modo de anuncios:
+// misma composición y animaciones, con la primera pregunta del formulario de cotización en la portada (QuoteStarter).
+// Para otra versión: nueva entrada en sitemap.json (copiar lp-agentes-whatsapp), su JSON de texto y su prefill en cotizar.json.
+import ServiceTemplate from '../../components/templates/ServiceTemplate.astro';
+import { pages, getCopy } from '../../lib/site';
+
+export function getStaticPaths() {
+  const copies = import.meta.glob('../../content/paginas/*.json', { eager: true, import: 'default' }) as Record<string, any>;
+  const ids = new Set(Object.keys(copies).map((k) => k.split('/').pop()!.replace(/\.json$/, '')));
+  return (pages as any[])
+    .filter((p) => p.template === 'T-ADS' && /^\/lp\/[^/]+\/$/.test(p.url) && ids.has(p.id))
+    .map((p) => ({ params: { slug: p.url.split('/')[2] }, props: { page: p } }));
+}
+
+const { page } = Astro.props as { page: any };
+const copy = getCopy(page.id);
+---
+<ServiceTemplate page={page} copy={copy} />

@@ -1848,6 +1848,31 @@ a.svc-ind__link:is(:hover,:focus-visible){background:linear-gradient(90deg,rgb(0
 .svc-chn__l .icon{width:1em;height:1em;color:var(--cyan)}
 .svc-chn__sq{width:.6em;height:.6em;flex:none;border-radius:2px;background:var(--cyan);box-shadow:var(--glow-cyan)}
 .svc-hero__badge{margin-top:var(--s-5)}
+/* ── T-ADS · landings de anuncios (src/pages/lp/[slug].astro, body.svc.ads): la portada lleva la primera pregunta del
+   formulario de cotización (QuoteStarter) en lugar de la fila de botones. El titular repite el anuncio en dos voces: la
+   primera a tamaño de portada y la segunda (lo que hace el agente) a media escala, para que titular, prueba y tarjeta
+   quepan en el primer pantallazo. La tarjeta termina antes de la superficie de cristal del teléfono. ── */
+body.ads .svc-hero .svc-h1{--h1-fit:.92!important;max-width:none}
+body.ads .svc-hero .svc-h1 .soft{font-size:.5em;line-height:1.2;letter-spacing:-.015em;margin-top:.32em;max-width:22ch}
+body.ads .svc-hero__lede{max-width:46ch;font-size:1.0625rem;line-height:1.6}
+body.ads .svc-hero .qs{max-width:min(100%,472px)}
+.svc-cap__cta{margin-top:var(--s-7)}
+@media (min-width:768px) and (min-aspect-ratio:5/6) and (max-height:820px){
+  body.ads .svc-hero .qs{margin-top:var(--s-5)}
+  body.ads .svc-hero .qs__hint{display:none}
+  body.ads .svc-hero .qs__card{padding:14px 16px 12px}
+  body.ads .svc-hero .qs__opts{margin-top:12px}
+  body.ads .svc-hero .qs__opt{min-height:46px;padding:7px 12px}
+}
+/* Columna de texto angosta (tableta horizontal, portátil chico): la primera frase baja un punto para que la tarjeta suba */
+@media (min-width:768px) and (max-width:1199px) and (min-aspect-ratio:5/6){
+  body.ads .svc-hero__lede{font-size:1rem;line-height:1.5}
+  body.ads .svc-hero .qs__micro{flex-basis:100%}
+}
+@media (max-width:767px),(max-aspect-ratio:5/6){
+  body.ads .svc-hero .svc-h1 .soft{font-size:.56em;max-width:none}
+  body.ads .svc-hero .qs{max-width:none}
+}
 /* Rama de luz de la portada que no nace en el borde de la tarjeta de la UI (ver el script de ServiceTemplate): no se pinta */
 .svc-hero > svg.branch.svc-branch-off{display:none!important}
 /* Entrada: la portada al cargar (después de la mini firma); las escenas al entrar (scroll). Sin JS o con movimiento

@@ -19,7 +19,7 @@ import { SITE } from '../../lib/site';
 import { QUOTE, quoteAttrs, quoteHref } from '../layout/cta';
 import { currentLang, L, twinOf, HTML_LANG } from '../../lib/i18n';
 
-type Cta = { label?: string; short?: string; href?: string } | null;
+type Cta = { label?: string; short?: string; href?: string; action?: string } | null;
 interface Props { variant?: 'full' | 'reduced'; current?: string; waHref?: string; cta?: Cta }
 const { variant = 'full', current = '', waHref = SITE.waBase, cta } = Astro.props;
 const full = variant === 'full';
@@ -41,10 +41,12 @@ const showLang = full || !!twin;
 // Reducida: el CTA de la landing siempre reserva en la página (#agenda); nunca la agenda externa (R17, check-cta).
 const landingHref = (h?: string) => (h && h.startsWith('#') ? h : '#agenda');
 const showCta = full || !!cta?.label;
-const ctaHref = full ? quoteHref(current) : landingHref(cta?.href);
+// Landing de anuncios (primaryCta.action === 'cotizar'): su CTA es el disparador del formulario de cotización, igual que en las públicas.
+const landingQuote = !full && cta?.action === 'cotizar';
+const ctaHref = full || landingQuote ? quoteHref(current) : landingHref(cta?.href);
 const ctaLabel = full ? QUOTE.label : cta?.label ?? '';
 const ctaShort = full ? QUOTE.short : cta?.short ?? cta?.label ?? '';
-const ctaAttrs = full ? quoteAttrs('header') : { 'data-section': 'header' };
+const ctaAttrs = full || landingQuote ? quoteAttrs('header') : { 'data-section': 'header' };
 ---
 <header class="hdr" data-hdr data-variant={variant}>
   <span class="hdr__glass" aria-hidden="true"></span>

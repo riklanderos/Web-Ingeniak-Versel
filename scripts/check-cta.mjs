@@ -63,7 +63,7 @@ function catalog() {
   if (!existsSync(p)) return null;
   try {
     const c = JSON.parse(readFileSync(p, 'utf8'));
-    return { servicio: new Set((c.servicios ?? []).map((x) => x.slug)), industria: new Set((c.industrias ?? []).map((x) => x.slug)) };
+    return { servicio: new Set((c.servicios ?? []).map((x) => x.slug)), industria: new Set((c.industrias ?? []).map((x) => x.slug)), objetivo: new Set((c.objetivos ?? []).map((x) => x.slug)) };
   } catch { return null; }
 }
 /** ¿El href apunta a una landing oculta, a /agendar/…, a #agenda o a la agenda externa de v1? */
@@ -114,11 +114,11 @@ export async function run(opts) {
       else R.fail(route, `id="cotizar" repetido ${dupIds.length} veces (${dupIds.map((x) => `<${x.tag}>`).join(', ')})${route === '/contacto/' ? ': en /contacto/ solo se acepta <section id="cotizar"> antes del <dialog>' : ''}`);
     }
     // ── 5. slugs de prefill (todas las páginas)
-    if (CAT) for (const el of findAll(root, (x) => 'data-cotizar-servicio' in x.attrs || 'data-cotizar-industria' in x.attrs)) {
-      for (const k of ['servicio', 'industria']) {
+    if (CAT) for (const el of findAll(root, (x) => 'data-cotizar-servicio' in x.attrs || 'data-cotizar-industria' in x.attrs || 'data-cotizar-objetivo' in x.attrs)) {
+      for (const k of ['servicio', 'industria', 'objetivo']) {
         const v = el.attrs[`data-cotizar-${k}`];
         if (v == null || v === '') continue;
-        for (const slug of v.split(/\s+/).filter(Boolean)) if (!CAT[k].has(slug)) R.fail(route, `data-cotizar-${k}="${v}": "${slug}" no está en src/data/cotizar.json → ${k === 'servicio' ? 'servicios' : 'industrias'} (<${el.tag}>${where(el)})`);
+        for (const slug of v.split(/\s+/).filter(Boolean)) if (!CAT[k].has(slug)) R.fail(route, `data-cotizar-${k}="${v}": "${slug}" no está en src/data/cotizar.json → ${k === 'servicio' ? 'servicios' : k === 'objetivo' ? 'objetivos' : 'industrias'} (<${el.tag}>${where(el)})`);
       }
     }
     const robots = metaContent(root, 'robots') ?? '';

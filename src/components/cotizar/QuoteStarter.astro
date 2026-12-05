@@ -1,0 +1,112 @@
+---
+// QuoteStarter · primera pregunta del formulario de cotización, a la vista en la portada de una landing de anuncios
+// (pedido de Rik Landeros, 2026-12-04). No es otro formulario: cada opción es un disparador del modal de cotización
+// ([data-cotizar], contrato de CAMBIO-COTIZAR §1.2) que además lleva
+//   data-cotizar-objetivo="<slug>"  → marca esa respuesta en «¿Qué quieres lograr primero?»
+//   data-cotizar-avanzar            → si el paso 1 ya está completo (servicio de la página + objetivo), abre en el paso 2
+// (los dos los lee src/scripts/cotizar/quote.ts). Las opciones salen de src/data/cotizar.json → objetivos, con sus mismos
+// rótulos, y el resto del formulario, el borrador, la validación, el envío y la medición son los de siempre.
+// Sin JS cada opción es un enlace a /contacto/#cotizar (el formulario completo).
+import Icon from '../ui/Icon.astro';
+import { COTIZAR, QUOTE, quoteAttrs } from '../layout/cta';
+
+interface Props {
+  /** data-section de los disparadores (atribución): 'hero' por defecto. */
+  section?: string;
+  /** Slugs de cotizar.json → objetivos, en el orden en que se muestran. */
+  objetivos?: string[];
+  label?: string;
+  question?: string;
+  hint?: string;
+  /** Texto del enlace para quien no se ve en ninguna opción (abre el formulario en el paso 1). */
+  otro?: string;
+  micro?: string;
+  class?: string;
+}
+const {
+  section = 'hero', objetivos = ['respuesta', 'prospectos', 'orden', 'tiempo'], label = QUOTE.label,
+  question = '¿Qué quieres lograr primero?', hint, otro, micro = QUOTE.micro, class: cls,
+} = Astro.props;
+
+const cat: any[] = COTIZAR?.objetivos ?? [];
+const opts = objetivos.map((slug) => cat.find((o) => o.slug === slug)).filter(Boolean) as { slug: string; label: string; glyph?: string | null }[];
+const paso = String(COTIZAR?.textos?.pasoDe ?? 'Paso {n} de 3').replace('{n}', '1');
+const groups = String(micro ?? '').split(/\s+·\s+/).filter(Boolean);
+const attrs = quoteAttrs(section);
+---
+{opts.length > 0 && (
+  <div class:list={['qs', cls]} data-qs>
+    <div class="qs__card glass-panel">
+      <p class="qs__top">
+        <span class="t-label t-label--cyan qs__label"><span class="node" aria-hidden="true"></span>{label}</span>
+        <span class="qs__prog" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span>
+        <span class="t-micro qs__step">{paso}</span>
+      </p>
+      <p class="qs__q" id="qs-q">{question}</p>
+      {hint && <p class="t-small qs__hint">{hint}</p>}
+      <ul class="qs__opts" role="list" aria-labelledby="qs-q">
+        {opts.map((o, i) => (
+          <li style={`--i:${i}`}>
+            <a class="chip-opt qs__opt" href={QUOTE.href} {...attrs} data-cotizar-objetivo={o.slug} data-cotizar-avanzar>
+              {o.glyph ? <Icon name={o.glyph} size={20} class="chip-opt__g" /> : <span class="chip-opt__dot" aria-hidden="true"></span>}
+              <span class="chip-opt__t">{o.label}</span>
+              <Icon name="arrow" size={16} class="qs__go" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="qs__foot">
+      {groups.length > 0 && (
+        <p class="t-micro btn-micro qs__micro">{groups.map((g, i) => <>{i > 0 && ' · '}<span class="tpl-nw">{g}</span></>)}</p>
+      )}
+      {otro && <a class="lnk qs__lnk" href={QUOTE.href} {...attrs}>{otro}<Icon name="arrow" size={16} /></a>}
+    </div>
+  </div>
+)}
+
+<style is:global>
+  /* Tarjeta de cristal en la columna de texto de la portada. El ancho lo pone la columna; nunca crece hacia el sujeto. */
+  .qs{margin-top:var(--s-6);width:100%;max-width:560px}
+  .qs__card{padding:18px 18px 16px;box-shadow:var(--e-2),var(--e-hi)}
+  .qs__top{display:flex;align-items:center;gap:12px;margin:0}
+  .qs__label{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+  .qs__prog{display:inline-flex;gap:4px;margin-left:auto}
+  .qs__prog i{width:18px;height:3px;border-radius:2px;background:var(--hair-2)}
+  .qs__prog i.is-on{background:var(--cyan);box-shadow:var(--glow-cyan)}
+  .qs__step{white-space:nowrap}
+  .qs__q{margin:14px 0 0;font:500 1.25rem/1.25 var(--f-display);letter-spacing:-.01em;color:var(--text)}
+  .qs__hint{margin:4px 0 0}
+  .qs__opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 0;padding:0;list-style:none}
+  .qs__opt{height:100%;min-height:52px;padding:9px 12px;gap:10px;font-size:.875rem;text-decoration:none;background:rgb(4 8 20 / .42)}
+  .qs__opt .chip-opt__g{color:var(--cyan)}
+  /* La flecha solo cabe cuando la opción ocupa todo el ancho (una por fila); en dos columnas el rótulo necesita ese espacio */
+  .qs__go{display:none;flex:none;margin-left:auto;color:var(--muted);transition:translate var(--d-cut) var(--ease-ui),color var(--d-cut) var(--ease-ui)}
+  .qs__opt:is(:hover,:focus-visible){background:rgb(0 229 255 / .10);box-shadow:inset 0 0 0 1px rgb(0 229 255 / .6),inset 0 0 24px rgb(0 229 255 / .08);color:var(--text)}
+  .qs__opt:is(:hover,:focus-visible) .qs__go{color:var(--cyan);translate:3px 0}
+  .qs__opt:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+  .qs__opt:active{scale:.985}
+  .qs__foot{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:6px 16px;margin-top:var(--s-3)}
+  .qs__micro{margin:0;flex:1 1 220px;min-width:0}
+  .qs__lnk{flex:none;font-size:14px;padding:2px 0 6px;color:var(--text-2)}
+  /* Columna angosta (teléfono, tableta vertical o la columna junto a la placa): una opción por fila */
+  @media (max-width:767px),(max-aspect-ratio:5/6){
+    .qs{margin-top:var(--s-5);max-width:none}
+    .qs__card{padding:16px 14px 14px}
+    .qs__q{font-size:1.125rem;margin-top:12px}
+    .qs__hint{display:none}
+    .qs__opts{grid-template-columns:minmax(0,1fr);gap:6px;margin-top:12px}
+    .qs__top{gap:8px}
+    .qs__prog i{width:10px}
+    .qs__opt{min-height:46px}
+    .qs__go{display:block}
+  }
+  @media (max-width:379px){.qs__prog{display:none}.qs__step{margin-left:auto}}
+  /* Entrada: las opciones se asientan una tras otra. Solo se mueven: nunca se ocultan, porque son la acción principal de la
+     página y tienen que poder tocarse desde el primer instante (también si la animación no llega a correr). */
+  @media (prefers-reduced-motion:no-preference){
+    html.js:not([data-motion="reduced"]) .qs__opts > li{animation:qs-in .6s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(.2s + var(--i,0) * .07s)}
+    @keyframes qs-in{from{translate:0 10px}to{translate:0 0}}
+  }
+  @media (forced-colors:active){.qs__opt{border:1px solid ButtonText}}
+</style>

@@ -22,7 +22,7 @@ import { gaClientId } from '../ga-cliente';
 import { PASOS, ORDEN, pasoDe, sanear, validar, primerError, type Campo, type Datos, type Errores } from './validar';
 
 type Origen = 'cta' | 'hash' | 'api';
-export type OpenOpts = { trigger?: HTMLElement | null; servicio?: string; industria?: string; section?: string; origen?: Origen };
+export type OpenOpts = { trigger?: HTMLElement | null; servicio?: string; industria?: string; objetivo?: string; avanzar?: boolean; section?: string; origen?: Origen };
 type Step = 1 | 2 | 3;
 type State = 'form' | 'sending' | 'done' | 'fail';
 
@@ -173,10 +173,13 @@ export function open(o: OpenOpts = {}) {
   if (!openedAt) openedAt = performance.now();
   if (!dlg.open) { try { dlg.showModal(); } catch { dlg.setAttribute('open', ''); } }
   isOpen = true;
+  const salto = state === 'form' && avanzar(t, o);
   if (state === 'done') { focusEl($('#qm-done-h')); }
   else if (state === 'fail') { focusEl($('#qm-fail-h')); }
-  else { showStep(step, false); focusEl($('#qm-title')); }
+  else { showStep(salto ? 2 : step, false); focusEl($('#qm-title')); }
   track('cotizar_open', { section, origen: o.origen ?? 'api', ...pre });
+  // Mismo evento que al pasar del paso 1 al 2 con «Continuar»: el embudo de pasos no pierde a quien entra por la pregunta.
+  if (salto) track('cotizar_step', { step: 2 });
 }
 
 export function close() {
@@ -211,13 +214,14 @@ function onClosed() {
 /* ───────────────────────── Prefill (§1.3) ───────────────────────── */
 const SERV = new Set(cat.servicios.map((s) => s.slug));
 const IND = new Set(cat.industrias.map((s) => s.slug));
+const OBJ = new Set(cat.objetivos.map((s) => s.slug));
 const EXCL = cat.servicios.find((s: any) => s.exclusive)?.slug ?? 'no-seguro';
 function nearest(t: HTMLElement | null, attr: string): string {
   const from = t ?? d.body;
   return (from.closest(`[${attr}]`)?.getAttribute(attr) ?? '').trim();
 }
-function prefill(t: HTMLElement | null, o: OpenOpts): { servicio?: string; industria?: string } {
-  const out: { servicio?: string; industria?: string } = {};
+function prefill(t: HTMLElement | null, o: OpenOpts): { servicio?: string; industria?: string; objetivo?: string } {
+  const out: { servicio?: string; industria?: string; objetivo?: string } = {};
   const sRaw = (t ? nearest(t, 'data-cotizar-servicio') : '') || o.servicio || nearest(null, 'data-cotizar-servicio');
   const iRaw = (t ? nearest(t, 'data-cotizar-industria') : '') || o.industria || nearest(null, 'data-cotizar-industria');
   let slugs = sRaw.split(/[\s,]+/).filter((s) => SERV.has(s));
@@ -232,7 +236,22 @@ function prefill(t: HTMLElement | null, o: OpenOpts): { servicio?: string; indus
     const sel = form.elements.namedItem('industria') as HTMLSelectElement | null;
     if (sel && !sel.value) { sel.value = iRaw; markSelect(sel); }
   }
+  // Primera pregunta contestada fuera del modal (QuoteStarter de las landings de anuncios): la opción que la persona
+  // acaba de tocar manda sobre lo que hubiera en el borrador.
+  const oRaw = (t?.getAttribute('data-cotizar-objetivo') ?? o.objetivo ?? '').trim();
+  if (OBJ.has(oRaw)) {
+    out.objetivo = oRaw;
+    named('objetivo').forEach((b) => { b.checked = b.value === oRaw; });
+    setError('objetivo', null);
+    saveDraft();
+  }
   return out;
+}
+/** ¿Abrir directo en el paso 2? Solo si el disparador lo pide (data-cotizar-avanzar / avanzar), el formulario está en el
+ *  paso 1 y ese paso ya no tiene pendientes (servicio de la página + objetivo elegido). Si falta algo, abre en el paso 1. */
+function avanzar(t: HTMLElement | null, o: OpenOpts): boolean {
+  if (step !== 1 || !(t?.hasAttribute('data-cotizar-avanzar') || o.avanzar)) return false;
+  return !Object.keys(validar(sanear(collect()), PASOS[1])).length;
 }
 
 /* ───────────────────────── Borrador ───────────────────────── */

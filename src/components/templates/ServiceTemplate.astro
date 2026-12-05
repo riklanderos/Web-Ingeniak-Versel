@@ -46,6 +46,7 @@ import KommoBadge from '../ui/KommoBadge.astro';
 import Icon from '../ui/Icon.astro';
 import { annotateFigures, esc, logoUrl, logoWide, TOOLS, VKTOR, SIM } from '../ui/ui-data';
 import HeroCtas from './HeroCtas.astro';
+import QuoteStarter from '../cotizar/QuoteStarter.astro';
 import { primaryLabel, quoteLink, QUOTE } from '../layout/cta';
 import Aura from './Aura.astro';
 import { ledeParts, eyebrowRepeatsCrumbs, builtCrumbs, builtRelated } from './heroKit';
@@ -56,13 +57,16 @@ interface Props { page: Page; copy: any }
 const { page, copy } = Astro.props;
 const P = page as any;
 const C: Record<string, any> = copy?.sections ?? {};
+/* Landing de anuncios (T-ADS, src/pages/lp/[slug].astro): misma plantilla, sin migas, con la primera pregunta del formulario
+   de cotización en la portada (QuoteStarter) en lugar de la fila de botones. */
+const ads = P.template === 'T-ADS';
 
 /* ── Secciones en el orden del sitemap (sin condicionales ni las que el copy omite) ── */
 const list = ((P.sections ?? []) as any[]).filter((s) => s?.id && C[s.id] && !C[s.id]._omitir && s.status !== 'conditional');
 
 const DEF = ['definicion', 'que-es'];
 const PAIN = ['senales', 'dolores'];
-const SCRIPT = ['capacidades', 'entregables', 'que-hacemos', 'incluye', 'construimos', 'implementamos', 'que-automatizamos', 'casos-uso', 'contenido', 'licencias'];
+const SCRIPT = ['capacidades', 'entregables', 'que-hacemos', 'incluye', 'construimos', 'implementamos', 'que-automatizamos', 'casos-uso', 'contenido', 'licencias', 'que-sigue'];
 const TWO = ['vs-chatbot', 'comparativa', 'selector', 'fit', 'si-no', 'antes-despues'];
 const SCENE = ['crm-vivo', 'agente-chat', 'calendario', 'este-sitio', 'dashboard', 'como-medimos', 'kain-ejemplo', 'vktor-cine'];
 type Kind = 'hero' | 'def' | 'pain' | 'script' | 'flow' | 'compare' | 'two' | 'logos' | 'cases' | 'ind' | 'vktor' | 'price' | 'faq' | 'related' | 'dawn' | 'scene' | 'generic';
@@ -511,7 +515,7 @@ const relS = list.find((s) => s.id === 'relacionados');
 const prefer = [...((C.casos?.rows ?? []) as any[]).map((r) => r.href), ...((C.industrias?.items ?? []) as any[]).map((r) => r.href)].filter(Boolean);
 const relItems: any[] = relS ? builtRelated(C.relacionados?.items, { self: P.url, want: 3, prefer }) : [];
 ---
-<BaseLayout page={page} lcpPlate={lcp} lcpSrcsetMax={hp.srcsetMax ?? 2752} bodyClass="svc">
+<BaseLayout page={page} lcpPlate={lcp} lcpSrcsetMax={hp.srcsetMax ?? 2752} bodyClass={ads ? "svc ads" : "svc"}>
   {blocks.map((b) => {
     const { s, c } = b;
     const p = plateOf(s);
@@ -723,14 +727,19 @@ const relItems: any[] = relS ? builtRelated(C.relacionados?.items, { self: P.url
           class={h1Fit < 1 ? "svc-hero svc-hero--long tpl-hero" : "svc-hero tpl-hero"} data-svc="hero"
         >
           {/* R3: crumbs O etiqueta, nunca ambas en el intro móvil (los crumbs se quedan en escritorio) */}
-          <Breadcrumbs page={page} items={builtCrumbs((page as any).breadcrumbs)} class="tpl-mhide" />
-          {c.eyebrow && <p class:list={['t-label t-label--cyan eyebrow', heroEyebrowDup && 'tpl-dhide']}><span class="node" aria-hidden="true"></span>{c.eyebrow}</p>}
+          {!ads && <Breadcrumbs page={page} items={builtCrumbs((page as any).breadcrumbs)} class="tpl-mhide" />}
+          {c.eyebrow && <p class:list={['t-label t-label--cyan eyebrow', !ads && heroEyebrowDup && 'tpl-dhide']}><span class="node" aria-hidden="true"></span>{c.eyebrow}</p>}
           <h1 id={`${s.id}-t`} class="t-display-2 svc-h1" data-split set:html={head(c.h1, true)} style={h1Fit < 1 ? `--h1-fit:${h1Fit}` : undefined} />
           {c.lede && (
             <p class="t-lede t-lede--2 svc-hero__lede"><Copy text={heroLede.intro} />{heroLede.rest && <span class="tpl-mhide"> <Copy text={heroLede.rest} /></span>}</p>
           )}
-          <HeroCtas label={primaryLabel(c)} section="hero"
-            waHref={wa(c)} waLabel={c.ctaSecondary?.label ?? 'Escríbele a Kain'} />
+          {ads ? (
+            <QuoteStarter section="hero" objetivos={c.starter?.objetivos} label={c.starter?.label} question={c.starter?.question}
+              hint={c.starter?.hint} otro={c.starter?.otro} />
+          ) : (
+            <HeroCtas label={primaryLabel(c)} section="hero"
+              waHref={wa(c)} waLabel={c.ctaSecondary?.label ?? 'Escríbele a Kain'} />
+          )}
           {/* Sello de Kommo (único partner) cuando el copy lo pide en la portada (hero.badge) */}
           {c.badge && <div class="svc-hero__badge"><KommoBadge size="sm" text={/latam/i.test(String(c.badge))} /></div>}
           {heroLines && heroPanel && <LightBranch from="mano" via=".svc-ui" />}
@@ -867,6 +876,8 @@ const relItems: any[] = relS ? builtRelated(C.relacionados?.items, { self: P.url
               {built(c.links).length > 0 && (
                 <p class="svc-links" data-reveal>{built(c.links).map((l: any) => <a class="lnk" href={l.href} {...l.attrs} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener' : undefined}>{l.label}<Icon name={l.external ? 'external' : 'arrow'} size={16} /></a>)}</p>
               )}
+              {/* Primario a media página (`cta: true` en el copy; hoy solo «Qué sigue» de las landings de anuncios) */}
+              {c.cta && <div class="ctas svc-cap__cta" data-reveal><Btn variant="primary" cotizar data-section={s.id} label={primaryLabel(c)} micro /></div>}
             </div>
             {tabs && (
               <div class="svc-cap__aside">

@@ -95,6 +95,8 @@ export const RUTAS = Object.freeze({
   '/blog/n8n-vs-zapier-vs-make/': 'art-n8n',
   '/blog/servicios-como-software/': 'art-servicios-software',
   '/discovery/': 'discovery',
+  // Landings de anuncios (T-ADS, src/pages/lp/): etiqueta pagina-lp-<id> en Kommo, para saber que la cotización vino de un anuncio.
+  '/lp/agentes-ia-whatsapp/': 'lp-agentes-whatsapp',
   '/power-session/': 'power-session',
   '/agendar/': 'agendar',
   '/agendar/confirmado/': 'agendar-confirmado',

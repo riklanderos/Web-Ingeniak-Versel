@@ -83,7 +83,9 @@ const hidden = isHiddenPage(page);
 const navMode = p.nav ?? (hidden ? 'reduced' : 'full');
 const full = navMode === 'full';
 // CTA de la landing (encabezado reducido y barra móvil): page.primaryCta {label, short?, href:'#agenda'}; null = sin CTA.
-const landingCta = !full ? ((page.primaryCta ?? null) as { label?: string; short?: string; href?: string } | null) : null;
+const landingCta = !full ? ((page.primaryCta ?? null) as { label?: string; short?: string; href?: string; action?: string } | null) : null;
+// Landing de anuncios: su primario es el formulario de cotización (primaryCta.action === 'cotizar'), no la reserva en la página.
+const landingQuote = landingCta?.action === 'cotizar';
 const landingBar = !full && hidden && !!landingCta?.label && page.url !== '/agendar/confirmado/';
 const prefill = prefillOf(page.id);
 const wa = p.waHref ?? waOf(page);
@@ -207,7 +209,8 @@ const showRail = full && p.rail !== false && page.template !== 'T-404';
     )}
     {landingBar && p.mobileBar !== false && (
       <aside class="qa" aria-label={lang === 'en' ? 'Quick actions' : 'Acciones rápidas'}>
-        <MobileCTABar mode="agenda" waHref={wa} label={landingCta!.label} href={landingCta!.href?.startsWith('#') ? landingCta!.href : '#agenda'} />
+        <MobileCTABar mode="agenda" waHref={wa} label={landingCta!.label} cotizar={landingQuote}
+          href={landingQuote ? undefined : landingCta!.href?.startsWith('#') ? landingCta!.href : '#agenda'} />
       </aside>
     )}
     {full && <MobileMenu waHref={wa} current={page.url} />}
