@@ -28,6 +28,22 @@ export const PASOS: Record<1 | 2 | 3, Campo[]> = {
   3: ['nombre', 'empresa', 'telefono', 'email', 'canal_preferido', 'sitio', 'vision', 'consentimiento'],
 };
 export const ORDEN: Campo[] = [...PASOS[1], ...PASOS[2], ...PASOS[3]];
+
+/** Formulario corto (landing de anuncios; pedido de Rik Landeros, 2026-12-04): dos pasos. El paso 2 es el contacto y solo
+ *  pide industria, nombre, WhatsApp, correo y consentimiento; la empresa es opcional y lo demás no se pregunta (si llega,
+ *  se valida igual). El servidor aplica la misma regla cuando el envío trae `modo: 'corto'` (server/cotizar.js). */
+export type Modo = 'completo' | 'corto';
+let MODO: Modo = 'completo';
+const OPCIONAL_CORTO = new Set<Campo>(['tamano', 'presupuesto', 'plazo', 'canales', 'crm', 'empresa', 'canal_preferido', 'sitio', 'vision']);
+/** Lo llama quote.ts al montar el modal, antes de usar PASOS u ORDEN (se cambian en su sitio: mismas referencias). */
+export function usarModo(m: Modo) {
+  MODO = m;
+  const p: Record<1 | 2 | 3, Campo[]> = m === 'corto'
+    ? { 1: ['servicios', 'objetivo'], 2: ['nombre', 'telefono', 'email', 'industria', 'empresa', 'consentimiento'], 3: [] }
+    : { 1: ['servicios', 'objetivo'], 2: ['industria', 'tamano', 'presupuesto', 'plazo', 'canales', 'crm'], 3: ['nombre', 'empresa', 'telefono', 'email', 'canal_preferido', 'sitio', 'vision', 'consentimiento'] };
+  for (const n of [1, 2, 3] as const) PASOS[n].splice(0, PASOS[n].length, ...p[n]);
+  ORDEN.splice(0, ORDEN.length, ...PASOS[1], ...PASOS[2], ...PASOS[3]);
+}
 export const pasoDe = (c: string): 1 | 2 | 3 => (PASOS[1].includes(c as Campo) ? 1 : PASOS[2].includes(c as Campo) ? 2 : 3);
 
 export const ERR = cat.errores as Record<string, string>;
@@ -85,6 +101,10 @@ export function validar(d: Datos, campos: readonly Campo[] = ORDEN): Errores {
   const e: Errores = {};
   const uno = (c: Campo, v: string) => { if (!CAT[c].has(v)) e[c] = ERR[c] ?? GENERICO; };
   for (const c of campos) {
+    if (MODO === 'corto' && OPCIONAL_CORTO.has(c)) {
+      const v = d[c as keyof Datos];
+      if (Array.isArray(v) ? v.length === 0 : !v) continue; // sin respuesta: no se pide en el formulario corto
+    }
     switch (c) {
       case 'servicios': {
         const s = d.servicios;

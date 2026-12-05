@@ -38,10 +38,11 @@ export const PRICES = {
   'ghl-licencia': 'USD 97 al mes',
   'ghl-promo': 'USD 47 al mes',
   // Agente de IA para WhatsApp: Rik Landeros, 2026-12-04 ("la implementación del agente es desde 497 USD + 250 USD mensuales,
-  // «desde»"). Los dos importes son precios «desde»: el «desde» se escribe en el texto, antes del token. Hoy solo los usa la
-  // landing de anuncios /lp/agentes-ia-whatsapp/; el resto del sitio sigue con PRICE_FROM hasta que Rik lo decida.
+  // «desde»"; ese mismo día corrigió la mensualidad: "en vez de 250, déjalo 247 USD"). Los dos importes son precios «desde»:
+  // el «desde» se escribe en el texto, antes del token. Hoy solo los usa la landing de anuncios /lp/agentes-ia-whatsapp/; el
+  // resto del sitio sigue con PRICE_FROM hasta que Rik lo decida.
   'agente-implementacion': 'USD 497 de implementación',
-  'agente-mensual': 'USD 250 al mes',
+  'agente-mensual': 'USD 247 al mes',
 } as const;
 export type PriceId = keyof typeof PRICES;
 
@@ -79,7 +80,7 @@ export const METRICS_EN: Record<MetricId, { label: string; ctx: string; value?: 
 export const SOURCE_NOTE_EN = 'Ingeniak internal data, October 2026';
 export const PRICE_FROM_EN = 'from USD 997 per month';
 export const PRICE_FROM_CAP_EN = 'From USD 997 per month';
-export const PRICES_EN: Record<PriceId, string> = { 'software': 'from USD 1,500 per project', 'ghl-licencia': 'USD 97 per month', 'ghl-promo': 'USD 47 per month', 'agente-implementacion': 'USD 497 for setup', 'agente-mensual': 'USD 250 per month' };
+export const PRICES_EN: Record<PriceId, string> = { 'software': 'from USD 1,500 per project', 'ghl-licencia': 'USD 97 per month', 'ghl-promo': 'USD 47 per month', 'agente-implementacion': 'USD 497 for setup', 'agente-mensual': 'USD 247 per month' };
 export const OFFERS_EN: Record<OfferId, string> = {
   'power-price': 'USD 297',
   'power-guarantee': "if you apply what we define and don't see benefits, we refund 100% of what you paid",

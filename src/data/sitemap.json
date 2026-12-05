@@ -15496,6 +15496,12 @@
       },
       {
         "order": 3,
+        "id": "por-industria",
+        "name": "Flujos por industria",
+        "cinematic": false
+      },
+      {
+        "order": 4,
         "id": "senales",
         "name": "Señales de que lo necesitas",
         "cinematic": true,
@@ -15512,31 +15518,31 @@
         }
       },
       {
-        "order": 4,
+        "order": 5,
         "id": "capacidades",
         "name": "Qué hace tu agente",
         "cinematic": false
       },
       {
-        "order": 5,
+        "order": 6,
         "id": "inversion",
         "name": "Inversión",
         "cinematic": false
       },
       {
-        "order": 6,
+        "order": 7,
         "id": "que-sigue",
         "name": "Qué sigue",
         "cinematic": false
       },
       {
-        "order": 7,
+        "order": 8,
         "id": "faq",
         "name": "Preguntas frecuentes",
         "cinematic": false
       },
       {
-        "order": 8,
+        "order": 9,
         "id": "cta-final",
         "name": "Cierre",
         "cinematic": true,
@@ -15576,13 +15582,17 @@
       "WebPage"
     ],
     "redirectsFrom": [],
-    "notes": "Landing oculta de anuncios: nav reducida (logo + «Cotizar»), barra móvil propia y footer mínimo. Reutiliza la plantilla de servicio (ServiceTemplate en modo anuncios) con la primera pregunta del formulario en la portada. Una versión por anuncio: cada una es una entrada T-ADS con su texto en src/content/paginas/<id>.json y se sirve desde src/pages/lp/[slug].astro.",
+    "notes": "Landing oculta de anuncios: nav reducida (logo + «Cotizar»), barra móvil propia y footer mínimo. Reutiliza la plantilla de servicio (ServiceTemplate en modo anuncios) con la primera pregunta del formulario en la portada. Una versión por anuncio: cada una es una entrada T-ADS con su texto en src/content/paginas/<id>.json y se sirve desde src/pages/lp/[slug].astro. Sin salida a WhatsApp (\"whatsapp\": false; pedido de Rik Landeros, 2026-12-04): una sola acción, el formulario. Al terminar el formulario, la pantalla de éxito lleva a ingeniak.mx (\"afterQuote\": \"/\"; pedido de Rik Landeros, 2026-12-04). Formulario corto de dos pasos (\"quoteForm\": \"corto\"; pedido de Rik Landeros, 2026-12-04): objetivo, industria, nombre, WhatsApp y correo; empresa opcional; lo demás no se pregunta.",
     "folio": "607",
     "hidden": true,
     "footerAnchors": [
       {
         "label": "Resultados",
         "href": "#definicion"
+      },
+      {
+        "label": "Por industria",
+        "href": "#por-industria"
       },
       {
         "label": "Qué hace",
@@ -15596,6 +15606,9 @@
         "label": "Preguntas",
         "href": "#faq"
       }
-    ]
+    ],
+    "whatsapp": false,
+    "afterQuote": "/",
+    "quoteForm": "corto"
   }
 ]

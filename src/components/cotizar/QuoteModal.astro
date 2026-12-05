@@ -17,14 +17,27 @@ import Icon from '../ui/Icon.astro';
 import PhoneField from '../forms/PhoneField.astro';
 import { AURA_ISOTIPO } from '../cine/plate';
 
-interface Props { waHref?: string; page?: { id?: string; url?: string } | null }
+interface Props { waHref?: string; page?: { id?: string; url?: string; afterQuote?: string; quoteForm?: string } | null }
 const { waHref = 'https://wa.me/523321017799', page } = Astro.props;
 const T = cat.textos;
+// Landing de anuncios (sitemap.json → "afterQuote": "/"; pedido de Rik Landeros, 2026-12-04): al terminar, la pantalla de
+// éxito lleva a esa dirección (ingeniak.mx) pasados unos segundos; se puede ir de inmediato o quedarse. Sin WhatsApp ahí.
+const after = typeof page?.afterQuote === 'string' && page.afterQuote.startsWith('/') ? page.afterQuote : null;
 const [aviso1, aviso2] = T.consentimiento.split('{aviso}');
 const node = '<rect class="n" x="5" y="5" width="6" height="6" rx="1"/><path class="r" d="M8 8h6M11 5l3 3-3 3"/>';
 const S = cat.pasos;
+// Formulario corto (sitemap.json → "quoteForm": "corto"; pedido de Rik Landeros, 2026-12-04, para la landing de anuncios):
+// dos pasos. El 1 es el de siempre (servicio de la página + qué quiere lograr, que la portada ya deja contestado) y el 2 es
+// el contacto: nombre, WhatsApp, correo, industria y consentimiento; la empresa es opcional. Equipo, presupuesto, plazo,
+// canales, CRM, canal preferido, enlace y descripción del proyecto no se preguntan (los pide el asesor al contactar).
+// quote.ts lo lee de data-qm-modo y manda `modo: 'corto'`; server/cotizar.js aplica la misma regla.
+const corto = page?.quoteForm === 'corto';
+const total = corto ? 2 : 3;
+const nC = corto ? 2 : 3; // número del paso de contacto
+const paso = (n: number) => T.pasoDe.replace('{n}', String(n)).replace('{total}', String(total));
+const prog = corto ? [{ n: 1, titulo: S[0].titulo }, { n: 2, titulo: S[2].titulo }] : S;
 ---
-<dialog id="cotizar" class="qm" data-cotizar-dialog aria-labelledby="qm-title" aria-describedby="qm-desc" data-page={page?.id} data-lenis-prevent>
+<dialog id="cotizar" class="qm" data-cotizar-dialog aria-labelledby="qm-title" aria-describedby="qm-desc" data-page={page?.id} data-qm-modo={corto ? 'corto' : undefined} data-lenis-prevent>
   <div class="qm__panel glass-panel">
     <span class="qm__aura" aria-hidden="true"><img src={AURA_ISOTIPO} alt="" width="400" height="400" loading="lazy" decoding="async" /></span>
 
@@ -32,9 +45,9 @@ const S = cat.pasos;
       <p class="t-label t-label--cyan qm__kicker"><span class="node" aria-hidden="true"></span>{T.kicker}</p>
       <button type="button" class="btn-icon qm__close" data-qm-close aria-label={T.cerrar}><Icon name="close" size={18} /></button>
       <h2 class="qm__title" id="qm-title" tabindex="-1">{cat.h}</h2>
-      <p class="qm__desc" id="qm-desc">{cat.desc}</p>
+      <p class="qm__desc" id="qm-desc">{corto ? cat.descCorto : cat.desc}</p>
       <ol class="qm__prog" aria-label={L({ es: 'Progreso', en: 'Progress' })} data-qm-prog>
-        {S.map((p) => (
+        {prog.map((p) => (
           <li class="qm__prog-i" data-n={p.n} aria-current={p.n === 1 ? 'step' : undefined}>
             <span class="qm__prog-bar" aria-hidden="true"></span>
             <span class="qm__prog-t"><span class="qm__prog-n">{p.n}</span> {p.titulo}</span>
@@ -50,7 +63,7 @@ const S = cat.pasos;
         {/* ── Paso 1 · Qué necesitas ── */}
         <section class="qm__step" data-qm-step="1" aria-labelledby="qm-s1-h">
           <div class="qm__step-head">
-            <p class="t-label qm__step-k" aria-hidden="true">{T.pasoDe.replace('{n}', '1')} · {S[0].titulo}</p>
+            <p class="t-label qm__step-k" aria-hidden="true">{paso(1)} · {S[0].titulo}</p>
             <h3 class="qm__step-h" id="qm-s1-h" tabindex="-1">{S[0].h}</h3>
           </div>
           <fieldset class="fld" data-field="servicios" id="qm-servicios">
@@ -83,10 +96,11 @@ const S = cat.pasos;
           </fieldset>
         </section>
 
-        {/* ── Paso 2 · Tu negocio ── */}
+        {/* ── Paso 2 · Tu negocio (no existe en el formulario corto) ── */}
+        {!corto && (
         <section class="qm__step" data-qm-step="2" aria-labelledby="qm-s2-h" hidden>
           <div class="qm__step-head">
-            <p class="t-label qm__step-k" aria-hidden="true">{T.pasoDe.replace('{n}', '2')} · {S[1].titulo}</p>
+            <p class="t-label qm__step-k" aria-hidden="true">{paso(2)} · {S[1].titulo}</p>
             <h3 class="qm__step-h" id="qm-s2-h" tabindex="-1">{S[1].h}</h3>
           </div>
           <div class="qm__grid">
@@ -164,12 +178,13 @@ const S = cat.pasos;
             <p class="fld__error" id="qm-crm-error" hidden></p>
           </fieldset>
         </section>
+        )}
 
-        {/* ── Paso 3 · Contacto ── */}
-        <section class="qm__step" data-qm-step="3" aria-labelledby="qm-s3-h" hidden>
+        {/* ── Paso 3 · Contacto (paso 2 en el formulario corto) ── */}
+        <section class="qm__step" data-qm-step={nC} aria-labelledby={`qm-s${nC}-h`} hidden>
           <div class="qm__step-head">
-            <p class="t-label qm__step-k" aria-hidden="true">{T.pasoDe.replace('{n}', '3')} · {S[2].titulo}</p>
-            <h3 class="qm__step-h" id="qm-s3-h" tabindex="-1">{S[2].h}</h3>
+            <p class="t-label qm__step-k" aria-hidden="true">{paso(nC)} · {S[2].titulo}</p>
+            <h3 class="qm__step-h" id={`qm-s${nC}-h`} tabindex="-1">{S[2].h}</h3>
           </div>
           <div class="qm__grid">
             <div class="fld" data-field="nombre">
@@ -177,18 +192,38 @@ const S = cat.pasos;
               <input class="fld__input" id="qm-nombre" name="nombre" type="text" autocomplete="name" autocapitalize="words" maxlength="120" required enterkeyhint="next" />
               <p class="fld__error" id="qm-nombre-error" hidden></p>
             </div>
+            {!corto && (
             <div class="fld" data-field="empresa">
               <label class="fld__label" for="qm-empresa">{L({ es: 'Empresa', en: 'Company' })}</label>
               <input class="fld__input" id="qm-empresa" name="empresa" type="text" autocomplete="organization" maxlength="160" required enterkeyhint="next" />
               <p class="fld__error" id="qm-empresa-error" hidden></p>
             </div>
+            )}
             <PhoneField id="qm-telefono" name="telefono" label="WhatsApp" />
             <div class="fld" data-field="email">
               <label class="fld__label" for="qm-email">{L({ es: 'Correo', en: 'Email' })}</label>
               <input class="fld__input" id="qm-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="200" required enterkeyhint="next" />
               <p class="fld__error" id="qm-email-error" hidden></p>
             </div>
+            {corto && (
+            <div class="fld" data-field="industria">
+              <label class="fld__label" for="qm-industria">{L({ es: 'Industria', en: 'Industry' })}</label>
+              <select class="fld__select" id="qm-industria" name="industria" required>
+                <option value="">{L({ es: 'Elige una opción', en: 'Pick an option' })}</option>
+                {cat.industrias.map((i) => <option value={i.slug}>{i.label}</option>)}
+              </select>
+              <p class="fld__error" id="qm-industria-error" hidden></p>
+            </div>
+            )}
+            {corto && (
+            <div class="fld" data-field="empresa">
+              <label class="fld__label" for="qm-empresa">{L({ es: 'Empresa', en: 'Company' })} <span class="fld__opt">{L({ es: 'Opcional', en: 'Optional' })}</span></label>
+              <input class="fld__input" id="qm-empresa" name="empresa" type="text" autocomplete="organization" maxlength="160" enterkeyhint="next" />
+              <p class="fld__error" id="qm-empresa-error" hidden></p>
+            </div>
+            )}
           </div>
+          {!corto && (
           <fieldset class="fld" data-field="canal_preferido" id="qm-canal_preferido">
             <legend class="fld__label">{L({ es: '¿Cómo prefieres que te contactemos?', en: 'How would you like us to contact you?' })}</legend>
             <div class="seg">
@@ -202,6 +237,8 @@ const S = cat.pasos;
             </div>
             <p class="fld__error" id="qm-canal_preferido-error" hidden></p>
           </fieldset>
+          )}
+          {!corto && (
           <div class="fld" data-field="sitio">
             <label class="fld__label" for="qm-sitio">{L({ es: 'Enlace de tu web o red social', en: 'Link to your website or social media' })}</label>
             <input class="fld__input" id="qm-sitio" name="sitio" type="text" placeholder={L({ es: 'instagram.com/tunegocio', en: 'instagram.com/yourbusiness' })} inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" maxlength="200" enterkeyhint="next" />
@@ -212,6 +249,8 @@ const S = cat.pasos;
               <span>{L({ es: 'Aún no tengo web ni redes', en: "I don't have a website or social media yet" })}</span>
             </label>
           </div>
+          )}
+          {!corto && (
           <div class="fld" data-field="vision">
             <label class="fld__label" for="qm-vision">{L({ es: 'Cuéntanos tu proyecto', en: 'Tell us about your project' })}</label>
             <textarea class="fld__textarea" id="qm-vision" name="vision" rows="4" maxlength={cat.limites.vision}
@@ -219,6 +258,7 @@ const S = cat.pasos;
             <p class="fld__count" id="qm-vision-count" data-qm-count-for="vision">0 / {cat.limites.vision}</p>
             <p class="fld__error" id="qm-vision-error" hidden></p>
           </div>
+          )}
           <div class="fld" data-field="consentimiento">
             <label class="check" for="qm-consentimiento">
               <input type="checkbox" id="qm-consentimiento" name="consentimiento" value="si" required />
@@ -240,7 +280,7 @@ const S = cat.pasos;
         <button type="button" class="btn btn--ghost qm__back" data-qm-back hidden>
           <Icon name="arrow" size={16} class="qm__back-ico" /><span class="btn__t">{T.atras}</span>
         </button>
-        <p class="t-micro qm__count" data-qm-count aria-hidden="true">{T.pasoDe.replace('{n}', '1')}</p>
+        <p class="t-micro qm__count" data-qm-count aria-hidden="true">{paso(1)}</p>
         <button type="submit" class="btn qm__next" data-qm-next>
           <span class="btn__t" data-qm-next-t>{T.continuar}</span>
           <span class="btn__node" aria-hidden="true"><svg viewBox="0 0 16 16" set:html={node} /><span class="qm__spin"></span></span>
@@ -265,10 +305,24 @@ const S = cat.pasos;
           ))}
         </ol>
       </div>
-      <div class="qm__actions">
-        <a class="btn btn--ghost btn--wa" data-wa data-qm-wa="exito" target="_blank" rel="noopener"><Icon name="whatsapp" size={18} class="btn__ico" /><span class="btn__t">{T.exito.wa}</span></a>
-        <button type="button" class="lnk qm__listo" data-qm-close>{T.exito.listo}</button>
-      </div>
+      {after ? (
+        <div class="qm__redir" data-qm-redir={after}>
+          <p class="qm__redir-p" data-qm-redir-p>{T.exito.redir}</p>
+          <span class="qm__redir-bar" aria-hidden="true"><i></i></span>
+          <div class="qm__actions">
+            <a class="btn qm__go" href={after} data-qm-go>
+              <span class="btn__t">{T.exito.ir}</span>
+              <span class="btn__node" aria-hidden="true"><svg viewBox="0 0 16 16" set:html={node} /></span>
+            </a>
+            <button type="button" class="lnk qm__listo" data-qm-stay>{T.exito.quedarme}</button>
+          </div>
+        </div>
+      ) : (
+        <div class="qm__actions">
+          <a class="btn btn--ghost btn--wa" data-wa data-qm-wa="exito" target="_blank" rel="noopener"><Icon name="whatsapp" size={18} class="btn__ico" /><span class="btn__t">{T.exito.wa}</span></a>
+          <button type="button" class="lnk qm__listo" data-qm-close>{T.exito.listo}</button>
+        </div>
+      )}
     </section>
 
     {/* ── Falla ── */}

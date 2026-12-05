@@ -61,8 +61,8 @@ const social = [
 ];
 const year = 2026;
 type Anchor = { label?: string; href?: string; id?: string };
-const { compact = false, waHref, folio, current, variant = 'full', anchors = [] } = Astro.props as {
-  compact?: boolean; waHref?: string; folio?: string; current?: string; variant?: 'full' | 'minimal'; anchors?: Anchor[];
+const { compact = false, waHref, folio, current, variant = 'full', anchors = [], wa = true } = Astro.props as {
+  compact?: boolean; waHref?: string; folio?: string; current?: string; variant?: 'full' | 'minimal'; anchors?: Anchor[]; wa?: boolean;
 };
 const minimal = variant === 'minimal';
 const langHref = (current && twinOf(current)) || (en ? '/' : '/en/');
@@ -92,7 +92,7 @@ const waFooter = waHref ?? `${SITE.waBase}?text=${encodeURIComponent(en
       </nav>
     )}
     <dl class="ftr__min-contact">
-      <div class="ftr__row"><dt>WhatsApp</dt><dd><a class="ftr__a ftr__a--inline" href={waFooter} target="_blank" rel="noopener" data-wa data-allow-number>{SITE.phone}</a></dd></div>
+      {wa && <div class="ftr__row"><dt>WhatsApp</dt><dd><a class="ftr__a ftr__a--inline" href={waFooter} target="_blank" rel="noopener" data-wa data-allow-number>{SITE.phone}</a></dd></div>}
       <div class="ftr__row"><dt>{L({ es: 'Correo', en: 'Email' })}</dt><dd><a class="ftr__a ftr__a--inline" href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
     </dl>
     <p class="ftr__min-quote">{qParts[0] && <span>{qParts[0]} </span>}<a class="lnk" href={qHref} {...qAttrs}>{qParts[1]}</a></p>

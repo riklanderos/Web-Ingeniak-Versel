@@ -513,6 +513,7 @@ html[data-fold85]:not([data-primary-visible]):not([data-agenda-visible]):not([da
 .mbar[data-mode="agenda"]{grid-template-columns:minmax(0,1fr) 48px}
 .mbar[data-mode="agenda"] .mbar__wa{width:48px;padding:0;border-radius:50%}
 .mbar[data-mode="agenda"] .mbar__wa-t{display:none}
+.mbar[data-solo],.mbar[data-mode="agenda"][data-solo]{grid-template-columns:minmax(0,1fr)}   /* landing de anuncios: sin WhatsApp, el primario ocupa todo el ancho */
 /* Landing en móvil: con la barra en pantalla (pasado el 85 % del primer viewport) el CTA del encabezado reducido pasa a
    contorno, para que nunca haya dos azules a la vez (F15). */
 @media (max-width:767px){

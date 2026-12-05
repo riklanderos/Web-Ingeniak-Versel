@@ -8,22 +8,23 @@
 //   [data-primary-visible] (F15) · [data-agenda-visible] (componente de reserva a la vista) · [data-dawn-visible] (cierre)
 //   · [data-end-visible] · [data-menu-state] (hoja abierta) · [data-sala] (pin) · [data-overlay] (capas: hoja, ⌘K, modal)
 // Props: waHref (secondaryCta.href de la página) · label/href (por defecto «Cotizar proyecto» → SITE.quote.href) ·
-//   cotizar (true por defecto; false en las landings) · mode 'public' | 'agenda'.
+//   cotizar (true por defecto; false en las landings) · mode 'public' | 'agenda' · wa (true por defecto; false = sin el
+//   botón de WhatsApp: la landing de anuncios deja una sola salida, el formulario; pedido de Rik Landeros, 2026-12-04).
 import { ICONS } from './icons';
 import { SITE } from '../../lib/site';
 import { QUOTE, quoteAttrs, quoteHref } from '../layout/cta';
 import { L } from '../../lib/i18n';
-interface Props { waHref?: string; label?: string; href?: string; cotizar?: boolean; mode?: 'public' | 'agenda'; current?: string }
-const { waHref = SITE.waBase, mode = 'public', cotizar = mode !== 'agenda', current } = Astro.props;
+interface Props { waHref?: string; label?: string; href?: string; cotizar?: boolean; mode?: 'public' | 'agenda'; current?: string; wa?: boolean }
+const { waHref = SITE.waBase, mode = 'public', cotizar = mode !== 'agenda', current, wa = true } = Astro.props;
 const label = Astro.props.label ?? QUOTE.label;
 const href = Astro.props.href ?? (cotizar ? quoteHref(current) : '#agenda');
 const attrs = cotizar ? quoteAttrs('barra') : { 'data-section': 'barra' };
 ---
-<div class="mbar" data-mbar data-mode={mode}>
+<div class="mbar" data-mbar data-mode={mode} data-solo={wa ? undefined : ''}>
   <a class="btn mbar__cta" href={href} {...attrs}><span class="mbar__l">{label}</span>
     <span class="btn__node" aria-hidden="true"><svg viewBox="0 0 16 16"><rect class="n" x="5" y="5" width="6" height="6" rx="1" /><path class="r" d="M8 8h6M11 5l3 3-3 3" /></svg></span>
   </a>
-  <a class="mbar__wa" href={waHref} target="_blank" rel="noopener" aria-label={L({ es: 'Escríbele a Kain por WhatsApp', en: 'Message Kain on WhatsApp' })} data-wa>
+  {wa && <a class="mbar__wa" href={waHref} target="_blank" rel="noopener" aria-label={L({ es: 'Escríbele a Kain por WhatsApp', en: 'Message Kain on WhatsApp' })} data-wa>
     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS.whatsapp} /><span class="mbar__wa-t" aria-hidden="true">WhatsApp</span>
-  </a>
+  </a>}
 </div>

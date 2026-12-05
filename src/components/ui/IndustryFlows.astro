@@ -1,0 +1,222 @@
+---
+// IndustryFlows · flujos del agente por industria (pedido de Rik Landeros, 2026-12-04, para la landing de anuncios).
+// Una pestaña por industria; cada una pinta su flujo en un panel de cristal: nodos numerados unidos por la rama, que se
+// recorre al activarse la pestaña (la rama se llena, cada nodo se enciende a su turno y al final aparece el resultado).
+// Mientras nadie toca las pestañas, avanzan solas (la barra de la pestaña activa marca el tiempo); un clic, una tecla o
+// el cursor encima lo detienen. Son flujos ILUSTRATIVOS (chip a la vista), armados con lo que el agente hace en los
+// guiones de chat aprobados de cada sector (src/data/chats/*.json).
+// Cada panel lleva data-cotizar-industria: su primario abre el formulario de cotización con esa industria ya marcada
+// (src/scripts/cotizar/quote.ts → prefill; slugs de src/data/cotizar.json → industrias).
+// Sin JS o con movimiento reducido: los cinco flujos se ven completos, uno debajo de otro o con pestañas quietas.
+import Btn from './Btn.astro';
+import Copy from './Copy.astro';
+import Icon from './Icon.astro';
+
+type Step = { title: string; line?: string; icon?: string };
+type Flow = { id: string; label: string; industria?: string; title: string; steps: Step[]; result?: string; cta?: string };
+interface Props { flows: Flow[]; id?: string; section?: string; chip?: string; note?: string; label?: string; class?: string }
+const { flows = [], id = 'iflow', section = 'por-industria', chip = 'Flujo ilustrativo', note, label = 'Elige una industria para ver su flujo', class: cls } = Astro.props;
+
+/* Glifo de cada industria (trazo fino, 24 × 24): por id del flujo; sin glifo conocido, el nodo cuadrado de la marca. */
+const GLYPH: Record<string, string> = {
+  clinicas: '<path d="M12 5v14M5 12h14"/><rect x="3.5" y="3.5" width="17" height="17" rx="4"/>',
+  inmobiliaria: '<path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/><path d="M10.5 19v-5h3v5"/>',
+  manufactura: '<path d="M4 20V10l5 3.2V10l5 3.2V6h6v14z"/><path d="M8 16.5h2M13 16.5h2"/>',
+  ecommerce: '<path d="M4 5h2.2l1.9 9.2h9.6L19.5 8H7"/><circle cx="9.5" cy="18.5" r="1.3"/><circle cx="16.5" cy="18.5" r="1.3"/>',
+  'servicios-profesionales': '<rect x="3.5" y="8" width="17" height="11" rx="2.5"/><path d="M9 8V6.5A1.5 1.5 0 0 1 10.5 5h3A1.5 1.5 0 0 1 15 6.5V8M3.5 13h17"/>',
+};
+/* Glifo de cada paso (clave `icon` del texto): lo que pasa en ese momento del flujo. Sin glifo, el nodo lleva su número. */
+const STEP: Record<string, string> = {
+  mensaje: '<path d="M5 6h14a1.5 1.5 0 0 1 1.5 1.5v7.5a1.5 1.5 0 0 1-1.5 1.5h-7l-4 3v-3H5A1.5 1.5 0 0 1 3.5 15V7.5A1.5 1.5 0 0 1 5 6z"/><path d="M8 10h8M8 13h5"/>',
+  respuesta: '<path d="m11 4 1.7 4.6 4.6 1.7-4.6 1.7L11 16.6 9.3 12 4.7 10.3l4.6-1.7z"/><path d="M18 15v4.5M15.75 17.25h4.5"/>',
+  agenda: '<rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="m9.3 14.6 1.9 1.9 3.5-3.5"/>',
+  aviso: '<path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 2H5z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+  crm: '<ellipse cx="12" cy="6.5" rx="7" ry="2.8"/><path d="M5 6.5V12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6.5"/><path d="M5 12v5.5c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V12"/>',
+  filtro: '<path d="M4 5h16l-6 7.5V18l-4 2v-7.5z"/>',
+  ubicacion: '<path d="M12 21s6.5-5.6 6.5-10.5a6.5 6.5 0 0 0-13 0C5.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/>',
+  persona: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.6 3.4-5.5 7-5.5s6.4 1.9 7 5.5"/>',
+  sistema: '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.6-4.6"/><path d="M8.5 11h5M11 8.5v5"/>',
+  documento: '<path d="M7 3.5h7l4 4V19a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M14 3.5v4h4M9 12.5h6M9 16h6"/>',
+  pago: '<rect x="3.5" y="6" width="17" height="12" rx="2.5"/><path d="M3.5 10.5h17M7 14.5h3.5"/>',
+  envio: '<path d="M3.5 7h10v9.5h-10zM13.5 10.5h4l3 3v3h-7z"/><circle cx="7.5" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/>',
+  preguntas: '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.9"/><path d="M12 16.7v.1"/>',
+  tarea: '<path d="M4 12h11M11 7.5l4.5 4.5-4.5 4.5"/><path d="M19.5 5v14"/>',
+  pedido: '<path d="m4 8 8-4 8 4v8l-8 4-8-4z"/><path d="m4 8 8 4 8-4M12 12v8"/>',
+  producto: '<path d="M4 4.5h7.5L20 13l-7 7-8.5-8.5z"/><circle cx="8.3" cy="8.3" r="1.3"/>',
+};
+const num = (k: number) => String(k + 1).padStart(2, '0');
+---
+{flows.length > 0 && (
+  <div class:list={['iflow', cls]} data-iflow id={id}>
+    <div class="iflow__tabs" role="tablist" aria-label={label}>
+      {flows.map((f, i) => (
+        <button type="button" role="tab" class:list={['iflow__tab', i === 0 && 'is-on']} id={`${id}-tab-${f.id}`} aria-controls={`${id}-p-${f.id}`}
+          aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-iflow-tab={f.id}>
+          {GLYPH[f.id]
+            ? <svg class="iflow__g" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={GLYPH[f.id]} />
+            : <span class="node" aria-hidden="true"></span>}
+          <span>{f.label}</span>
+        </button>
+      ))}
+    </div>
+    <div class="iflow__panels">
+      {flows.map((f, i) => (
+        <section class:list={['iflow__panel glass-panel', i === 0 && 'is-on']} id={`${id}-p-${f.id}`} role="tabpanel" aria-labelledby={`${id}-tab-${f.id}`}
+          data-iflow-panel={f.id} data-cotizar-industria={f.industria} style={`--n:${f.steps.length}`}>
+          <header class="iflow__top">
+            <p class="iflow__ind t-label t-label--cyan"><span class="node" aria-hidden="true"></span>{f.label}</p>
+            <span class="chip-sim iflow__chip">{chip}</span>
+            <h3 class="iflow__t">{f.title}</h3>
+          </header>
+          <ol class="iflow__steps" role="list">
+            {f.steps.map((s, k) => (
+              <li class="iflow__step" style={`--k:${k}`}>
+                <span class="iflow__rail" aria-hidden="true"></span>
+                <span class="iflow__n" aria-hidden="true">
+                  {s.icon && STEP[s.icon]
+                    ? <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={STEP[s.icon]} />
+                    : num(k)}
+                </span>
+                <p class="iflow__st"><span class="iflow__k" aria-hidden="true">{num(k)}</span>{s.title}</p>
+                {s.line && <Copy text={s.line} as="p" class="iflow__sl" />}
+              </li>
+            ))}
+          </ol>
+          <footer class="iflow__foot">
+            {f.result && <p class="iflow__res"><Icon name="check" size={16} /><span>{f.result}</span></p>}
+            <Btn variant="primary" cotizar data-section={section} label={f.cta ?? 'Cotizar proyecto'} />
+          </footer>
+        </section>
+      ))}
+    </div>
+    {note && <p class="t-micro iflow__note">{note}</p>}
+  </div>
+)}
+
+<script>
+  // Pestañas (patrón ARIA: flechas, Inicio/Fin) + avance automático mientras la pieza está a la vista y nadie la ha tocado.
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'reduced';
+  for (const root of document.querySelectorAll<HTMLElement>('[data-iflow]')) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-iflow-tab]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-iflow-panel]')];
+    const list = root.querySelector<HTMLElement>('.iflow__tabs');
+    if (tabs.length < 2 || !list) continue;
+    let touched = false;
+    const show = (i: number, focus = false) => {
+      const n = (i + tabs.length) % tabs.length;
+      tabs.forEach((t, k) => { const on = k === n; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+      panels.forEach((p, k) => p.classList.toggle('is-on', k === n));
+      const t = tabs[n];
+      // la pestaña activa queda a la vista dentro de su fila (sin mover la página)
+      list.scrollTo({ left: t.offsetLeft - (list.clientWidth - t.offsetWidth) / 2, behavior: reduced() ? 'auto' : 'smooth' });
+      if (focus) t.focus({ preventScroll: true });
+    };
+    const stop = () => { touched = true; root.removeAttribute('data-auto'); };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => { stop(); show(i); });
+      t.addEventListener('keydown', (e) => {
+        const k = e.key;
+        const to = k === 'ArrowRight' ? i + 1 : k === 'ArrowLeft' ? i - 1 : k === 'Home' ? 0 : k === 'End' ? tabs.length - 1 : null;
+        if (to === null) return;
+        e.preventDefault(); stop(); show(to, true);
+      });
+      // la barra de tiempo de la pestaña activa termina → siguiente industria
+      t.addEventListener('animationend', (e) => {
+        if (e.animationName !== 'iflow-time' || touched || !root.hasAttribute('data-auto')) return;
+        show(i + 1);
+      });
+    });
+    root.querySelector('.iflow__panels')?.addEventListener('pointerdown', stop, { passive: true });
+    if (!reduced() && 'IntersectionObserver' in window) {
+      // data-io: el primer recorrido espera a que la pieza entre a la vista (data-seen); así no se gasta fuera de pantalla
+      root.setAttribute('data-io', '');
+      const seen = new IntersectionObserver((es) => {
+        if (!es.some((en) => en.isIntersecting)) return;
+        root.setAttribute('data-seen', ''); seen.disconnect();
+      }, { threshold: 0.15 });
+      seen.observe(root);
+      new IntersectionObserver((es) => {
+        for (const en of es) { if (touched) return; root.toggleAttribute('data-auto', en.isIntersecting); }
+      }, { threshold: 0.35 }).observe(root);
+    }
+  }
+</script>
+
+<style is:global>
+  .iflow{width:100%;--iflow-dur:8.5s}
+  /* Pestañas: fila de cristal; en pantallas angostas se desliza de lado */
+  .iflow__tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 10px;margin:0 -2px;scroll-snap-type:x proximity}
+  .iflow__tabs::-webkit-scrollbar{display:none}
+  .iflow__tab{position:relative;flex:none;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 14px;border:0;border-radius:var(--r-pill,999px);cursor:pointer;overflow:hidden;
+    font:500 .9375rem/1 var(--f-display);letter-spacing:-.005em;color:var(--text-2);background:rgb(255 255 255 / .04);box-shadow:inset 0 0 0 1px var(--hair-2);scroll-snap-align:center;
+    transition:color var(--d-ui) var(--ease-ui),background var(--d-ui) var(--ease-ui),box-shadow var(--d-ui) var(--ease-ui)}
+  .iflow__g{flex:none;color:var(--muted);transition:color var(--d-ui) var(--ease-ui)}
+  .iflow__tab:is(:hover,:focus-visible){color:var(--text);box-shadow:inset 0 0 0 1px var(--hair-cyan)}
+  .iflow__tab:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+  .iflow__tab.is-on{color:var(--text);background:rgb(0 229 255 / .10);box-shadow:inset 0 0 0 1px rgb(0 229 255 / .6),0 0 22px rgb(0 229 255 / .16)}
+  .iflow__tab.is-on .iflow__g{color:var(--cyan)}
+  .iflow__tab::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--cyan);transform-origin:0 50%;scale:0 1;opacity:0}
+  /* Paneles: sin JS, uno debajo de otro; con JS comparten celda (la altura es la del más alto: nada salta al cambiar) */
+  .iflow__panels{display:grid;gap:var(--s-5);margin-top:var(--s-4)}
+  .iflow__panel{padding:26px 28px 24px;min-width:0}
+  html.js .iflow__panels{gap:0}
+  html.js .iflow__panel{grid-area:1 / 1;transition:opacity .45s var(--ease-ui),visibility 0s linear .45s}
+  html.js .iflow__panel:not(.is-on){opacity:0;visibility:hidden;pointer-events:none}
+  html.js .iflow__panel.is-on{transition-delay:0s}
+  html:not(.js) .iflow__tabs{display:none}
+  .iflow__top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 16px}
+  .iflow__ind{display:inline-flex;align-items:center;gap:8px;margin:0}
+  .iflow__chip{justify-self:end}
+  .iflow__t{grid-column:1 / -1;margin:2px 0 0;font:500 clamp(1.375rem,1rem + 1.1vw,2rem)/1.12 var(--f-display);letter-spacing:-.02em;color:var(--text);text-wrap:balance}
+  /* Flujo: nodos en fila unidos por la rama */
+  .iflow__steps{list-style:none;margin:var(--s-6) 0 0;padding:0;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));column-gap:20px}
+  .iflow__step{position:relative;padding-top:62px;min-width:0}
+  .iflow__n{position:absolute;left:0;top:0;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font:500 12px/1 var(--f-mono);letter-spacing:.08em;color:var(--cyan);
+    background:#081433;box-shadow:inset 0 0 0 1px rgb(0 229 255 / .6),0 0 18px rgb(0 229 255 / .3)}
+  .iflow__rail{position:absolute;left:54px;right:-12px;top:23px;height:1px;background:linear-gradient(90deg,rgb(0 229 255 / .7),rgb(0 229 255 / .25));transform-origin:0 50%}
+  .iflow__step:last-child .iflow__rail{display:none}
+  .iflow__st{margin:0;font:500 1.0625rem/1.25 var(--f-display);letter-spacing:-.01em;color:var(--text)}
+  .iflow__k{display:block;margin-bottom:6px;font:500 11px/1 var(--f-mono);letter-spacing:.14em;color:var(--cyan)}
+  .iflow__sl{margin:8px 0 0;font:400 .875rem/1.5 var(--f-body);color:var(--muted)}
+  .iflow__foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:var(--s-6);padding-top:18px;border-top:1px solid var(--hair)}
+  .iflow__res{display:inline-flex;align-items:center;gap:10px;margin:0;padding:9px 14px 9px 12px;border-radius:var(--r-pill,999px);font:500 11px/1.3 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text);
+    background:rgb(0 229 255 / .08);box-shadow:inset 0 0 0 1px rgb(0 229 255 / .45)}
+  .iflow__res .icon{flex:none;color:var(--cyan)}
+  .iflow__note{margin:var(--s-4) 0 0}
+  @media (max-width:899px){
+    .iflow__panel{padding:20px 18px 20px}
+    .iflow__top{grid-template-columns:minmax(0,1fr)}
+    .iflow__chip{justify-self:start;grid-row:1}
+    .iflow__ind{display:none}
+    /* Flujo en columna: nodo a la izquierda, texto a la derecha, la rama baja de nodo a nodo */
+    .iflow__steps{grid-template-columns:minmax(0,1fr);row-gap:20px;margin-top:var(--s-5)}
+    .iflow__step{padding:0 0 0 60px;min-height:46px}
+    .iflow__rail{left:23px;right:auto;top:52px;bottom:-14px;width:1px;height:auto;background:linear-gradient(180deg,rgb(0 229 255 / .7),rgb(0 229 255 / .25));transform-origin:50% 0}
+    .iflow__st{padding-top:0}
+    .iflow__k{margin-bottom:5px}
+    .iflow__sl{margin-top:4px}
+    .iflow__foot{flex-direction:column;align-items:flex-start;margin-top:var(--s-5)}
+    .iflow__foot .btn{width:100%;justify-content:space-between}
+  }
+  /* Recorrido: al activarse una pestaña, la rama se llena de nodo en nodo, cada nodo se enciende a su turno y al final
+     aparece el resultado. Solo luz y trazo: los textos están siempre a la vista. */
+  @media (prefers-reduced-motion:no-preference){
+    html.js:not([data-motion="reduced"]) .iflow:is([data-seen],:not([data-io])) .iflow__panel.is-on .iflow__n{animation:iflow-node .7s var(--ease-ui) calc(.25s + var(--k,0) * .7s) backwards}
+    html.js:not([data-motion="reduced"]) .iflow:is([data-seen],:not([data-io])) .iflow__panel.is-on .iflow__rail{animation:iflow-rail .7s linear calc(.5s + var(--k,0) * .7s) backwards}
+    html.js:not([data-motion="reduced"]) .iflow:is([data-seen],:not([data-io])) .iflow__panel.is-on .iflow__res{animation:iflow-res .6s var(--ease-ui) calc(.4s + var(--n,5) * .7s) backwards}
+    /* antes de entrar a la vista: la rama sin trazar y el resultado en espera (los textos siguen a la vista) */
+    html.js:not([data-motion="reduced"]) .iflow[data-io]:not([data-seen]) .iflow__rail{scale:0 1}
+    html.js:not([data-motion="reduced"]) .iflow[data-io]:not([data-seen]) .iflow__res{opacity:0}
+    @keyframes iflow-node{from{color:var(--muted);background:rgb(4 8 20 / .5);box-shadow:inset 0 0 0 1px var(--hair-2),0 0 0 rgb(0 229 255 / 0)}
+      60%{box-shadow:inset 0 0 0 1px rgb(0 229 255 / .9),0 0 30px rgb(0 229 255 / .7)}}
+    @keyframes iflow-rail{from{scale:0 1}}
+    @keyframes iflow-res{from{opacity:0;translate:0 6px}}
+    @media (max-width:899px){@keyframes iflow-rail{from{scale:1 0}}
+      html.js:not([data-motion="reduced"]) .iflow[data-io]:not([data-seen]) .iflow__rail{scale:1 0}}
+    /* Barra de tiempo de la pestaña activa (solo con avance automático) */
+    html.js:not([data-motion="reduced"]) .iflow[data-auto] .iflow__tab.is-on::after{opacity:.9;animation:iflow-time var(--iflow-dur) linear forwards}
+    html.js:not([data-motion="reduced"]) .iflow[data-auto]:has(.iflow__panels:hover) .iflow__tab.is-on::after{animation-play-state:paused}
+    @keyframes iflow-time{from{scale:0 1}to{scale:1 1}}
+  }
+  @media (forced-colors:active){.iflow__tab.is-on{outline:2px solid Highlight}.iflow__n{border:1px solid ButtonText}}
+</style>

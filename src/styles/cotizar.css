@@ -19,7 +19,7 @@ dialog.qm::backdrop{background:rgb(3 4 11 / .72);-webkit-backdrop-filter:blur(8p
 dialog.qm[open]::backdrop{animation:qm-fade .35s var(--ease-ui) both}
 dialog.qm[data-closing]::backdrop{animation:qm-fade-out .2s var(--ease-in) both}
 /* Un azul por pantalla: con el modal abierto, los primarios de la página (bajo el velo) pierden el color. */
-html[data-overlay~="cotizar"] .btn:not(.btn--ghost):not(.qm__next):not(.qm__retry){filter:grayscale(1) brightness(.7)}
+html[data-overlay~="cotizar"] .btn:not(.btn--ghost):not(.qm__next):not(.qm__retry):not(.qm__go){filter:grayscale(1) brightness(.7)}
 
 /* ---------- Panel ---------- */
 .qm .qm__panel{isolation:isolate;display:flex;flex-direction:column;width:min(720px,100vw - 48px);max-height:min(860px,92dvh);overflow:hidden;
@@ -123,6 +123,19 @@ dialog.qm[open] .qm__view:not([hidden]){animation:qm-step .45s var(--ease-cine) 
 .qm .qm__sigue-n{font:500 .75rem/1.9 var(--f-mono);letter-spacing:.08em;color:var(--cyan)}
 .qm .qm__actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:14px}
 .qm .qm__listo{--ux:5px;--uy:6.5px;min-width:44px;justify-content:center;font-size:15px}
+/* Landing de anuncios: tras el éxito, a ingeniak.mx. La barra marca el tiempo que queda (sin número); con movimiento reducido
+   queda quieta y llena: el cambio de página ocurre igual. */
+.qm .qm__redir{margin-top:18px;padding-top:16px;border-top:1px solid var(--hair)}
+.qm .qm__redir-p{margin:0;font:400 .9375rem/1.5 var(--f-body);color:var(--text-2)}
+.qm .qm__redir[data-off] :is(.qm__redir-p,.qm__redir-bar){display:none}
+.qm .qm__redir-bar{display:block;height:2px;margin-top:10px;border-radius:2px;background:var(--hair-2);overflow:hidden}
+.qm .qm__redir-bar i{display:block;height:100%;background:var(--cyan);transform-origin:0 50%}
+.qm .qm__redir .qm__actions{margin-top:16px}
+.qm .qm__go{justify-content:space-between;gap:12px}
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-motion="reduced"]) .qm .qm__redir[data-on] .qm__redir-bar i{animation:qm-redir var(--qm-redir,8s) linear both}
+  @keyframes qm-redir{from{scale:0 1}to{scale:1 1}}
+}
 .qm .qm__fail-p{max-width:52ch;color:var(--text-2);font:400 1rem/1.55 var(--f-body)}
 .qm .qm__fail-alt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:4px}
 .qm .qm__fail-alt .lnk .icon{color:var(--cyan)}
@@ -158,7 +171,7 @@ dialog.qm[open] .qm__view:not([hidden]){animation:qm-step .45s var(--ease-cine) 
   .qm .qm__next{flex:1;justify-content:space-between}
   .qm .qm__view{padding:4px 16px calc(24px + env(safe-area-inset-bottom))}
   .qm .qm__actions .btn{width:100%;justify-content:center}
-  .qm .qm__actions .qm__retry{justify-content:space-between}
+  .qm .qm__actions :is(.qm__retry,.qm__go){justify-content:space-between}
   .qm .qm__actions .qm__listo{margin-inline:auto}
 }
 @media (max-width:767px) and (max-height:640px){

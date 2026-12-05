@@ -20,7 +20,8 @@ import { etiquetasDeOrigen, opcionKommo, urlDePagina } from './kommo.js';
  *   canales: string[], crm: string,
  *   nombre: string, empresa: string,
  *   telefono: { pais: string, lada: string, numero: string, e164: string },
- *   email: string, canal_preferido: string, sitio: string (vacío si marcó «Aún no tengo web ni redes»), vision: string, consentimiento: true
+ *   email: string, canal_preferido: string, sitio: string (vacío si marcó «Aún no tengo web ni redes»), vision: string, consentimiento: true,
+ *   modo?: 'corto' (formulario corto: tamano, presupuesto, plazo, canales, crm, empresa, sitio y vision pueden venir vacíos)
  * }} Cotizacion
  * @typedef {{
  *   pagina: string, folio: string, cta: string, src: string, landing: string, referrer: string,
@@ -239,6 +240,12 @@ export function validate(input) {
   const src = input && typeof input === 'object' && !Array.isArray(input) ? input : {};
   /** @type {Record<string, string>} */
   const errors = {};
+  // Formulario corto (landing de anuncios; pedido de Rik Landeros, 2026-12-04): `modo: 'corto'`. Siguen siendo obligatorios
+  // servicios, objetivo, industria, nombre, WhatsApp, correo y consentimiento. Equipo, presupuesto, plazo, canales, CRM,
+  // empresa, enlace y descripción pueden venir vacíos (si traen algo, se validan igual que siempre) y el canal preferido,
+  // si no viene, es WhatsApp (es el dato que el formulario pide).
+  const corto = src.modo === 'corto';
+  const OPCIONALES = new Set(corto ? ['tamano', 'presupuesto', 'plazo'] : []);
 
   // Paso 1 · Qué necesitas
   const servicios = slugs(src.servicios);
@@ -263,18 +270,21 @@ export function validate(input) {
   /** @type {Record<string, string>} */
   const uno = {};
   for (const [campo, lista] of unicos) {
-    const v = typeof src[campo] === 'string' ? src[campo].trim() : '';
-    if (!opcion(lista, v)) errors[campo] = ERR[campo];
+    let v = typeof src[campo] === 'string' ? src[campo].trim() : '';
+    const sinRespuesta = !v && (src[campo] == null || typeof src[campo] === 'string');
+    if (corto && campo === 'canal_preferido' && sinRespuesta) v = 'whatsapp';
+    if (sinRespuesta && OPCIONALES.has(campo)) uno[campo] = '';
+    else if (!opcion(lista, v)) errors[campo] = ERR[campo];
     else uno[campo] = v;
   }
 
   // Paso 2 · Tu negocio (obligatorios desde 2026-11-01; «Ninguno» cuenta como respuesta de CRM)
-  const canales = slugs(src.canales);
-  if (!canales || canales.length < 1 || canales.length > 7 || canales.some((s) => !opcion(catalogo.canales, s))) {
+  const canales = src.canales == null && corto ? [] : slugs(src.canales);
+  if (!canales || (canales.length < 1 && !corto) || canales.length > 7 || canales.some((s) => !opcion(catalogo.canales, s))) {
     errors.canales = ERR.canales ?? 'Revisa los canales que elegiste.';
   }
   const crm = typeof src.crm === 'string' ? src.crm.trim() : src.crm == null ? '' : null;
-  if (crm === null || !crm || !opcion(catalogo.crms, crm)) {
+  if (crm === null || (!crm && !corto) || (crm && !opcion(catalogo.crms, crm))) {
     errors.crm = ERR.crm ?? 'Revisa el CRM que elegiste.';
   }
 
@@ -284,7 +294,8 @@ export function validate(input) {
   if (nombre.length < LIM.nombre[0] || nombre.length > LIM.nombre[1] || letras < 2) errors.nombre = ERR.nombre;
 
   const empresa = clean(src.empresa).replace(/\s+/g, ' ');
-  if (empresa.length < LIM.empresa[0] || empresa.length > LIM.empresa[1]) errors.empresa = ERR.empresa;
+  if (src.empresa != null && typeof src.empresa !== 'string') errors.empresa = ERR.empresa;
+  else if (!(corto && !empresa) && (empresa.length < LIM.empresa[0] || empresa.length > LIM.empresa[1])) errors.empresa = ERR.empresa;
 
   const tel = normalizePhone(/** @type {any} */ (src.telefono));
   if (!tel.ok) errors.telefono = ERR[tel.error] ?? ERR.telefono;
@@ -294,11 +305,11 @@ export function validate(input) {
 
   const sitio = src.sin_sitio === true ? '' : clean(src.sitio).replace(/\s+/g, ' ');
   if (src.sitio != null && typeof src.sitio !== 'string') errors.sitio = ERR.sitio;
-  else if (src.sin_sitio !== true && (sitio.length > LIM.sitio || !esEnlace(sitio))) errors.sitio = ERR.sitio;
+  else if (src.sin_sitio !== true && !(corto && !sitio) && (sitio.length > LIM.sitio || !esEnlace(sitio))) errors.sitio = ERR.sitio;
 
   const vision = clean(src.vision, Infinity, { lines: true });
   if (src.vision != null && typeof src.vision !== 'string') errors.vision = ERR.vision;
-  else if (!vision || vision.length > LIM.vision) errors.vision = ERR.vision;
+  else if ((!vision && !corto) || vision.length > LIM.vision) errors.vision = ERR.vision;
 
   if (src.consentimiento !== true) errors.consentimiento = ERR.consentimiento;
 
@@ -323,6 +334,7 @@ export function validate(input) {
       sitio,
       vision,
       consentimiento: true,
+      ...(corto ? { modo: /** @type {const} */ ('corto') } : {}),
     },
   };
 }
@@ -481,21 +493,27 @@ export function noteFor(data, meta, env, now) {
   // «Solo yo» no lleva la palabra «personas»; los rangos con cifras sí.
   const tamano = etiqueta(c.tamanos, data.tamano);
   const equipo = /\d/.test(tamano) ? `${tamano} personas` : tamano;
+  // Formulario corto: los renglones de lo que no se preguntó no salen (nada de «Equipo: » vacío ni «aún no tiene»).
+  const corto = data.modo === 'corto';
   const lineas = [
     `Solicitud de cotización · sitio web · Folio ${data.folio}`,
+    corto && 'Formulario corto (landing de anuncios): solo pide objetivo, industria y contacto. Lo demás se pregunta al contactar.',
     `Servicios: ${data.servicios.map((s) => etiqueta(c.servicios, s)).join(', ')}`,
     `Qué quiere lograr primero: ${etiqueta(c.objetivos, data.objetivo)}`,
-    fila([`Industria: ${etiqueta(c.industrias, data.industria)}`, `Equipo: ${equipo}`]),
-    fila([`Presupuesto estimado: ${etiqueta(c.presupuestos, data.presupuesto)}`, `Plazo: ${etiqueta(c.plazos, data.plazo)}`]),
+    fila([`Industria: ${etiqueta(c.industrias, data.industria)}`, data.tamano && `Equipo: ${equipo}`]),
+    fila([
+      data.presupuesto && `Presupuesto estimado: ${etiqueta(c.presupuestos, data.presupuesto)}`,
+      data.plazo && `Plazo: ${etiqueta(c.plazos, data.plazo)}`,
+    ]),
     fila([
       data.canales.length > 0 && `Canales que usan hoy: ${data.canales.map((s) => etiqueta(c.canales, s)).join(', ')}`,
       data.crm && `CRM actual: ${etiqueta(c.crms, data.crm)}`,
     ]),
     '—',
-    fila([`Nombre: ${data.nombre}`, `Empresa: ${data.empresa}`]),
+    fila([`Nombre: ${data.nombre}`, data.empresa && `Empresa: ${data.empresa}`]),
     fila([`WhatsApp: ${data.telefono.e164}`, `Correo: ${data.email}`]),
     `Prefiere que lo contactemos por: ${etiqueta(c.canalesPreferidos, data.canal_preferido)}`,
-    `Sitio o redes: ${data.sitio || 'aún no tiene'}`,
+    !(corto && !data.sitio) && `Sitio o redes: ${data.sitio || 'aún no tiene'}`,
     vision && `Su proyecto: ${vision}`,
     '—',
     fila([
@@ -542,7 +560,8 @@ export function trackingFor(meta) {
 export function buildKommo(data, meta, env = process.env, now = new Date()) {
   return {
     lead: {
-      name: `Cotización web · ${data.empresa}`,
+      // Sin empresa (formulario corto): el lead lleva el nombre de la persona y no se crea una empresa vacía.
+      name: `Cotización web · ${data.empresa || data.nombre}`,
       contact: { name: data.nombre, phoneE164: data.telefono.e164, email: data.email },
       company: data.empresa,
       web: data.sitio,
@@ -586,6 +605,7 @@ export function webhookData(data, meta, now) {
     sitio: data.sitio,
     vision: data.vision,
     consentimiento: { valor: true, fecha: now.toISOString() },
+    ...(data.modo === 'corto' ? { modo: 'corto' } : {}),
     meta: { ...metaLimpia, pagina_id: pageIdFrom(meta.pagina) ?? 'otra' },
     recibido: now.toISOString(),
   };

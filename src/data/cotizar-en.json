@@ -3,6 +3,7 @@
   "titulo": "Get a quote",
   "h": "Tell us what you need",
   "desc": "Three short steps. We'll reach out within 2 business hours (Mexico time).",
+  "descCorto": "Two short steps. We'll reach out within 2 business hours (Mexico time).",
   "pasos": [
     { "n": 1, "id": "necesidad", "titulo": "What you need", "h": "What do you want to solve?" },
     { "n": 2, "id": "negocio", "titulo": "Your business", "h": "Tell us about your business" },
@@ -112,7 +113,7 @@
     "enviar": "Request a quote",
     "enviando": "Sending…",
     "cerrar": "Close",
-    "pasoDe": "Step {n} of 3",
+    "pasoDe": "Step {n} of {total}",
     "consentimiento": "I agree that Ingeniak may contact me by WhatsApp and email about this request. I've read the {aviso}.",
     "aviso": "Privacy Policy",
     "resumenErrores": "We still need {n} details to quote your project:",
@@ -140,6 +141,9 @@
       },
       "wa": "Message Kain now",
       "listo": "Done",
+      "redir": "In a few seconds we'll take you to ingeniak.mx.",
+      "ir": "Go to ingeniak.mx",
+      "quedarme": "Stay on this page",
       "simulacion": "Test mode · not sent to Kommo"
     },
     "falla": {

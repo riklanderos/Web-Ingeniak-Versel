@@ -1923,6 +1923,10 @@ body.ads .svc-hero .qs{max-width:min(100%,472px)}
   .pz__line{max-width:none}
 }
 /* ── Pasos en fila (ServiceTemplate 04b · `steps` en el copy; «Qué sigue» de las landings de anuncios) ── */
+/* Flujos por industria (landing de anuncios): la pieza ocupa todo el ancho, debajo del titular */
+.svc-iflow .it__body{grid-column:1 / -1}
+.svc-iflow .it__body > .iflow{margin-top:var(--s-7)}
+@media (max-width:899px){.svc-iflow .it__body > .iflow{margin-top:var(--s-6)}}
 .svc-next .it__body{grid-column:1 / -1}
 .svc-next .it__body > .steps{margin-top:var(--s-8);width:100%}
 .svc-next .steps__t{font-size:clamp(1.25rem,1rem + .8vw,1.625rem);line-height:1.15;max-width:20ch}

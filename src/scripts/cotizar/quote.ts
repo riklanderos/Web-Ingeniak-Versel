@@ -19,7 +19,7 @@ const cat: typeof catEs = EN ? (catEn as typeof catEs) : catEs;
 import { lock, unlock, track, reducedMotion } from '../nav/overlay';
 import { bindPhone } from '../forms/phone';
 import { gaClientId } from '../ga-cliente';
-import { PASOS, ORDEN, pasoDe, sanear, validar, primerError, type Campo, type Datos, type Errores } from './validar';
+import { PASOS, ORDEN, pasoDe, sanear, validar, primerError, usarModo, type Campo, type Datos, type Errores } from './validar';
 
 type Origen = 'cta' | 'hash' | 'api';
 export type OpenOpts = { trigger?: HTMLElement | null; servicio?: string; industria?: string; objetivo?: string; avanzar?: boolean; section?: string; origen?: Origen };
@@ -61,6 +61,11 @@ let phoneRoot: HTMLElement | null;
 let waBase = WA_FALLBACK;
 
 let step: Step = 1;
+/** Formulario corto (dialog[data-qm-modo="corto"], landing de anuncios): dos pasos; el 2 es el contacto. */
+let CORTO = false;
+let ULTIMO: Step = 3;
+const pasoTxt = (n: number) => fill(T.pasoDe, { n: String(n), total: String(ULTIMO) });
+const tituloPaso = (n: number) => (CORTO && n === 2 ? cat.pasos[2] : cat.pasos[n - 1])?.titulo ?? '';
 let state: State = 'form';
 let trigger: HTMLElement | null = null;
 let section = '';
@@ -68,6 +73,9 @@ let openedAt = 0;
 let submissionId = '';
 let restored = false;
 let closingTimer = 0;
+/** Landing de anuncios: al terminar, la pantalla de éxito lleva a otra dirección (data-qm-redir). 0 = sin cuenta en marcha. */
+let redirTimer = 0;
+const REDIR_MS = 8000;
 let draftTimer = 0;
 let downOnBackdrop = false;
 let isOpen = false;
@@ -85,6 +93,8 @@ function setup(): boolean {
   const el = d.querySelector<HTMLDialogElement>('dialog[data-cotizar-dialog]');
   if (!el) return false;
   dlg = el;
+  CORTO = dlg.dataset.qmModo === 'corto';
+  if (CORTO) { usarModo('corto'); ULTIMO = 2; }
   form = $<HTMLFormElement>('[data-qm-form]')!;
   body = $('[data-qm-body]')!;
   summary = $('[data-qm-summary]')!;
@@ -109,7 +119,7 @@ function setup(): boolean {
   // La tecla Enter del teclado del teléfono dice lo que hará: "Siguiente" o "Enviar" (se fija al enfocar el campo).
   form.addEventListener('focusin', (e) => {
     const t = e.target as Element;
-    if (isLinea(t)) t.enterKeyHint = enterEnvia(t) ? (step === 3 ? 'send' : 'go') : 'next';
+    if (isLinea(t)) t.enterKeyHint = enterEnvia(t) ? (step === ULTIMO ? 'send' : 'go') : 'next';
   });
   backBtn.addEventListener('click', () => { if (step > 1) showStep((step - 1) as Step); });
   dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
@@ -119,12 +129,14 @@ function setup(): boolean {
   dlg.addEventListener('click', (e) => {
     const t = e.target as HTMLElement;
     if (t === dlg) { if (downOnBackdrop) close(); return; }
+    if (t.closest('[data-qm-stay]')) { stayHere(); return; }
+    if (t.closest('[data-qm-go]')) { track('cotizar_redirect', { modo: 'boton' }); window.clearTimeout(redirTimer); redirTimer = 0; return; }
     if (t.closest('[data-qm-close]')) { close(); return; }
     const wa = t.closest<HTMLAnchorElement>('[data-qm-wa]');
     if (wa) { track('whatsapp_click', { section: `cotizar-${wa.dataset.qmWa}` }); return; }
     if (t.closest('[data-qm-atajo]')) { track('whatsapp_click', { section: 'cotizar-atajo' }); setTimeout(close, 0); return; }
     if (t.closest('[data-qm-retry]')) { void send(); return; }
-    if (t.closest('[data-qm-review]')) { if (state !== 'sending') showForm(3); return; }
+    if (t.closest('[data-qm-review]')) { if (state !== 'sending') showForm(ULTIMO); return; }
     const link = t.closest<HTMLAnchorElement>('[data-qm-err]');
     if (link) { e.preventDefault(); focusField(link.dataset.qmErr as Campo); }
   });
@@ -202,6 +214,7 @@ function onClosed() {
   unlock('cotizar');
   const done = state === 'done';
   track('cotizar_close', { step, done });
+  if (done && redirTimer) { go('cierre'); return; }
   if (location.hash === '#cotizar') {
     try { history.replaceState(history.state, '', location.pathname + location.search); } catch { /* sin history */ }
   }
@@ -311,7 +324,8 @@ function collect(): Datos {
     empresa: g('empresa'),
     telefono: { pais, lada, numero: phoneRoot?.querySelector<HTMLInputElement>('input[name$="_numero"]')?.value ?? '' },
     email: g('email'),
-    canal_preferido: g('canal_preferido'),
+    // El formulario corto no pregunta el canal: pide WhatsApp, así que ese es el canal.
+    canal_preferido: g('canal_preferido') || (CORTO ? 'whatsapp' : ''),
     sitio: g('sitio'),
     sin_sitio: (form.elements.namedItem('sin_sitio') as HTMLInputElement | null)?.checked === true,
     vision: g('vision'),
@@ -467,12 +481,12 @@ function showStep(n: Step, announce = true) {
     li.toggleAttribute('data-done', k < n);
   });
   backBtn.hidden = n === 1;
-  nextT.textContent = n === 3 ? T.enviar : T.continuar;
-  if (countEl) countEl.textContent = fill(T.pasoDe, { n: String(n) });
+  nextT.textContent = n === ULTIMO ? T.enviar : T.continuar;
+  if (countEl) countEl.textContent = pasoTxt(n);
   renderSummary();
   body.scrollTop = 0;
   if (announce) {
-    say(`${fill(T.pasoDe, { n: String(n) })}: ${cat.pasos[n - 1].titulo}`);
+    say(`${pasoTxt(n)}: ${tituloPaso(n)}`);
     focusEl($(`#qm-s${n}-h`));
     track('cotizar_step', { step: n });
   }
@@ -497,7 +511,7 @@ function onSubmit(e: SubmitEvent) {
     focusField(primerError(found));
     return;
   }
-  if (step < 3) { showStep((step + 1) as Step); return; }
+  if (step < ULTIMO) { showStep((step + 1) as Step); return; }
   const all = validar(data);
   if (Object.keys(all).length) { jumpToErrors(all); return; }
   void send();
@@ -534,6 +548,7 @@ function payload(data: Datos) {
   const hp = (form.elements.namedItem('website_url') as HTMLInputElement | null)?.value ?? '';
   return {
     submission_id: submissionId,
+    ...(CORTO ? { modo: 'corto' } : {}),
     servicios: data.servicios,
     objetivo: data.objetivo,
     industria: data.industria,
@@ -585,7 +600,7 @@ function busy(on: boolean) {
     for (const a of ['aria-disabled', 'aria-busy']) { if (mine) b.setAttribute(a, 'true'); else b.removeAttribute(a); }
   }
   if (on) closeBtn?.setAttribute('aria-disabled', 'true'); else closeBtn?.removeAttribute('aria-disabled');
-  if (btn === nextBtn) nextT.textContent = on ? T.enviando : step === 3 ? T.enviar : T.continuar;
+  if (btn === nextBtn) nextT.textContent = on ? T.enviando : step === ULTIMO ? T.enviar : T.continuar;
   const rt = $('[data-qm-retry-t]');
   if (btn === retryBtn && rt) rt.textContent = on ? T.enviando : T.falla.reintentar;
   body.inert = on;
@@ -604,7 +619,7 @@ async function send() {
   state = 'sending';
   dlg.dataset.state = prev === 'fail' ? 'fail' : 'sending';
   say(T.enviando);
-  track('cotizar_submit', { step: 3 });
+  track('cotizar_submit', { step: ULTIMO });
   let res: Response | null = null;
   let json: any = {};
   const ctl = new AbortController();
@@ -658,8 +673,44 @@ function success(json: any, data: Datos) {
   focusEl($('#qm-done-h'));
   say(T.exito.h);
   track('cotizar_success', { dryRun: json.dryRun === true });
+  startRedirect();
   submissionId = '';
   openedAt = 0;
+}
+
+/* ── Después del éxito, a ingeniak.mx (solo donde el modal trae data-qm-redir: la landing de anuncios) ──
+   La cuenta empieza cuando ya se registró cotizar_success (los píxeles tienen segundos de sobra para salir). Se puede ir de
+   inmediato con el botón, quedarse («Quedarme en esta página») o cerrar: cerrar con la cuenta en marcha también lleva allá. */
+const redirHref = () => $('[data-qm-redir]')?.getAttribute('data-qm-redir') || '';
+function go(modo: string) {
+  const href = redirHref();
+  window.clearTimeout(redirTimer);
+  redirTimer = 0;
+  if (!href) return;
+  track('cotizar_redirect', { modo });
+  location.assign(href);
+}
+function startRedirect() {
+  const box = $('[data-qm-redir]');
+  const href = redirHref();
+  if (!box || !href) return;
+  box.removeAttribute('data-off');
+  // la portada de destino se pide por adelantado: el cambio de página se siente inmediato
+  if (!d.querySelector(`link[rel="prefetch"][href="${href}"]`)) {
+    const l = d.createElement('link'); l.rel = 'prefetch'; l.href = href; d.head.appendChild(l);
+  }
+  box.style.setProperty('--qm-redir', `${REDIR_MS}ms`);
+  box.setAttribute('data-on', '');
+  window.clearTimeout(redirTimer);
+  redirTimer = window.setTimeout(() => go('auto'), REDIR_MS);
+}
+function stayHere() {
+  window.clearTimeout(redirTimer);
+  redirTimer = 0;
+  const box = $('[data-qm-redir]');
+  if (box) { box.removeAttribute('data-on'); box.setAttribute('data-off', ''); }
+  track('cotizar_redirect', { modo: 'quedarse' });
+  close();
 }
 
 function invalid(serverErrors: Record<string, unknown>) {
@@ -744,6 +795,9 @@ function reset() {
   failV.hidden = true;
   submissionId = '';
   openedAt = 0;
+  window.clearTimeout(redirTimer);
+  redirTimer = 0;
+  $('[data-qm-redir]')?.removeAttribute('data-on');
   phoneRoot?.querySelector('select')?.dispatchEvent(new Event('change'));
   const sel = form.elements.namedItem('industria') as HTMLSelectElement | null;
   if (sel) markSelect(sel);

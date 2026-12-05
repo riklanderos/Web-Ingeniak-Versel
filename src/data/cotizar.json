@@ -3,6 +3,7 @@
   "titulo": "Cotizar proyecto",
   "h": "Cuéntanos qué necesitas",
   "desc": "Tres pasos cortos. Te contactamos en menos de 2 horas hábiles.",
+  "descCorto": "Dos pasos cortos. Te contactamos en menos de 2 horas hábiles.",
   "pasos": [
     { "n": 1, "id": "necesidad", "titulo": "Qué necesitas", "h": "¿Qué quieres resolver?" },
     { "n": 2, "id": "negocio", "titulo": "Tu negocio", "h": "Cuéntanos de tu negocio" },
@@ -112,7 +113,7 @@
     "enviar": "Solicitar cotización",
     "enviando": "Enviando…",
     "cerrar": "Cerrar",
-    "pasoDe": "Paso {n} de 3",
+    "pasoDe": "Paso {n} de {total}",
     "consentimiento": "Acepto que Ingeniak me contacte por WhatsApp y correo sobre esta solicitud. Leí el {aviso}.",
     "aviso": "aviso de privacidad",
     "resumenErrores": "Nos faltan {n} datos para cotizar tu proyecto:",
@@ -140,6 +141,9 @@
       },
       "wa": "Escríbele a Kain ahora",
       "listo": "Listo",
+      "redir": "En unos segundos te llevamos a ingeniak.mx.",
+      "ir": "Ir a ingeniak.mx",
+      "quedarme": "Quedarme en esta página",
       "simulacion": "Modo de prueba · no se envió a Kommo"
     },
     "falla": {

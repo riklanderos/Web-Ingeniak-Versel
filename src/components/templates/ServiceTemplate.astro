@@ -44,6 +44,7 @@ import FigCaption from '../cine/FigCaption.astro';
 import Still from '../ui/Still.astro';
 import KommoBadge from '../ui/KommoBadge.astro';
 import PartnerBadges from '../ui/PartnerBadges.astro';
+import IndustryFlows from '../ui/IndustryFlows.astro';
 import Icon from '../ui/Icon.astro';
 import { annotateFigures, esc, logoUrl, logoWide, tokensToText, TOOLS, VKTOR, SIM } from '../ui/ui-data';
 import HeroCtas from './HeroCtas.astro';
@@ -70,7 +71,7 @@ const PAIN = ['senales', 'dolores'];
 const SCRIPT = ['capacidades', 'entregables', 'que-hacemos', 'incluye', 'construimos', 'implementamos', 'que-automatizamos', 'casos-uso', 'contenido', 'licencias', 'que-sigue'];
 const TWO = ['vs-chatbot', 'comparativa', 'selector', 'fit', 'si-no', 'antes-despues'];
 const SCENE = ['crm-vivo', 'agente-chat', 'calendario', 'este-sitio', 'dashboard', 'como-medimos', 'kain-ejemplo', 'vktor-cine'];
-type Kind = 'hero' | 'def' | 'pain' | 'script' | 'flow' | 'compare' | 'two' | 'logos' | 'cases' | 'ind' | 'vktor' | 'price' | 'faq' | 'related' | 'dawn' | 'scene' | 'generic';
+type Kind = 'hero' | 'def' | 'pain' | 'script' | 'flow' | 'compare' | 'two' | 'logos' | 'cases' | 'ind' | 'vktor' | 'iflow' | 'price' | 'faq' | 'related' | 'dawn' | 'scene' | 'generic';
 function kindOf(s: any): Kind {
   const id: string = s.id; const c = C[id] ?? {};
   if (id === 'hero') return 'hero';
@@ -84,6 +85,7 @@ function kindOf(s: any): Kind {
   if ((id === 'casos' || id === 'caso') && !s.plate) return 'cases';
   if (id === 'industrias') return 'ind';
   if (id === 'vktor' || id === 'vktor-cine') return 'vktor';
+  if (id === 'por-industria' && c.flows?.length) return 'iflow';
   if (id === 'inversion') return 'price';
   if (id === 'faq') return 'faq';
   if (id === 'relacionados') return 'related';
@@ -738,7 +740,7 @@ const relItems: any[] = relS ? builtRelated(C.relacionados?.items, { self: P.url
           )}
           {ads ? (
             <QuoteStarter section="hero" objetivos={c.starter?.objetivos} label={c.starter?.label} question={c.starter?.question}
-              hint={c.starter?.hint} otro={c.starter?.otro} price={c.starter?.price} />
+              hint={c.starter?.hint} otro={c.starter?.otro} price={c.starter?.price} steps={(P as any).quoteForm === 'corto' ? 2 : 3} />
           ) : (
             <HeroCtas label={primaryLabel(c)} section="hero"
               waHref={wa(c)} waLabel={c.ctaSecondary?.label ?? 'Escríbele a Kain'} />
@@ -1217,6 +1219,20 @@ const relItems: any[] = relS ? builtRelated(C.relacionados?.items, { self: P.url
       );
     }
 
+    /* ───────────── 09b · Flujos por industria (`flows` en el copy; hoy las landings de anuncios) ─────────────
+       Pestañas por industria con su flujo ilustrativo en cristal (IndustryFlows); el primario de cada flujo abre el
+       formulario con esa industria ya marcada. */
+    if (b.kind === 'iflow') return (
+      <Intertitle id={s.id} aura="none" labelledby={`${s.id}-t`} class="svc-iflow tpl-glow">
+        {c.eyebrow && <p class="t-label t-label--cyan eyebrow"><span class="node" aria-hidden="true"></span>{c.eyebrow}</p>}
+        <h2 id={`${s.id}-t`} class="t-h2" data-split set:html={head(c.h2)} />
+        {c.lede && <Copy text={c.lede} as="p" class="t-lede t-lede--2" data-reveal />}
+        <IndustryFlows flows={c.flows} id={`${s.id}-flows`} section={s.id} chip={c.chip} note={c.note} label={c.tabsLabel} />
+        <Fragment set:html={aura('isotipo', 'right')} />
+        <Aura kind="ondas" x="70%" y="100%" o={1} only="d" />
+      </Intertitle>
+    );
+
     /* ───────────── 10b · Inversión con desglose (`plan` en el copy; hoy las landings de anuncios) ─────────────
        Dos importes «desde» de metrics.ts → PRICES (token {{price:ID}}), en una tarjeta de cristal: cada uno con su cifra
        grande y su unidad debajo (el nodo data-allow-number lleva el precio completo, tal cual lo valida check-cifras),
@@ -1322,7 +1338,8 @@ const relItems: any[] = relS ? builtRelated(C.relacionados?.items, { self: P.url
           {c.footer && (
             <p class="svc-faq__foot t-small" data-reveal set:html={annotateFigures(c.footer).replace(SITE.email, `<a href="mailto:${SITE.email}">${SITE.email}</a>`)} />
           )}
-          <div class="svc-faq__cta" data-reveal><Btn variant="ghost" href={wa(C.hero)} label={C.hero?.ctaSecondary?.label ?? 'Escríbele a Kain'} /></div>
+          {/* Landing de anuncios: una sola acción (cotizar), sin salida a WhatsApp (Rik Landeros, 2026-12-04) */}
+          {!ads && <div class="svc-faq__cta" data-reveal><Btn variant="ghost" href={wa(C.hero)} label={C.hero?.ctaSecondary?.label ?? 'Escríbele a Kain'} /></div>}
         </Fragment>
         <Aura kind="ondas" x="50%" o={1} only="m" sticky />
         <FAQAccordion ids={c.faqIds ?? []} extra={c.faqExtra} glass id={`${s.id}-list`} label={c.h2?.text ?? 'Preguntas frecuentes'} />
@@ -1356,7 +1373,7 @@ const relItems: any[] = relS ? builtRelated(C.relacionados?.items, { self: P.url
         {c.lede && <Copy text={c.lede} as="p" class="t-lede t-lede--2" />}
         <div class="ctas">
           <Btn variant="primary" cotizar data-section={s.id} label={primaryLabel(c)} micro />
-          <Btn variant="ghost" href={wa(c.ctaSecondary ? c : C.hero)} label={c.ctaSecondary?.label ?? 'Escríbele a Kain'} />
+          {!ads && <Btn variant="ghost" href={wa(c.ctaSecondary ? c : C.hero)} label={c.ctaSecondary?.label ?? 'Escríbele a Kain'} />}
         </div>
         {/* c.micro repetiría la microcopia del primario (_comun.cta.micro) o el lede: solo se imprime si dice otra cosa
             (y nunca la microcopia heredada de la Discovery: «30 minutos por Google Meet»). */}

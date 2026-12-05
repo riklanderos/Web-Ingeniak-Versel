@@ -25,16 +25,18 @@ interface Props {
    *  la inversión antes de empezar el formulario. */
   price?: string;
   micro?: string;
+  /** Pasos del formulario que abre: 3, o 2 en las páginas con el formulario corto (sitemap.json → "quoteForm": "corto"). */
+  steps?: number;
   class?: string;
 }
 const {
   section = 'hero', objetivos = ['respuesta', 'prospectos', 'orden', 'tiempo'], label = QUOTE.label,
-  question = '¿Qué quieres lograr primero?', hint, otro, price, micro = QUOTE.micro, class: cls,
+  question = '¿Qué quieres lograr primero?', hint, otro, price, micro = QUOTE.micro, steps = 3, class: cls,
 } = Astro.props;
 
 const cat: any[] = COTIZAR?.objetivos ?? [];
 const opts = objetivos.map((slug) => cat.find((o) => o.slug === slug)).filter(Boolean) as { slug: string; label: string; glyph?: string | null }[];
-const paso = String(COTIZAR?.textos?.pasoDe ?? 'Paso {n} de 3').replace('{n}', '1');
+const paso = String(COTIZAR?.textos?.pasoDe ?? 'Paso {n} de {total}').replace('{n}', '1').replace('{total}', String(steps));
 const groups = String(micro ?? '').split(/\s+·\s+/).filter(Boolean);
 const attrs = quoteAttrs(section);
 ---
@@ -43,7 +45,7 @@ const attrs = quoteAttrs(section);
     <div class="qs__card glass-panel">
       <p class="qs__top">
         <span class="t-label t-label--cyan qs__label"><span class="node" aria-hidden="true"></span>{label}</span>
-        <span class="qs__prog" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span>
+        <span class="qs__prog" aria-hidden="true">{Array.from({ length: steps }, (_, i) => <i class={i === 0 ? 'is-on' : undefined}></i>)}</span>
         <span class="t-micro qs__step">{paso}</span>
       </p>
       <p class="qs__q" id="qs-q">{question}</p>
