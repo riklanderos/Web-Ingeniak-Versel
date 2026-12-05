@@ -8,12 +8,15 @@
 // Cada panel lleva data-cotizar-industria: su primario abre el formulario de cotización con esa industria ya marcada
 // (src/scripts/cotizar/quote.ts → prefill; slugs de src/data/cotizar.json → industrias).
 // Sin JS o con movimiento reducido: los cinco flujos se ven completos, uno debajo de otro o con pestañas quietas.
+// Llegada desde un anuncio de un sector (2026-12-05): si la dirección trae ?industria=<id del flujo o slug de industria> o
+// un utm_campaign listado en `campana` del flujo, la pieza abre en esa pestaña, deja de avanzar sola y marca esa industria
+// para todo el formulario de la página (data-cotizar-industria en <body>, que lee quote.ts → prefill).
 import Btn from './Btn.astro';
 import Copy from './Copy.astro';
 import Icon from './Icon.astro';
 
 type Step = { title: string; line?: string; icon?: string };
-type Flow = { id: string; label: string; industria?: string; title: string; steps: Step[]; result?: string; cta?: string };
+type Flow = { id: string; label: string; industria?: string; campana?: string[]; title: string; steps: Step[]; result?: string; cta?: string };
 interface Props { flows: Flow[]; id?: string; section?: string; chip?: string; note?: string; label?: string; class?: string }
 const { flows = [], id = 'iflow', section = 'por-industria', chip = 'Flujo ilustrativo', note, label = 'Elige una industria para ver su flujo', class: cls } = Astro.props;
 
@@ -51,7 +54,8 @@ const num = (k: number) => String(k + 1).padStart(2, '0');
     <div class="iflow__tabs" role="tablist" aria-label={label}>
       {flows.map((f, i) => (
         <button type="button" role="tab" class:list={['iflow__tab', i === 0 && 'is-on']} id={`${id}-tab-${f.id}`} aria-controls={`${id}-p-${f.id}`}
-          aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-iflow-tab={f.id}>
+          aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-iflow-tab={f.id}
+          data-iflow-ind={f.industria} data-iflow-campana={f.campana?.length ? f.campana.join(' ') : undefined}>
           {GLYPH[f.id]
             ? <svg class="iflow__g" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={GLYPH[f.id]} />
             : <span class="node" aria-hidden="true"></span>}
@@ -127,6 +131,20 @@ const num = (k: number) => String(k + 1).padStart(2, '0');
       });
     });
     root.querySelector('.iflow__panels')?.addEventListener('pointerdown', stop, { passive: true });
+    // Llegada desde un anuncio de un sector: abre en su pestaña y deja esa industria marcada para el formulario.
+    try {
+      const q = new URLSearchParams(location.search);
+      const want = (q.get('industria') ?? '').trim().toLowerCase();
+      const camp = (q.get('utm_campaign') ?? '').trim().toLowerCase();
+      let at = want ? tabs.findIndex((t) => t.dataset.iflowTab === want || t.dataset.iflowInd === want) : -1;
+      if (at < 0 && camp) at = tabs.findIndex((t) => (t.dataset.iflowCampana ?? '').split(/\s+/).includes(camp));
+      if (at >= 0) {
+        stop();
+        if (at > 0) show(at);
+        const ind = tabs[at].dataset.iflowInd;
+        if (ind && !document.body.hasAttribute('data-cotizar-industria')) document.body.setAttribute('data-cotizar-industria', ind);
+      }
+    } catch { /* dirección sin parámetros legibles: la pieza abre en la primera pestaña */ }
     if (!reduced() && 'IntersectionObserver' in window) {
       // data-io: el primer recorrido espera a que la pieza entre a la vista (data-seen); así no se gasta fuera de pantalla
       root.setAttribute('data-io', '');

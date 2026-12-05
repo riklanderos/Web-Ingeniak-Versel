@@ -176,6 +176,7 @@
           "id": "clinicas",
           "label": "Clínicas",
           "industria": "salud",
+          "campana": ["clinicas"],
           "title": "De la primera pregunta a la cita confirmada",
           "steps": [
             {
@@ -210,6 +211,7 @@
           "id": "inmobiliaria",
           "label": "Inmobiliaria",
           "industria": "inmobiliario",
+          "campana": ["inmobiliarias"],
           "title": "Del anuncio a la visita agendada",
           "steps": [
             {
@@ -244,6 +246,7 @@
           "id": "manufactura",
           "label": "Manufactura",
           "industria": "industrial-logistica",
+          "campana": ["industrial"],
           "title": "Del «¿dónde va mi pedido?» a la respuesta al momento",
           "steps": [
             {
