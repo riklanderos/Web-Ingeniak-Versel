@@ -180,8 +180,9 @@ export function getFaqItems(ids: string[]): FaqItem[] {
   return out;
 }
 /** Nodo FAQPage para el @graph de SEOHead: texto idéntico al visible. */
-export function faqPageLd(ids: string[], pageUrl?: string) {
-  const items = getFaqItems(ids);
+export function faqPageLd(ids: string[], pageUrl?: string, extra: { q: string; a: string }[] = []) {
+  // extra: preguntas propias de la página (copy → sections.faq.faqExtra), en el mismo orden que FAQAccordion: primero.
+  const items = [...extra.filter((f) => f?.q && f?.a), ...getFaqItems(ids)];
   if (!items.length) return null;
   return {
     '@type': 'FAQPage',

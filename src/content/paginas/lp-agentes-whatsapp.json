@@ -8,11 +8,13 @@
   "pendientes": [
     "LANDING DE ANUNCIOS · 2026-12-04, pedida por Rik Landeros: destino de los anuncios de agentes de IA para WhatsApp, con una sola acción (pedir cotización llenando el formulario). Oculta y sin indexar.",
     "TEXTO REUTILIZADO · definicion, senales, capacidades, inversion, faq y cta-final son el texto ya aprobado de /servicios/agentes-ia-whatsapp/ (src/content/paginas/agentes-whatsapp.json), sin cifras ni hechos nuevos. En capacidades se quitó el enlace de la fila 04 para que la visita no salga de la landing; en faq salió G02 porque su texto ya es la definición de arriba.",
-    "TEXTO NUEVO · aprobado por Rik Landeros el 2026-12-04 («Sí, publícala») · hero.eyebrow, hero.h1 (repite el título y la descripción del anuncio: «Agentes de IA para WhatsApp» + «responde, califica y agenda 24/7»), hero.lede (primera oración armada con frases ya publicadas), hero.starter (rótulos de la tarjeta; las opciones son las del formulario, de src/data/cotizar.json), hero.ctaSecondary.waMessage y la sección que-sigue (pasos de la pantalla de éxito del formulario más el plazo de 7 a 30 días de inversion.remate)."
+    "TEXTO NUEVO · aprobado por Rik Landeros el 2026-12-04 («Sí, publícala») · hero.eyebrow, hero.h1 (repite el título y la descripción del anuncio: «Agentes de IA para WhatsApp» + «responde, califica y agenda 24/7»), hero.lede (primera oración armada con frases ya publicadas), hero.starter (rótulos de la tarjeta; las opciones son las del formulario, de src/data/cotizar.json), hero.ctaSecondary.waMessage y la sección que-sigue (pasos de la pantalla de éxito del formulario más el plazo de 7 a 30 días de inversion.remate).",
+    "PRECIO CORREGIDO · 2026-12-04, Rik Landeros: «la implementación del agente es desde 497 USD + 250 USD mensuales, “desde”». La landing ya no usa el precio general del sitio ({{Price}}): usa {{price:agente-implementacion}} y {{price:agente-mensual}} (metrics.ts → PRICES) en la portada (hero.starter.price), en inversion.plan y en faq.faqExtra (sustituye a W03, que sigue con el precio general en el resto del sitio).",
+    "TEXTO NUEVO · aprobado por Rik Landeros el 2026-12-04 («Sí, publícala», segunda publicación) · hero.starter.price; inversion.h2 e inversion.plan (rótulos «Para arrancar» y «Cada mes»; la línea de implementación sale de capacidades.body y del plazo de 7 a 30 días ya aprobados; la del mes llama «mantenimiento mensual» a los 250 USD y reutiliza «se ajusta cada mes con tus conversaciones reales» de /servicios/agentes-ia-whatsapp/: confirmar que eso cubre la mensualidad; la licencia de GoHighLevel sin costo y el uso de WhatsApp aparte salen de textos ya publicados: art-agencia-gohighlevel y el banco de preguntas); faq.faqExtra; que-sigue.items[].tag."
   ],
   "sections": {
     "hero": {
-      "_componente": "SharedTake + ImageSection hero (home-sistema-2-atender) + UI registrada en el teléfono + QuoteStarter (primera pregunta del formulario)",
+      "_componente": "SharedTake + ImageSection hero (home-sistema-2-atender) + UI registrada en el teléfono + QuoteStarter (primera pregunta del formulario y renglón de precio)",
       "rail": "Portada",
       "eyebrow": "Ingeniak · Agentes de IA",
       "h1": {
@@ -26,7 +28,8 @@
         "question": "¿Qué quieres lograr primero?",
         "hint": "Elige una opción y sigue con tu cotización.",
         "objetivos": ["respuesta", "prospectos", "orden", "tiempo"],
-        "otro": "Otro objetivo"
+        "otro": "Otro objetivo",
+        "price": "Desde {{price:agente-implementacion}} + {{price:agente-mensual}}"
       },
       "ctaPrimary": {
         "label": "Cotizar proyecto"
@@ -149,13 +152,35 @@
       }
     },
     "inversion": {
-      "_componente": "Intertitle (una línea + 3 factores, sin tabla)",
+      "_componente": "Intertitle + desglose de precio en cristal (2 importes «desde», lo que incluye y lo que va aparte) + 3 factores + primario + sellos de partners",
       "rail": "Inversión",
       "eyebrow": "Inversión",
       "h2": {
-        "text": "{{Price}}."
+        "text": "Lo que cuesta",
+        "soft": "tu agente de IA."
       },
-      "lede": "El precio depende de tres cosas, no de un paquete:",
+      "plan": {
+        "tiles": [
+          {
+            "k": "Para arrancar",
+            "pre": "Desde",
+            "priceId": "agente-implementacion",
+            "line": "Cargamos lo que tu equipo contesta todos los días y conectamos el agente a tu CRM y a tu calendario. Según lo que incluya, toma de 7 a 30 días."
+          },
+          {
+            "k": "Cada mes",
+            "pre": "Desde",
+            "priceId": "agente-mensual",
+            "line": "El mantenimiento mensual de tu agente: se ajusta cada mes con tus conversaciones reales."
+          }
+        ],
+        "incluye": [
+          "Si tu agente trabaja con GoHighLevel, su licencia ({{price:ghl-licencia}}) es gratis mientras pagues el mantenimiento mensual."
+        ],
+        "aparte": "El uso de WhatsApp (los mensajes que cobra Meta) se paga aparte y directo: no lo revendemos.",
+        "partners": true
+      },
+      "lede": "El precio final depende de tres cosas, no de un paquete:",
       "items": [
         {
           "title": "Canales",
@@ -170,31 +195,38 @@
           "line": "Cuántas conversaciones atiende y cuántos procesos se automatizan alrededor."
         }
       ],
-      "remate": "Cotizas desde cualquier parte de México y te contactamos por WhatsApp y correo; el alcance exacto queda por escrito. Según lo que incluya, la implementación toma de 7 a 30 días."
+      "remate": "Cotizas desde cualquier parte de México y te contactamos por WhatsApp y correo; el alcance exacto queda por escrito.",
+      "ctaPrimary": {
+        "label": "Cotizar proyecto"
+      }
     },
     "que-sigue": {
-      "_componente": "Intertitle + ScriptList (3 filas) + primario «Cotizar proyecto»",
+      "_componente": "Intertitle + pasos en fila unidos por la rama (3) con su rótulo + primario «Cotizar proyecto»",
       "rail": "Qué sigue",
       "eyebrow": "Qué sigue",
       "h2": {
         "text": "Pides tu cotización",
         "soft": "y esto pasa después."
       },
+      "steps": true,
       "items": [
         {
           "n": "01",
           "title": "Nos cuentas tu proyecto",
-          "line": "Tres pasos cortos: qué necesitas, tu negocio y cómo te contactamos."
+          "line": "Tres pasos cortos: qué necesitas, tu negocio y cómo te contactamos.",
+          "tag": "Formulario de 3 pasos"
         },
         {
           "n": "02",
           "title": "Te contactamos en menos de 2 horas hábiles",
-          "line": "Por WhatsApp y por correo, para conocer los detalles de tu proyecto."
+          "line": "Por WhatsApp y por correo, para conocer los detalles de tu proyecto.",
+          "tag": "WhatsApp y correo"
         },
         {
           "n": "03",
           "title": "Preparamos tu cotización",
-          "line": "Si tiene sentido para los dos, con alcance, tiempos y costo. Según lo que incluya, la implementación toma de 7 a 30 días."
+          "line": "Si tiene sentido para los dos, con alcance, tiempos y costo. Según lo que incluya, la implementación toma de 7 a 30 días.",
+          "tag": "Por escrito"
         }
       ],
       "cta": true
@@ -207,7 +239,14 @@
         "text": "Preguntas sobre agentes de IA",
         "soft": "para WhatsApp."
       },
-      "faqIds": ["W03", "W02", "W01", "G03", "G09"],
+      "faqExtra": [
+        {
+          "id": "LP-precio",
+          "q": "¿Cuánto cuesta un agente de IA para WhatsApp?",
+          "a": "Desde {{price:agente-implementacion}} y desde {{price:agente-mensual}} de mantenimiento. El costo exacto depende de los canales que atiende el agente, sus integraciones y el volumen de conversaciones; para una cifra de tu caso, cotiza tu proyecto."
+        }
+      ],
+      "faqIds": ["W02", "W01", "G03", "G09"],
       "footer": "¿Te quedó otra duda? Escríbele a Kain por WhatsApp o escríbenos a contacto@ingeniak.mx."
     },
     "cta-final": {

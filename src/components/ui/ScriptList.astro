@@ -14,7 +14,7 @@ import { linkTarget } from '../../lib/site';
 import type { MetricId } from '../../lib/metrics';
 import { currentLang, localHref, L } from '../../lib/i18n';
 
-type Row = { n?: string | number; title: string; line?: string; href?: string; plate?: string; group?: string; metricId?: MetricId; external?: boolean };
+type Row = { n?: string | number; title: string; line?: string; href?: string; plate?: string; group?: string; metricId?: MetricId; external?: boolean; /** steps: rótulo corto al pie del paso (plazo, canal). */ tag?: string };
 type Group = { label: string; glyph?: 'atraer' | 'atender' | 'organizar' | 'automatizar' | 'medir' | string; rows?: Row[]; href?: string };
 interface Props { rows?: Row[]; groups?: Group[]; followStill?: boolean; variant?: 'rows' | 'steps'; numbered?: boolean; label?: string; headingLevel?: 3 | 4; class?: string }
 const { rows = [], groups, followStill = false, variant = 'rows', numbered = true, label, headingLevel = 3, class: cls } = Astro.props;
@@ -37,6 +37,7 @@ if (followStill) for (const b of blocks) for (const r of b.rows) if (r.plate) { 
         <span class="steps__n t-label t-label--cyan">{L({ es: 'Paso', en: 'Step' })} {numbered2(r)}</span>
         <H class="steps__t t-h3">{r.title}</H>
         {r.line && <p class="steps__line">{r.line}</p>}
+        {r.tag && <p class="steps__tag chip-spec"><span class="node" aria-hidden="true"></span>{r.tag}</p>}
       </li>
     ))}
   </ol>

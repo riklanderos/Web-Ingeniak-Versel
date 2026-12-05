@@ -9,6 +9,7 @@
 // Sin JS cada opción es un enlace a /contacto/#cotizar (el formulario completo).
 import Icon from '../ui/Icon.astro';
 import { COTIZAR, QUOTE, quoteAttrs } from '../layout/cta';
+import { annotateFigures } from '../ui/ui-data';
 
 interface Props {
   /** data-section de los disparadores (atribución): 'hero' por defecto. */
@@ -20,12 +21,15 @@ interface Props {
   hint?: string;
   /** Texto del enlace para quien no se ve en ninguna opción (abre el formulario en el paso 1). */
   otro?: string;
+  /** Renglón de precio al pie de la tarjeta, con tokens {{price:ID}} (metrics.ts → PRICES): quien llega del anuncio ve
+   *  la inversión antes de empezar el formulario. */
+  price?: string;
   micro?: string;
   class?: string;
 }
 const {
   section = 'hero', objetivos = ['respuesta', 'prospectos', 'orden', 'tiempo'], label = QUOTE.label,
-  question = '¿Qué quieres lograr primero?', hint, otro, micro = QUOTE.micro, class: cls,
+  question = '¿Qué quieres lograr primero?', hint, otro, price, micro = QUOTE.micro, class: cls,
 } = Astro.props;
 
 const cat: any[] = COTIZAR?.objetivos ?? [];
@@ -55,6 +59,7 @@ const attrs = quoteAttrs(section);
           </li>
         ))}
       </ul>
+      {price && <p class="qs__price"><span class="qs__tag" aria-hidden="true"></span><span set:html={annotateFigures(price)} /></p>}
     </div>
     <div class="qs__foot">
       {groups.length > 0 && (
@@ -86,6 +91,10 @@ const attrs = quoteAttrs(section);
   .qs__opt:is(:hover,:focus-visible) .qs__go{color:var(--cyan);translate:3px 0}
   .qs__opt:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
   .qs__opt:active{scale:.985}
+  /* Renglón de precio: filete arriba, etiqueta de luz y los importes en blanco (el resto, en gris) */
+  .qs__price{display:flex;align-items:baseline;gap:10px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--hair);font:400 .8125rem/1.4 var(--f-body);color:var(--muted)}
+  .qs__price [data-allow-number]{color:var(--text);font-weight:500;white-space:nowrap}
+  .qs__tag{flex:none;width:6px;height:6px;border-radius:1.5px;background:var(--cyan);box-shadow:var(--glow-cyan);translate:0 -1px}
   .qs__foot{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:6px 16px;margin-top:var(--s-3)}
   .qs__micro{margin:0;flex:1 1 220px;min-width:0}
   .qs__lnk{flex:none;font-size:14px;padding:2px 0 6px;color:var(--text-2)}

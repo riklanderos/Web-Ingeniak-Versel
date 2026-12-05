@@ -84,7 +84,9 @@ const ogAlt = lang === 'en'
 const autoIds: string[] | undefined = (page.sections ?? []).some((s: any) => s.id === 'faq') ? tryCopy(page.id)?.sections?.faq?.faqIds : undefined;
 const ids = p.faq ? undefined : p.faqIds ?? (autoIds?.length ? autoIds : undefined);
 const faq: FaqItem[] | undefined = p.faq?.map((f) => ({ ...f, q: tokensToText(f.q), a: tokensToText(f.a) }));
-const faqNode = ids?.length ? faqPageLd(ids, canonical) : null;
+// Preguntas propias de la página escritas en su copy (sections.faq.faqExtra): visibles en su FAQAccordion, así que entran al FAQPage.
+const faqExtra: { q: string; a: string }[] = (page.sections ?? []).some((s: any) => s.id === 'faq') && !p.faq ? tryCopy(page.id)?.sections?.faq?.faqExtra ?? [] : [];
+const faqNode = ids?.length || faqExtra.length ? faqPageLd(ids ?? [], canonical, faqExtra) : null;
 
 const graph = is404 ? [] : buildGraph(page, { faq, faqNode, title, description, ogImage, datePublished: p.datePublished, dateModified: p.dateModified, extra: p.jsonLd, articleAbout: p.articleAbout, articleExtra: p.articleExtra, howToSteps: p.howToSteps });
 const isArticle = page.template === 'T-ARTICLE' || page.template === 'T-CASE';

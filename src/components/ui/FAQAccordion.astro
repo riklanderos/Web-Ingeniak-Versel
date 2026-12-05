@@ -9,9 +9,13 @@ import Icon from './Icon.astro';
 import { getFaqItems, annotateFigures } from './ui-data';
 import { L } from '../../lib/i18n';
 
-interface Props { ids: string[]; glass?: boolean; open?: number | false; headingLevel?: 3 | 4; label?: string; class?: string; id?: string }
-const { ids, glass = false, open = false, headingLevel = 3, label = L({ es: 'Preguntas frecuentes', en: 'Frequently asked questions' }), class: cls, id } = Astro.props;
-const items = getFaqItems(ids);
+interface Props {
+  ids: string[]; glass?: boolean; open?: number | false; headingLevel?: 3 | 4; label?: string; class?: string; id?: string;
+  /** Preguntas propias de la página, escritas en su copy (no entran al banco ni a /preguntas-frecuentes/): van primero. */
+  extra?: { id?: string; q: string; a: string }[];
+}
+const { ids, glass = false, open = false, headingLevel = 3, label = L({ es: 'Preguntas frecuentes', en: 'Frequently asked questions' }), class: cls, id, extra = [] } = Astro.props;
+const items = [...extra.filter((f) => f?.q && f?.a).map((f, i) => ({ id: f.id ?? `local-${i + 1}`, q: f.q, a: f.a })), ...getFaqItems(ids)];
 const uid = id ?? `faq-${Math.random().toString(36).slice(2, 7)}`;
 const H = `h${headingLevel}` as any;
 ---

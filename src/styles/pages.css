@@ -1858,8 +1858,9 @@ body.ads .svc-hero__lede{max-width:46ch;font-size:1.0625rem;line-height:1.6}
 body.ads .svc-hero .qs{max-width:min(100%,472px)}
 .svc-cap__cta{margin-top:var(--s-7)}
 @media (min-width:768px) and (min-aspect-ratio:5/6) and (max-height:820px){
-  body.ads .svc-hero .qs{margin-top:var(--s-5)}
+  body.ads .svc-hero .qs{margin-top:var(--s-4)}
   body.ads .svc-hero .qs__hint{display:none}
+  body.ads .svc-hero .qs__price{margin-top:10px;padding-top:10px}
   body.ads .svc-hero .qs__card{padding:14px 16px 12px}
   body.ads .svc-hero .qs__opts{margin-top:12px}
   body.ads .svc-hero .qs__opt{min-height:46px;padding:7px 12px}
@@ -1868,10 +1869,88 @@ body.ads .svc-hero .qs{max-width:min(100%,472px)}
 @media (min-width:768px) and (max-width:1199px) and (min-aspect-ratio:5/6){
   body.ads .svc-hero__lede{font-size:1rem;line-height:1.5}
   body.ads .svc-hero .qs__micro{flex-basis:100%}
+  body.ads .svc-hero .qs__opt{min-height:44px}
+  body.ads .svc-hero .qs__price{font-size:.78125rem;line-height:1.35}
 }
 @media (max-width:767px),(max-aspect-ratio:5/6){
   body.ads .svc-hero .svc-h1 .soft{font-size:.56em;max-width:none}
   body.ads .svc-hero .qs{max-width:none}
+}
+/* ── Inversión con desglose (ServiceTemplate 10b · `plan` en el copy; hoy las landings de anuncios) ──
+   Izquierda: titular, tarjeta de cristal con los dos importes «desde» unidos por un nodo «+», lo que incluye y lo que va
+   aparte, y el primario. Derecha: los tres factores del alcance, el remate y los sellos de partners. */
+.svc-price--plan .it__body{grid-column:1 / -1}
+.pz{width:100%;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:start}
+.pz__main{grid-column:1 / span 7;display:flex;flex-direction:column;align-items:flex-start}
+.pz__main > .eyebrow{margin-bottom:var(--s-4)}
+.pz__side{grid-column:8 / span 5;padding:calc(var(--s-9) + var(--s-5)) 0 0 var(--s-7)}
+.pz__card{width:100%;margin-top:var(--s-7);overflow:hidden}
+.pz__tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pz__tile{position:relative;padding:26px 28px 28px;min-width:0}
+.pz__tile + .pz__tile{border-left:1px solid var(--hair)}
+.pz__tile + .pz__tile::before{content:"+";position:absolute;left:-16px;top:50%;translate:0 -50%;width:31px;height:31px;border-radius:50%;display:grid;place-items:center;
+  font:500 16px/1 var(--f-mono);color:var(--cyan);background:#081433;box-shadow:inset 0 0 0 1px var(--hair-cyan),0 0 18px rgb(0 229 255 / .32)}
+.pz__k{display:flex;align-items:center;gap:10px;margin:0}
+.pz__k > span{color:var(--muted)}
+.pz__amt{display:flex;flex-direction:column;margin:20px 0 0}
+.pz__pre{font:500 .6875rem/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.pz__price{display:flex;flex-direction:column;margin-top:10px}
+.pz__price b{font:600 clamp(2.5rem,1.2rem + 3.2vw,4.5rem)/.92 var(--f-display);letter-spacing:-.05em;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pz__unit{margin-top:10px;font:400 1.0625rem/1.3 var(--f-display);letter-spacing:-.01em;color:var(--text-2)}
+.pz__rule{display:block;height:1px;margin-top:20px;background:linear-gradient(90deg,var(--cyan),rgb(0 229 255 / 0));transform-origin:0 50%}
+.pz__line{margin:16px 0 0;font:400 .9375rem/1.55 var(--f-body);color:var(--muted);max-width:34ch}
+.pz__notes{list-style:none;margin:0;padding:18px 28px 20px;border-top:1px solid var(--hair);display:grid;gap:10px;background:rgb(4 8 20 / .28)}
+.pz__note{display:grid;grid-template-columns:18px minmax(0,1fr);column-gap:12px;align-items:start;font:400 .875rem/1.5 var(--f-body);color:var(--text-2)}
+.pz__note .icon{color:var(--cyan);margin-top:3px}
+.pz__note--sep{color:var(--muted)}
+.pz__dash{width:10px;height:1px;margin:.72em 0 0 3px;background:var(--hair-2)}
+.pz__cta{margin-top:var(--s-6)}
+.pz__side .svc-factors{margin-top:var(--s-5)}
+.pz__remate{margin:var(--s-5) 0 0;font:400 1rem/1.55 var(--f-body);color:var(--text-2);max-width:40ch}
+.pz__partners{margin-top:var(--s-6)}
+@media (max-width:1199px){
+  .pz__main{grid-column:1 / span 12}
+  .pz__side{grid-column:1 / span 12;padding:var(--s-8) 0 0;max-width:40rem}
+}
+@media (max-width:599px){
+  .pz__card{margin-top:var(--s-6)}
+  .pz__tiles{grid-template-columns:minmax(0,1fr)}
+  .pz__tile{padding:22px 20px 24px}
+  .pz__tile + .pz__tile{border-left:0;border-top:1px solid var(--hair)}
+  .pz__tile + .pz__tile::before{left:50%;top:-16px;translate:-50% 0}
+  .pz__amt{margin-top:16px}
+  .pz__notes{padding:16px 20px 18px}
+  .pz__line{max-width:none}
+}
+/* ── Pasos en fila (ServiceTemplate 04b · `steps` en el copy; «Qué sigue» de las landings de anuncios) ── */
+.svc-next .it__body{grid-column:1 / -1}
+.svc-next .it__body > .steps{margin-top:var(--s-8);width:100%}
+.svc-next .steps__t{font-size:clamp(1.25rem,1rem + .8vw,1.625rem);line-height:1.15;max-width:20ch}
+.svc-next .steps__line{color:var(--text-2)}
+.steps__tag{margin-top:18px}
+.svc-next .it__body > .svc-next__cta{margin-top:var(--s-8)}
+@media (max-width:767px){
+  .svc-next .it__body > .steps{margin-top:var(--s-7)}
+  .svc-next .steps__t{max-width:none}
+  .svc-next .it__body > .svc-next__cta{margin-top:var(--s-7)}
+}
+/* Entrada de las dos piezas: solo luz y trazo (el texto llega con el escalonado de siempre). Sin JS o con movimiento
+   reducido no hay estado previo: todo se ve completo y quieto. */
+@media (prefers-reduced-motion:no-preference){
+  html.ui-motion .pz__rule{transition:scale 1.1s var(--ease-cine) calc(.3s + var(--k,0) * .2s)}
+  html.ui-motion .pz__card:not(.is-in) .pz__rule{scale:0 1}
+  html.ui-motion .pz__tile + .pz__tile::before{transition:scale .6s var(--ease-ui) .55s,opacity .35s linear .55s}
+  html.ui-motion .pz__card:not(.is-in) .pz__tile + .pz__tile::before{scale:.4;opacity:0}
+  html.ui-motion .pz__card.is-in .pz__tile + .pz__tile::before{animation:pz-pulse 3.4s ease-in-out 1.6s infinite}
+  @keyframes pz-pulse{50%{box-shadow:inset 0 0 0 1px rgb(0 229 255 / .75),0 0 30px rgb(0 229 255 / .6)}}
+  html.ui-motion .pz__card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+    background:linear-gradient(105deg,transparent 42%,rgb(255 255 255 / .08) 50%,transparent 58%) 130% 0 / 260% 100% no-repeat}
+  html.ui-motion .pz__card.is-in::after{animation:pz-sheen 1.7s var(--ease-cine) .45s 1 both}
+  @keyframes pz-sheen{0%{opacity:1;background-position:130% 0}90%{opacity:1}100%{opacity:0;background-position:-40% 0}}
+  html.ui-motion .svc-next .steps__rail{transform-origin:0 0;transition:scale 1s var(--ease-cine) calc(.15s + var(--i,0) * .24s)}
+  html.ui-motion .svc-next .steps:not(.is-in) .steps__rail{scale:0 1}
+  html.ui-motion .svc-next .steps__node{transition:box-shadow .5s linear calc(.15s + var(--i,0) * .24s)}
+  @media (max-width:767px){html.ui-motion .svc-next .steps:not(.is-in) .steps__rail{scale:1 0}}
 }
 /* Rama de luz de la portada que no nace en el borde de la tarjeta de la UI (ver el script de ServiceTemplate): no se pinta */
 .svc-hero > svg.branch.svc-branch-off{display:none!important}
