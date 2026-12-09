@@ -9,6 +9,7 @@ import { agenda, baseUrl, SlotTakenError } from '../../server/agenda/booking.js'
 import { bookingAttribution } from '../../server/agenda/leads.js';
 import { toForm, validateForm } from '../../shared/agenda.js';
 import { newEventId, sendSchedule } from '../../server/meta-capi.js';
+import { enviarConversion } from '../../server/openai-capi.js';
 
 const ERROR_RESERVA = 'No pudimos completar la reserva. Inténtalo de nuevo o escríbenos por WhatsApp y te agendamos nosotros.';
 
@@ -67,11 +68,16 @@ export default {
         baseUrl: baseUrl(request),
         attribution: bookingAttribution(body.atribucion),
       });
-      // Discovery confirmada: el mismo evento va a Meta desde el servidor (API de conversiones) y desde el navegador,
-      // con este identificador para que cuente una sola vez. Nunca detiene ni rompe la reserva.
+      // Discovery confirmada: el mismo evento va a Meta y a OpenAI Ads desde el servidor (API de conversiones) y desde el
+      // navegador, con este identificador para que cuente una sola vez en cada una. Nunca detiene ni rompe la reserva.
+      // `metaEventId` conserva su nombre en la respuesta, pero es el identificador de la reserva para las dos plataformas.
       if (result.kind === 'confirmed') {
         const metaEventId = newEventId();
-        await sendSchedule({ request, eventId: metaEventId, sourceUrl: `${baseUrl(request)}/agendar/gracias/`, email: form.email, phone: form.whatsapp });
+        const sourceUrl = `${baseUrl(request)}/agendar/gracias/`;
+        await Promise.all([
+          sendSchedule({ request, eventId: metaEventId, sourceUrl, email: form.email, phone: form.whatsapp }),
+          enviarConversion({ request, tipo: 'appointment_scheduled', id: metaEventId, sourceUrl, email: form.email, telefono: form.whatsapp, nombre: form.fullName }),
+        ]);
         return json({ ok: true, ...result, metaEventId });
       }
       return json({ ok: true, ...result });

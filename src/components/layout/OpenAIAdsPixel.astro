@@ -5,7 +5,7 @@
 // - ENCENDIDO desde el 2026-12-04 por decisión de Rik («Encender y declararlo»). El píxel «Ingeniak · ingeniak.mx» está en
 //   el gestor de anuncios (Conversiones → Fuentes de datos). Para apagarlo: ENCENDIDO en false; no imprime nada.
 // - El aviso de privacidad (src/content/paginas/aviso.json y en-aviso.json, «Herramientas de medición y publicidad del
-//   sitio») lo declara desde ese mismo día. Si cambia lo que manda este código, cambia también ese párrafo.
+//   sitio») lo declara desde ese mismo día. Si cambia lo que manda este código o el servidor, cambia también ese párrafo.
 // - page_viewed en cada página. El archivo de OpenAI se descarga cuando la página termina de cargar (no compite con la imagen
 //   principal); la cola de oaiq guarda lo que pase antes. Excepción: si la visita llega de un anuncio (la dirección trae
 //   «oppref», la referencia del clic), se descarga de inmediato para que esa referencia quede guardada aunque la persona
@@ -23,15 +23,17 @@
 //   Los dos primeros son eventos estándar y sirven para una campaña con objetivo Conversiones. El clic a WhatsApp es un
 //   evento propio: solo informa, y no se mezcla con lead_created para no inflar la cuenta de prospectos.
 //   La Power Session no se manda: es otra oferta (mismo criterio que en MetaPixel).
+// - SIN CONTAR DOBLE (2026-12-08): la cotización y la Discovery también salen desde el servidor (server/openai-capi.js,
+//   API de conversiones). Para que OpenAI las cuente una vez, aquí viajan con el mismo identificador que usó el servidor
+//   (`event_id`): en la cotización llega en `eventId` (solo cuando el servidor la mandó) y en la Discovery en `metaId`
+//   (el identificador de la reserva, el mismo que usa Meta). Sin identificador, el evento sale como antes.
 // - Siempre se llama a window.oaiq en el momento, nunca a una copia guardada: al cargar, el archivo de OpenAI puede
 //   sustituir la función, y una copia vieja seguiría llenando una cola que ya nadie lee.
 
-/** Identificador del píxel de OpenAI Ads (anunciante «Ingeniak Technology LLC»). Es público: aparece en el código de cualquier sitio que lo usa. */
-const OPENAI_PIXEL_ID = 'BwgG34bsbqEfFY2tkDe6g1';
-/** Interruptor. false: no se imprime nada, aunque haya identificador. */
-const ENCENDIDO = true;
+// El identificador del píxel y el interruptor viven en shared/openai-ads.js: los comparte el envío desde el servidor.
+import { OPENAI_ADS_ENCENDIDO, OPENAI_PIXEL_ID } from '../../../shared/openai-ads.js';
 
-const pixelId = ENCENDIDO && /^[A-Za-z0-9_-]{6,64}$/.test(OPENAI_PIXEL_ID) ? OPENAI_PIXEL_ID : '';
+const pixelId = OPENAI_ADS_ENCENDIDO && /^[A-Za-z0-9_-]{6,64}$/.test(OPENAI_PIXEL_ID) ? OPENAI_PIXEL_ID : '';
 const prod = import.meta.env.PROD;
 ---
 {prod && pixelId && (
@@ -56,14 +58,20 @@ const prod = import.meta.env.PROD;
       if (/[?&]oppref=/.test(location.search) || document.readyState === 'complete') cargar();
       else window.addEventListener('load', cargar, { once: true });
 
+      /* Evento estándar; con identificador, lleva el mismo `event_id` que mandó el servidor. */
+      function medir(evento, id) {
+        if (typeof id === 'string' && id) window.oaiq('measure', evento, { type: 'customer_action' }, { event_id: id.slice(0, 64) });
+        else window.oaiq('measure', evento, { type: 'customer_action' });
+      }
+
       var ultimoWa = 0;
       document.addEventListener('ingeniak:track', function (e) {
         var d = e.detail || {};
         if (typeof window.oaiq !== 'function') return;
         if (d.name === 'cotizar_success' && !d.dryRun) {
-          window.oaiq('measure', 'lead_created', { type: 'customer_action' });
+          medir('lead_created', d.eventId);
         } else if (d.name === 'booking_confirmed' && d.tipo === 'discovery') {
-          window.oaiq('measure', 'appointment_scheduled', { type: 'customer_action' });
+          medir('appointment_scheduled', d.metaId);
         } else if (d.name === 'whatsapp_click') {
           if (Date.now() - ultimoWa < 800) return;
           ultimoWa = Date.now();

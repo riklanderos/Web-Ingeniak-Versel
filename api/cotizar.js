@@ -4,7 +4,7 @@
  *
  * Flujo: método → origen → Content-Type → tamaño → JSON → trampa/tiempo (200 silencioso)
  *        → envío repetido (misma respuesta) → límite por IP → validación (422)
- *        → Kommo (o simulación) → webhook de aviso → respuesta.
+ *        → Kommo (o simulación) → webhook de aviso → conversión a OpenAI Ads (si está activa) → respuesta.
  */
 import { json, readJson, sameOrigin, clientIp, throttle, envName } from '../server/http.js';
 import {
@@ -18,7 +18,9 @@ import {
   validate,
   webhookData,
 } from '../server/cotizar.js';
-import { createLeadWithNote, notify } from '../server/kommo.js';
+import { createLeadWithNote, notify, urlDePagina } from '../server/kommo.js';
+import { enviarConversion, eventIdCotizacion, openaiCapiActivo } from '../server/openai-capi.js';
+import { SITE_URL } from '../shared/agenda.js';
 
 const LIMIT_BYTES = 16384;
 const RATE = { max: 6, windowMs: 10 * 60_000 };
@@ -144,7 +146,23 @@ export default {
         const v = validate(body);
         if (!v.ok) return { status: 422, body: { ok: false, error: MSG[422], errors: v.errors }, info: {} };
         // 5 y 6 · Normalización, Kommo y webhook
-        return entregar({ ...v.data, submission_id: submissionId, folio }, meta);
+        const r = await entregar({ ...v.data, submission_id: submissionId, folio }, meta);
+        // 7 · Cotización real registrada: la misma conversión va a OpenAI Ads desde el servidor y desde el navegador,
+        //     con este identificador para que cuente una sola vez. Nunca detiene ni rompe la solicitud.
+        if (r.status === 200 && r.body.ok === true && !r.body.dryRun && openaiCapiActivo()) {
+          const eventId = eventIdCotizacion(submissionId);
+          await enviarConversion({
+            request,
+            tipo: 'lead_created',
+            id: eventId,
+            sourceUrl: urlDePagina(meta.pagina) ?? `${SITE_URL}/`,
+            email: v.data.email,
+            telefono: v.data.telefono.e164,
+            nombre: v.data.nombre,
+          });
+          r.body.eventId = eventId;
+        }
+        return r;
       };
 
       // Envío repetido (mismo submission_id en 10 min) → la misma respuesta, sin segunda llamada a Kommo

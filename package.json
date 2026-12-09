@@ -15,7 +15,7 @@
     "check:contraste": "node scripts/check-contraste.mjs",
     "postbuild": "npm run check",
     "indexnow": "node scripts/indexnow.mjs",
-    "test": "node --test tests/cotizar/ tests/agenda/ tests/kommo-configurar/ tests/analytics/"
+    "test": "node --test tests/cotizar/ tests/agenda/ tests/kommo-configurar/ tests/analytics/ tests/openai-ads/"
   },
   "dependencies": {
     "@astrojs/mdx": "8.1.6",

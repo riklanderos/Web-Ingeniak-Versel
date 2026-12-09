@@ -171,7 +171,8 @@ const showRail = full && p.rail !== false && page.template !== 'T-404';
               }
               var p = {};
               Object.keys(d).forEach(function (k) {
-                if (k !== 'name' && k !== 'page' && d[k] != null && typeof d[k] !== 'object') p[k] = d[k];
+                /* eventId: identificador de la conversión para los anuncios de ChatGPT; a GA4 no le sirve y no se le manda */
+                if (k !== 'name' && k !== 'page' && k !== 'eventId' && d[k] != null && typeof d[k] !== 'object') p[k] = d[k];
               });
               gtag('event', d.name, p);
             });

@@ -672,7 +672,9 @@ function success(json: any, data: Datos) {
   doneV.scrollTop = 0;
   focusEl($('#qm-done-h'));
   say(T.exito.h);
-  track('cotizar_success', { dryRun: json.dryRun === true });
+  // `eventId` llega solo cuando el servidor también avisó de la cotización a OpenAI Ads: el píxel manda el mismo
+  // identificador para que la conversión cuente una vez (OpenAIAdsPixel.astro). GA4 no lo recibe (BaseLayout.astro).
+  track('cotizar_success', { dryRun: json.dryRun === true, eventId: typeof json.eventId === 'string' ? json.eventId.slice(0, 64) : undefined });
   startRedirect();
   submissionId = '';
   openedAt = 0;
