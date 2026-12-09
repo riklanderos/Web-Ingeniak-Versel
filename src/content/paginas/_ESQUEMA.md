@@ -85,15 +85,15 @@ Todos son opcionales; cada sección trae solo los que su componente usa (§6).
 
 ## 5. Tokens dentro del texto (cifras, precio, fuente)
 
-Ningún texto lleva cifras comerciales escritas a mano (`3.2×`, `−58%`, `27 procesos`, `USD 997`…). Se escriben como token:
+Ningún texto lleva cifras comerciales escritas a mano (`3.2×`, `−58%`, `27 procesos`, `USD 497`…). Se escriben como token:
 
 | Token | HTML (página) | Texto plano (JSON-LD, ⌘K, meta) |
 |---|---|---|
 | `{{metric:ID}}` | `<Metric id="ID" variant="inline" />` → **solo el valor** dentro de `data-metric` ("3.2×", "8 min → 12 s", "+73") | `METRICS[ID].value` |
 | `{{metric:ID\|full}}` | valor **y** etiqueta dentro del mismo nodo `data-metric` ("27 procesos automatizados", "+73 sistemas en producción") | `value + ' ' + label` |
 | `{{metric:ID\|prose}}` | la cifra redactada para una oración (`METRICS[ID].prose`, p. ej. "de 8 minutos a 12 segundos") dentro de `data-metric` | `METRICS[ID].prose` |
-| `{{price}}` | `<span data-allow-number>` + `PRICE_FROM` ("desde USD 997 al mes") | `PRICE_FROM` |
-| `{{Price}}` | igual, con `PRICE_FROM_CAP` ("Desde USD 997 al mes") | `PRICE_FROM_CAP` |
+| `{{price}}` | `<span data-allow-number>` + `PRICE_FROM` ("desde USD 497") | `PRICE_FROM` |
+| `{{Price}}` | igual, con `PRICE_FROM_CAP` ("Desde USD 497") | `PRICE_FROM_CAP` |
 | `{{source}}` | `SOURCE_NOTE` | `SOURCE_NOTE` |
 
 Las palabras que rodean al token completan la frase: `"logró {{metric:dental-citas}} más citas en 90 días"` → "logró 3.2× más citas en 90 días".
@@ -122,7 +122,7 @@ export function copyParts(s: string) { /* mismo RX con split; el componente pint
 
 ## 6. Campos por componente (ESPEC §5 y §6)
 
-Los tokens de §5 valen en **cualquier** campo visible, también en titulares (`"h2": {"text": "{{Price}}."}` → "Desde USD 997 al mes.").
+Los tokens de §5 valen en **cualquier** campo visible, también en titulares (`"h2": {"text": "{{Price}}."}` → "Desde USD 497.").
 
 | Componente | Campos de la sección (nombres exactos) |
 |---|---|

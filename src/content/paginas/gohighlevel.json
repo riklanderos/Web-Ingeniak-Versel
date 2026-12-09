@@ -5,8 +5,9 @@
   "estado": "aprobado",
   "autor": "Equipo de Ingeniak (redactado con IA)",
   "aprobadoPor": "Rik Landeros",
-  "actualizado": "2026-11-14",
+  "actualizado": "2026-12-09",
   "pendientes": [
+    "APROBACIÓN · 2026-12-09, pedido por Rik Landeros («aplica todas», tras revisar en Temso qué citan los asistentes de IA): pregunta nueva H05 del banco (faq.json), primera de esta página y también en /preguntas-frecuentes/. Usa solo afirmaciones ya aprobadas en esta página y el plazo de 7 a 30 días.",
     "CAMBIO DE TEXTO · 2026-11-14, pedido por Rik Landeros (revisión SEO): \"Sigue explorando\" muestra tres tarjetas; ahora son las tres guías de GoHighLevel (precios, WhatsApp y la guía en español). Las de Kommo, agentes y la comparativa quedan después y ya no se pintan.",
     "RESUELTO 2026-11-11 · aprobación R1 por escrito en el chat de construcción · aprobado por Rik Landeros.",
     "APROBACIÓN · FAQ H04 '¿Ingeniak es partner de GoHighLevel?' está en 'validar' en el banco: no se publica (ni en el acordeón ni en el FAQPage) hasta que la apruebes. Hoy la página muestra cinco preguntas.",
@@ -236,7 +237,7 @@
       "rail": "Preguntas",
       "eyebrow": "Preguntas frecuentes",
       "h2": { "text": "Preguntas", "soft": "sobre GoHighLevel." },
-      "faqIds": ["H01", "H02", "G05", "H03", "H04", "G07"],
+      "faqIds": ["H01", "H02", "H05", "G05", "H03", "H04", "G07"],
       "footer": "¿Te quedó otra duda? Escríbele a Kain por WhatsApp o escríbenos a contacto@ingeniak.mx."
     },
     "relacionados": {

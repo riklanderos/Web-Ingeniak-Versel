@@ -4,8 +4,9 @@
   "estado": "aprobado",
   "autor": "Equipo de Ingeniak (redactado con IA)",
   "aprobadoPor": "Rik Landeros",
-  "actualizado": "2026-10-20",
+  "actualizado": "2026-12-09",
   "pendientes": [
+    "APROBACIÓN · 2026-12-09, pedido por Rik Landeros («aplica todas», tras revisar en Temso qué citan los asistentes de IA): pregunta nueva N17 del banco (faq.json), primera de esta página y también en /preguntas-frecuentes/. Usa solo afirmaciones ya aprobadas en esta página y el plazo de 7 a 30 días.",
     "RESUELTO 2026-11-11 · aprobación R1 por escrito en el chat de construcción · aprobado por Rik Landeros.",
     "PREGUNTA AL CLIENTE · portales: la página dice que Kain contesta a los leads 'de tus anuncios y portales' cuando escriben por WhatsApp, Instagram, Facebook Messenger, tu web o el correo (canales confirmados el 2026-10-19). No nombra portales ni afirma una integración directa con alguno. Confirma si hay portales que conectemos directo (y cuáles) para decirlo.",
     "PREGUNTA AL CLIENTE · ¿Hoy hay clientes activos de inmobiliarias o desarrolladoras que podamos mencionar por tipo (sin nombre)? La página no afirma que los haya. Si existe un caso que se pueda publicar, sustituye las cifras transversales.",
@@ -134,7 +135,7 @@
       "rail": "Preguntas",
       "eyebrow": "Preguntas frecuentes",
       "h2": { "text": "Preguntas de inmobiliarias", "soft": "y desarrolladoras." },
-      "faqIds": ["N11", "G02", "G05", "G07"],
+      "faqIds": ["N17", "N11", "G02", "G05", "G07"],
       "_nota": "Ids de sitemap.json → ind-inmobiliario.faq, en su orden. N11 en validar: no se publica hasta aprobarse. Propuestas propias del sector (I01–I04) en peticiones.md.",
       "footer": "¿Tienes otra duda sobre tus leads? Escríbele a Kain por WhatsApp o escríbenos a contacto@ingeniak.mx."
     },

@@ -23,8 +23,11 @@ export const METRICS = {
 
 export type MetricId = keyof typeof METRICS;
 export const SOURCE_NOTE = 'Datos internos de Ingeniak, octubre de 2026';
-export const PRICE_FROM = 'desde USD 997 al mes';
-export const PRICE_FROM_CAP = 'Desde USD 997 al mes';
+// Precio general del sitio: Rik Landeros, 2026-12-09 («ahora pon el precio de "Desde 497 USD"»). Antes: «desde USD 997 al mes».
+// Ya no lleva «al mes»: USD 497 es el arranque de un proyecto (la implementación del agente); la mensualidad «desde» del
+// agente sigue en PRICES → agente-mensual y hoy solo la imprime la landing de anuncios.
+export const PRICE_FROM = 'desde USD 497';
+export const PRICE_FROM_CAP = 'Desde USD 497';
 /** Precios "desde" por servicio (token {{price:ID}} en el copy y en sitemap.json). Cada uno es una cifra oficial que da el
  *  cliente; check-cifras acepta un importe en USD solo si es PRICE_FROM o uno de estos, escrito tal cual (lleva unidad al
  *  final para que una coma o un punto de la oración no se peguen al número).
@@ -40,7 +43,7 @@ export const PRICES = {
   // Agente de IA para WhatsApp: Rik Landeros, 2026-12-04 ("la implementación del agente es desde 497 USD + 250 USD mensuales,
   // «desde»"; ese mismo día corrigió la mensualidad: "en vez de 250, déjalo 247 USD"). Los dos importes son precios «desde»:
   // el «desde» se escribe en el texto, antes del token. Hoy solo los usa la landing de anuncios /lp/agentes-ia-whatsapp/; el
-  // resto del sitio sigue con PRICE_FROM hasta que Rik lo decida.
+  // resto del sitio usa PRICE_FROM, que desde el 2026-12-09 es «desde USD 497» (mismo importe de arranque).
   'agente-implementacion': 'USD 497 de implementación',
   'agente-mensual': 'USD 247 al mes',
 } as const;
@@ -48,7 +51,7 @@ export type PriceId = keyof typeof PRICES;
 
 /** Ofertas de las landings ocultas (cambio 2026-10-20). Solo se imprimen en OFFER_ROUTES, siempre dentro de [data-offer];
  *  power-guarantee: la del video de la Power Session, confirmada por Rik Landeros el 2026-11-23.
- *  check-cifras las acepta solo ahí. Nunca con {{price}} (esa es la inversión mensual "desde USD 997 al mes"). */
+ *  check-cifras las acepta solo ahí. Nunca con {{price}} (ese es el precio general "desde USD 497"). */
 export const OFFERS = {
   'power-price': 'USD 297',
   'power-guarantee': 'si aplicas lo que definimos y no ves beneficios, te devolvemos el 100% de lo pagado',
@@ -78,8 +81,8 @@ export const METRICS_EN: Record<MetricId, { label: string; ctx: string; value?: 
   'paises':              { label: 'countries', ctx: 'Mexico (HQ), United States, Colombia, Argentina, Spain, Costa Rica and Ecuador' },
 };
 export const SOURCE_NOTE_EN = 'Ingeniak internal data, October 2026';
-export const PRICE_FROM_EN = 'from USD 997 per month';
-export const PRICE_FROM_CAP_EN = 'From USD 997 per month';
+export const PRICE_FROM_EN = 'from USD 497';
+export const PRICE_FROM_CAP_EN = 'From USD 497';
 export const PRICES_EN: Record<PriceId, string> = { 'software': 'from USD 1,500 per project', 'ghl-licencia': 'USD 97 per month', 'ghl-promo': 'USD 47 per month', 'agente-implementacion': 'USD 497 for setup', 'agente-mensual': 'USD 247 per month' };
 export const OFFERS_EN: Record<OfferId, string> = {
   'power-price': 'USD 297',

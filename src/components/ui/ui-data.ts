@@ -64,9 +64,9 @@ const FIGURE_PATTERNS: [RegExp, string][] = [
 ];
 /** Datos no comerciales con números permitidos (precio oficial, duración de la Discovery, horas, contacto). */
 const ALLOW_PATTERNS: RegExp[] = [
-  /(?:[Dd]esde\s)?USD\s?997(?:\sal\smes)?/g,
+  /(?:[Dd]esde\s)?USD\s?497/g,
   /\b30\s(?:minutos|min)\b/g,
-  /(?:[Ff]rom\s)?USD\s?997(?:\sper\smonth)?/g,
+  /(?:[Ff]rom\s)?USD\s?497/g,
   /\b30[\s-](?:minutes?|min)\b/g,
   /\b\d{1,2}:\d{2}\s?(?:AM|PM|am|pm)\b/g,
   /\b\d{1,2}:\d{2}\b(?:\s?[ap]\.\s?m\.)?/g,

@@ -121,7 +121,7 @@ export const ETIQUETAS = ['web-cotizar', 'web-agenda', 'discovery', 'power-sessi
 
 /** Plantillas de sistema (respuestas de un clic para el equipo). Texto final lo afina el cliente. */
 export const PLANTILLAS_SISTEMA = [
-  { nombre: 'Precio de referencia', texto: 'Nuestros sistemas arrancan desde USD 997 al mes. El monto exacto depende de qué automatizamos y con qué herramientas; te lo dejamos claro en la propuesta.' },
+  { nombre: 'Precio de referencia', texto: 'Nuestros sistemas arrancan desde USD 497. El monto exacto depende de qué automatizamos y con qué herramientas; te lo dejamos claro en la propuesta.' },
   { nombre: 'Enlace a Discovery Session', texto: 'Aparta tu Discovery Session (30 min, sin costo) aquí: https://ingeniak.mx/discovery/' },
   { nombre: 'Enlace a Power Session', texto: 'La Power Session son 90 minutos 1:1 para auditar tu operación y salir con un plan a 90 días. Aparta tu lugar aquí: https://ingeniak.mx/power-session/' },
   { nombre: 'Qué es Kain', texto: 'Kain es nuestro agente de IA: atiende por WhatsApp, Instagram, Facebook Messenger, el chat de tu web y correo; califica, agenda y deja cada conversación registrada en tu CRM.' },

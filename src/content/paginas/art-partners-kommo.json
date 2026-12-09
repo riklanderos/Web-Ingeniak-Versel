@@ -1,0 +1,416 @@
+{
+  "pageId": "art-partners-kommo",
+  "url": "/blog/partners-kommo-mexico/",
+  "estado": "aprobado",
+  "autor": "Equipo de Ingeniak (redactado con IA)",
+  "aprobadoPor": "Rik Landeros",
+  "publicado": "2026-12-09",
+  "actualizado": "2026-12-09",
+  "articulo": {
+    "categoria": "Kommo",
+    "about": [
+      {
+        "type": "Service",
+        "name": "Partner oficial de Kommo en México y LATAM | Ingeniak",
+        "url": "/kommo/"
+      }
+    ]
+  },
+  "pendientes": [
+    "RESUELTO 2026-12-09 · aprobación R1 por escrito en el chat de construcción («Sí, publica todo»), con el artículo abierto en la vista previa · aprobado por Rik Landeros.",
+    "PREGUNTA AL CLIENTE · autoría (R8): mientras no se confirme autor por escrito, el crédito visible dice \"Equipo de Ingeniak\".",
+    "PLACA · portada y cierre usan placas compartidas por defecto (home-sistema-2-atender y cta-amanecer). Si el artículo pide placa propia, cambiarla en sitemap.json y aquí.",
+    "RESUELTO 2026-12-09 · FAQ B37 y B38 aprobadas por Rik Landeros junto con el artículo (validar: false).",
+    "CAMBIO DE TEXTO · 2026-12-09: deck de la portada, tarjetas de \"relacionados\", CTA intermedio, bio y lede de fuentes ya tienen redacción propia. La lista por ciudad y los servicios van como tablas.",
+    "DATOS · la lista (38 fichas), las ciudades, los idiomas y los servicios se leyeron de las fichas públicas del directorio de Kommo el 2026-12-09. Solo nombre y ciudad de cada partner; sin teléfonos, correos ni valoraciones. Revisar cuando cambie el directorio."
+  ],
+  "sections": {
+    "hero": {
+      "_componente": "ImageSection hero (placa compartida por defecto; ver pendientes)",
+      "eyebrow": "Kommo",
+      "h1": {
+        "text": "Partners de Kommo en México:",
+        "soft": "lista oficial y cómo elegir",
+        "lit": "Kommo"
+      },
+      "deck": "Las 38 agencias que el directorio oficial de Kommo lista en México, ordenadas por ciudad, y cinco criterios para elegir quién implementa tu CRM con WhatsApp.",
+      "byline": "Equipo de Ingeniak",
+      "jump": "Ir a la respuesta corta"
+    },
+    "respuesta": {
+      "_componente": "Intertitle + DefinitionBlock variant=answer",
+      "label": "Respuesta corta",
+      "heading": "La respuesta corta",
+      "text": "Los partners de Kommo en México son las agencias que aparecen en el directorio oficial de kommo.com cuando filtras por país. El 9 de diciembre de 2026 eran 38, repartidas entre Ciudad de México, Guadalajara, Mérida, Monterrey, Querétaro, León y otras ciudades. Para elegir, compara sus servicios, su experiencia con WhatsApp, la capacitación, el soporte y sus resultados."
+    },
+    "indice": {
+      "label": "En este artículo"
+    },
+    "cuerpo": {
+      "_componente": "Prose (bloques) con CTA intermedio",
+      "blocks": [
+        "Si ya decidiste trabajar con Kommo, la siguiente pregunta es quién te lo deja funcionando. Kommo no implementa cuentas una por una: para eso tiene partners, agencias y consultores certificados que venden las licencias, configuran el CRM y capacitan a tu equipo. En México hay varias decenas, y no todas hacen lo mismo.",
+        "Este artículo reúne la lista de partners de Kommo en México tal como la publica el directorio oficial, ordenada por ciudad, y después te da cinco criterios para compararlos. Nosotros estamos en esa lista, así que al final te contamos cómo trabajamos, para que nos midas con la misma vara. Si lo que quieres es comprobar que una agencia en particular es partner de verdad, lee [cómo verificar a un partner oficial de Kommo](/blog/como-verificar-partner-oficial-kommo/).",
+        {
+          "variant": "h2",
+          "id": "partner-kommo",
+          "text": "Qué es un partner de Kommo",
+          "rail": "Qué es un partner"
+        },
+        "Un partner de Kommo es una empresa independiente que aprobó el examen de certificación de Kommo y trabaja desde su portal de partners: desde ahí crea las cuentas de prueba de sus clientes y tramita sus licencias.[^2] Kommo aclara que son empresas independientes y que no supervisa su trabajo ni responde por él.[^3] Por eso conviene comparar antes de contratar.",
+        "Además de las licencias, los partners pueden ofrecer configuración de la cuenta, capacitación, personalización, Salesbot, mejora del proceso de venta, marketing y consultoría, y cada uno pone su propio precio a esos servicios.[^3][^4] Dos propuestas «de Kommo» pueden ser muy distintas.",
+        "Aparecer en el directorio tampoco es automático. El partner lo solicita, cumple los requisitos que pide Kommo y su equipo revisa la solicitud antes de publicar la ficha.[^2]",
+        {
+          "variant": "h2",
+          "id": "cuantos-partners-kommo-hay",
+          "text": "Cuántos partners de Kommo hay en México",
+          "rail": "Cuántos hay en México"
+        },
+        "El 9 de diciembre de 2026, el [directorio de partners de Kommo](https://www.kommo.com/es/socios/encontrar-socio/) mostraba 38 fichas al filtrar por México.[^1] El filtro está arriba de la lista, junto a los de región e idioma. Cada ficha muestra la ciudad, el contacto, el sitio web, los idiomas, las regiones que atiende y los servicios que ofrece.",
+        "Tres cosas que conviene saber al leer esa lista:",
+        {
+          "variant": "ul",
+          "items": [
+            "No es un ranking. El directorio no ordena por calidad ni por tamaño.",
+            "Cambia seguido. Entran fichas nuevas y otras salen, así que revisa la fecha de cualquier lista que encuentres, incluida esta.",
+            "No todas tienen oficina aquí. Una de las 38 fichas declara su oficina en Buenos Aires y aun así aparece al filtrar por México."
+          ]
+        },
+        "De las 38 fichas, 19 atienden en español e inglés, 17 solo en español y dos suman un tercer idioma.[^1]",
+        {
+          "variant": "cta-medio"
+        },
+        {
+          "variant": "h2",
+          "id": "partners-kommo-ciudad",
+          "text": "Partners de Kommo en México por ciudad",
+          "rail": "Partners por ciudad"
+        },
+        "Esta es la lista completa, agrupada por la ciudad o el estado que cada partner declara en su ficha. Los nombres van como aparecen en el directorio y, dentro de cada grupo, en orden alfabético.[^1]",
+        {
+          "variant": "table",
+          "caption": "Partners de Kommo en México por ciudad, según el directorio oficial (9 de diciembre de 2026)",
+          "head": [
+            "Ciudad o estado",
+            "Fichas",
+            "Partners"
+          ],
+          "rows": [
+            [
+              "Ciudad de México y zona metropolitana",
+              "9",
+              "Administración Inteligente (Tultitlán), AutomatikAI, Doc Doc Media, FU LAND, Imaginaite Soluciones Web, Kiggü, PANNA MKT, Teinux y Telaio Agency (Naucalpan)"
+            ],
+            [
+              "Guadalajara, Jalisco",
+              "6",
+              "Arrivent Consulting, Comunicaciones Digitales Timbal, Creable, Ingeniak, Kernel Digital Marketing y Kyber Core Marketing"
+            ],
+            [
+              "Yucatán",
+              "6",
+              "Markable Agency, NETLANCERS, Recreativos, Udisea Marketing y Zebra | AI Performance Marketing, en Mérida; Real Marketing"
+            ],
+            [
+              "Guanajuato",
+              "4",
+              "Consultoría de Marketing Empresarial MiWebPress, EPCON CCS y mobit - marketing audiovisual, en León; Scala Consultorías, en Celaya"
+            ],
+            [
+              "Monterrey, Nuevo León",
+              "3",
+              "Afterwave, CompuMedic de Monterrey y Zeptimo.com"
+            ],
+            [
+              "Querétaro",
+              "3",
+              "Can2&Co. Soluciones en TI, CE Digital y Nómada.Pro"
+            ],
+            [
+              "Puebla",
+              "2",
+              "Árgana Consultoría de Ecommerce y Materia digital (San Andrés Cholula)"
+            ],
+            [
+              "Quintana Roo",
+              "2",
+              "Fulcro, en Cancún, y Marketing inmobiliario, en Playa del Carmen"
+            ],
+            [
+              "Culiacán, Sinaloa",
+              "1",
+              "Lead Mastery"
+            ],
+            [
+              "Sonora",
+              "1",
+              "Soqui.mx"
+            ],
+            [
+              "Oficina fuera de México",
+              "1",
+              "Simonetta Mkt, en Buenos Aires"
+            ]
+          ]
+        },
+        {
+          "variant": "h3",
+          "text": "Partners de Kommo en Guadalajara"
+        },
+        "En Guadalajara y su zona metropolitana hay seis fichas: Arrivent Consulting, Comunicaciones Digitales Timbal, Creable, Ingeniak, Kernel Digital Marketing y Kyber Core Marketing.[^1] Ingeniak es la nuestra: tenemos sede en Guadalajara, Jalisco, y oficina en Tlajomulco de Zúñiga. Si buscas un partner con quien puedas reunirte en persona, empieza por los de tu ciudad; si no hay ninguno, cualquier partner del país puede atenderte a distancia.",
+        {
+          "variant": "h3",
+          "text": "Partners de Kommo en Ciudad de México"
+        },
+        "La capital y su zona metropolitana concentran el grupo más grande, con nueve fichas, dos de ellas en municipios del Estado de México.[^1] La ficha de cada una dice qué servicios ofrece y en qué idiomas atiende.",
+        {
+          "variant": "h3",
+          "text": "Partners de Kommo en Monterrey, Mérida y otras ciudades"
+        },
+        "Monterrey tiene tres fichas y Yucatán, seis, casi todas en Mérida. El resto se reparte entre Querétaro, Guanajuato, Puebla, Quintana Roo, Sinaloa y Sonora.[^1] Hay ciudades grandes del país que todavía no tienen un partner listado.",
+        {
+          "variant": "h2",
+          "id": "servicios-ofrecen-partners-kommo",
+          "text": "Qué servicios ofrecen los partners de Kommo en México",
+          "rail": "Qué servicios ofrecen"
+        },
+        "El directorio usa ocho categorías de servicio, y cada partner marca las que ofrece. Así se reparten entre las 38 fichas de México:[^1]",
+        {
+          "variant": "table",
+          "caption": "Servicios que marcan las 38 fichas de México en el directorio de Kommo",
+          "head": [
+            "Servicio",
+            "Fichas que lo ofrecen"
+          ],
+          "rows": [
+            [
+              "Consultoría de marketing (anuncios, SEO y más)",
+              "35 de 38"
+            ],
+            [
+              "Consultoría de ventas (flujo de ventas, indicadores)",
+              "31 de 38"
+            ],
+            [
+              "Implementación básica de Kommo, con capacitación",
+              "31 de 38"
+            ],
+            [
+              "Configuración de Salesbot (IA y plantillas de chatbot)",
+              "30 de 38"
+            ],
+            [
+              "Integración de WhatsApp",
+              "23 de 38"
+            ],
+            [
+              "Integración personalizada (pagos en línea, reservas)",
+              "21 de 38"
+            ],
+            [
+              "Configuración de aplicaciones existentes (mensajeros, telefonía, SMS)",
+              "17 de 38"
+            ],
+            [
+              "Implementación compleja, para más de 20 usuarios",
+              "16 de 38"
+            ]
+          ]
+        },
+        "La lectura es simple: casi todos hacen marketing, pero solo 23 de 38 declaran la integración de WhatsApp y menos de la mitad toma implementaciones grandes. Si tu venta ocurre en WhatsApp, ese es el primer filtro.",
+        {
+          "variant": "h2",
+          "id": "cinco-criterios-elegir-partner",
+          "text": "Cinco criterios para elegir partner de Kommo en México",
+          "rail": "Cinco criterios para elegir"
+        },
+        "Usa esta lista en la primera llamada con cualquier partner, incluidos nosotros.",
+        {
+          "variant": "h3",
+          "text": "1. Está en el directorio y sus datos coinciden"
+        },
+        "Busca su ficha y compara el sitio web, el correo y el teléfono con los de quien te contactó. Si algo no coincide, pregunta. El paso a paso está en [cómo verificar a un partner oficial de Kommo](/blog/como-verificar-partner-oficial-kommo/).",
+        {
+          "variant": "h3",
+          "text": "2. Sabe de WhatsApp y de Salesbot"
+        },
+        "Kommo está pensado para vender por mensajería. Pregunta cómo conecta tu número de WhatsApp Business, quién redacta y da de alta tus plantillas de mensaje y qué hace el Salesbot en tu embudo. Pide ver un flujo funcionando, aunque sea con datos de prueba. Si además quieres un agente de IA que conteste, pregunta dónde termina el bot y dónde empieza el agente.",
+        {
+          "variant": "h3",
+          "text": "3. Te explica las licencias antes de vendértelas"
+        },
+        "Kommo cobra en dólares, por usuario, y el periodo mínimo es de seis meses.[^5] Un buen partner te dice qué plan necesitas, cuántos usuarios y por qué, y separa en su propuesta lo que es licencia de lo que es implementación. Los planes y sus diferencias están en nuestra guía de [precios de Kommo](/blog/kommo-precios/).",
+        {
+          "variant": "h3",
+          "text": "4. Capacita a tu equipo y responde después"
+        },
+        "Un CRM que nadie abre no vende. Pregunta cuántas sesiones de capacitación incluye, si son con tu cuenta y tus casos reales, quién responde cuando algo falla, por qué canal y en qué horario.",
+        {
+          "variant": "h3",
+          "text": "5. Puede comprobar resultados"
+        },
+        "Pide casos con cifras y con contexto: de qué giro era el negocio, qué se configuró y en cuánto tiempo se midió el resultado. Una captura de pantalla de un embudo no es un caso.",
+        {
+          "variant": "h2",
+          "id": "pedir-escrito",
+          "text": "Qué pedir por escrito",
+          "rail": "Qué pedir por escrito"
+        },
+        "Antes de pagar, confirma que la propuesta responda esto:",
+        {
+          "variant": "ul",
+          "items": [
+            "Qué plan de Kommo, cuántos usuarios y por cuántos meses.",
+            "Qué se configura y qué queda fuera: embudos, canales, Salesbot, integraciones y reportes.",
+            "Quién conecta WhatsApp y a nombre de quién queda el número.",
+            "El plazo de entrega y qué necesita de ti para cumplirlo.",
+            "La capacitación incluida y el soporte posterior.",
+            "A nombre de quién queda la cuenta de Kommo y quién tiene acceso de administrador."
+          ]
+        },
+        {
+          "variant": "h2",
+          "id": "trabajamos-kommo-ingeniak",
+          "text": "Cómo trabajamos Kommo en Ingeniak",
+          "rail": "Cómo trabajamos en Ingeniak"
+        },
+        "Te contestamos las mismas preguntas.",
+        {
+          "variant": "ul",
+          "items": [
+            "Directorio: nuestra ficha está en el [directorio de partners de Kommo](https://www.kommo.com/es/socios/encontrar-socio/ingeniak/), con sede en Guadalajara, Jalisco. Somos partner oficial de Kommo en Latinoamérica.",
+            "Servicios: marcamos las ocho categorías del directorio, de la implementación básica a la compleja, con Salesbot e integración de WhatsApp.",
+            "Licencias: te ayudamos a elegir plan y usuarios, y las tramitamos como partner. Se cotizan aparte de la implementación.",
+            "WhatsApp y agente de IA: conectamos tu WhatsApp Business y sumamos a Kain, nuestro agente de IA, que responde, califica y agenda con todo registrado en Kommo.",
+            "Capacitación: capacitamos a tus vendedores en español y ajustamos el sistema ya en producción.",
+            "Plazo y precio: según el alcance, la implementación toma de 7 a 30 días, y nuestros proyectos empiezan {{price}}."
+          ]
+        },
+        "En un retail multimarca que opera con Kommo y calificación de leads por IA, el sistema logró {{metric:retail-conversiones}} en conversiones. Puedes leer [el caso completo](/casos/retail-multimarca-kommo/).",
+        "Una cosa más. También implementamos GoHighLevel, así que no necesitamos que la respuesta sea Kommo. Si tu operación pide embudos, páginas y calendarios en una sola plataforma, te lo vamos a decir; la comparación está en [Kommo vs GoHighLevel](/blog/kommo-vs-gohighlevel/).",
+        "Si quieres ver cómo quedaría en tu negocio, revisa cómo trabajamos como [partner oficial de Kommo](/kommo/) y pide tu cotización."
+      ]
+    },
+    "cta-medio": {
+      "_componente": "EditorNote variant=cta (InlineCTA) dentro del cuerpo",
+      "label": "Siguiente paso",
+      "text": "¿Ya hablaste con otros partners? Cuéntale a Kain cómo vendes hoy y compara con nuestra propuesta.",
+      "link": {
+        "label": "Partner oficial de Kommo en México y LATAM",
+        "href": "/kommo/"
+      },
+      "ctaPrimary": {
+        "label": "Cotizar proyecto"
+      },
+      "ctaSecondary": {
+        "label": "Escríbele a Kain",
+        "waMessage": "Hola Kain, leí partners de Kommo en México: lista oficial y cómo elegir y quiero ver cómo aplica a mi negocio."
+      }
+    },
+    "faq": {
+      "_componente": "FAQAccordion (banco src/data/faq.json)",
+      "eyebrow": "Preguntas frecuentes",
+      "h2": {
+        "text": "Lo que más nos preguntan"
+      },
+      "faqIds": [
+        "B37",
+        "B38",
+        "K07",
+        "G04",
+        "K04"
+      ]
+    },
+    "autor": {
+      "_componente": "AuthorCard (Organization hasta confirmar autor, R8)",
+      "bio": "Lo escribe el equipo de Ingeniak que implementa Kommo con agentes de IA. Lo revisamos cuando cambia el directorio de partners de Kommo."
+    },
+    "fuentes": {
+      "eyebrow": "Fuentes",
+      "h2": {
+        "text": "Fuentes y fecha de consulta"
+      },
+      "lede": "La lista y los conteos salen del directorio oficial de Kommo, consultado el 9 de diciembre de 2026. El directorio cambia; antes de decidir, revisa la versión vigente.",
+      "items": [
+        {
+          "title": "Encontrar un socio",
+          "publisher": "Kommo",
+          "href": "https://www.kommo.com/es/socios/encontrar-socio/",
+          "consultado": "2026-12-09",
+          "nota": "Directorio en español con filtros por región, país e idioma. Ese día mostraba 38 fichas al filtrar por México; de cada ficha se tomaron el nombre, la ciudad, los idiomas y los servicios marcados."
+        },
+        {
+          "title": "Become a Kommo partner",
+          "publisher": "Centro de ayuda de Kommo",
+          "href": "https://support.kommo.com/docs/become-a-kommo-partner",
+          "consultado": "2026-10-19",
+          "nota": "Examen de certificación; cuentas de prueba y órdenes desde el portal de partners; requisitos para aparecer en el directorio y revisión de Kommo."
+        },
+        {
+          "title": "Hire a certified Kommo expert",
+          "publisher": "Centro de ayuda de Kommo",
+          "href": "https://support.kommo.com/docs/hire-a-certified-kommo-expert",
+          "consultado": "2026-10-19",
+          "nota": "Partners certificados como empresas independientes, sin supervisión ni responsabilidad de Kommo sobre su trabajo; servicios que ofrecen."
+        },
+        {
+          "title": "The Kommo Partners Program",
+          "publisher": "Blog de Kommo",
+          "href": "https://www.kommo.com/blog/kommo-partners/",
+          "consultado": "2026-10-19",
+          "nota": "Servicios que ofrecen los partners y precio propio por esos servicios."
+        },
+        {
+          "title": "Planes y precios de Kommo",
+          "publisher": "Kommo",
+          "href": "https://www.kommo.com/es/buy/tariff/",
+          "consultado": "2026-11-13",
+          "nota": "Cobro por usuario en dólares, sin pago mensual y con periodo mínimo de seis meses."
+        }
+      ],
+      "internas": "Cifras de Ingeniak: {{source}}. Los nombres de los clientes están anonimizados."
+    },
+    "relacionados": {
+      "eyebrow": "Sigue explorando",
+      "h2": {
+        "text": "Ya tienes la lista.",
+        "soft": "Ahora, cómo trabajamos Kommo."
+      },
+      "items": [
+        {
+          "href": "/kommo/",
+          "label": "Partner oficial",
+          "title": "Kommo con Ingeniak",
+          "line": "Licencias, implementación y agentes de IA dentro de Kommo."
+        },
+        {
+          "href": "/blog/como-verificar-partner-oficial-kommo/",
+          "label": "Blog",
+          "title": "Cómo verificar a un partner de Kommo",
+          "line": "Cuatro pasos para comprobar con quién tratas antes de pagar."
+        },
+        {
+          "href": "/blog/kommo-precios/",
+          "label": "Blog",
+          "title": "Precios de Kommo",
+          "line": "Cómo cobra por usuario, qué incluye cada plan y qué pagas aparte."
+        }
+      ]
+    },
+    "cta-final": {
+      "_componente": "Dawn (cta-amanecer, placa compartida)",
+      "eyebrow": "Siguiente paso",
+      "h2": {
+        "text": "¿Hablamos de tu caso?",
+        "soft": "Te lo cotizamos con tus números."
+      },
+      "ctaPrimary": {
+        "label": "Cotizar proyecto"
+      },
+      "ctaSecondary": {
+        "label": "Escríbele a Kain",
+        "waMessage": "Hola Kain, leí partners de Kommo en México: lista oficial y cómo elegir y quiero ver cómo aplica a mi negocio."
+      }
+    }
+  }
+}

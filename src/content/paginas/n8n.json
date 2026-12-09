@@ -4,8 +4,9 @@
   "estado": "aprobado",
   "autor": "Equipo de Ingeniak (redactado con IA)",
   "aprobadoPor": "Rik Landeros",
-  "actualizado": "2026-10-20",
+  "actualizado": "2026-12-09",
   "pendientes": [
+    "APROBACIÓN · 2026-12-09, pedido por Rik Landeros («aplica todas», tras revisar en Temso qué citan los asistentes de IA): pregunta nueva N16 del banco (faq.json), primera de esta página y también en /preguntas-frecuentes/. Usa solo afirmaciones ya aprobadas en esta página y el plazo de 7 a 30 días. El título de la página suma «en México» (sitemap.json).",
     "RESUELTO 2026-11-11 · aprobación R1 por escrito en el chat de construcción · aprobado por Rik Landeros.",
     "APROBACIÓN DE PREGUNTA · N05 sigue con validar: true en faq.json: hoy no sale en el acordeón ni en el FAQPage. La definición de #definicion usa un texto propio (definition.text) con la primera oración de N05 y lo que ya dicen G06 y G09 (CRM, WhatsApp, formularios, hojas de cálculo y sistemas internos sin capturas a mano; agentes de IA).",
     "CAMBIO DE AFIRMACIÓN · #antes-despues: el comparador del brief ('100% manual → 40% automatizado') NO se publica: esa cifra venía del sitio actual y no está en metrics.ts. Queda solo tiempo-operativo (promedio, primeros 90 días) con su fuente, y las columnas Antes / Con n8n sin números.",
@@ -383,12 +384,7 @@
         "text": "Preguntas sobre automatización",
         "soft": "con n8n."
       },
-      "faqIds": [
-        "N05",
-        "G06",
-        "G08",
-        "G07"
-      ],
+      "faqIds": ["N05", "G06", "N16", "G08", "G07"],
       "footer": "¿Quieres saber si tu proceso se puede automatizar? Escríbele a Kain por WhatsApp o escríbenos a contacto@ingeniak.mx."
     },
     "relacionados": {

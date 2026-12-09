@@ -4,8 +4,9 @@
   "estado": "aprobado",
   "autor": "Equipo de Ingeniak (redactado con IA)",
   "aprobadoPor": "Rik Landeros",
-  "actualizado": "2026-11-14",
+  "actualizado": "2026-12-09",
   "pendientes": [
+    "APROBACIÓN · 2026-12-09, pedido por Rik Landeros («aplica todas», tras revisar en Temso qué citan los asistentes de IA): pregunta nueva W04 del banco (faq.json), primera de esta página y también en /preguntas-frecuentes/. Usa solo afirmaciones ya aprobadas en esta página y el plazo de 7 a 30 días. El título de la página suma «en México» (sitemap.json).",
     "CAMBIO DE TEXTO · 2026-11-14, pedido por Rik Landeros (revisión SEO): \"Sigue explorando\" muestra tres tarjetas; ahora la primera es la guía nueva \"Qué es un agente de IA para WhatsApp\" (la de Kain pasa al cuarto lugar y ya no se pinta).",
     "RESUELTO 2026-11-11 · aprobación R1 por escrito en el chat de construcción · aprobado por Rik Landeros.",
     "FAQ DISTINTA DE D · G02: misma respuesta con sujeto explícito ('Un agente de IA para WhatsApp es…'); es también la definición de #definicion.",
@@ -242,7 +243,7 @@
       "rail": "Preguntas",
       "eyebrow": "Preguntas frecuentes",
       "h2": { "text": "Preguntas sobre agentes de IA", "soft": "para WhatsApp." },
-      "faqIds": ["G02", "G03", "W01", "W02", "G09", "W03"],
+      "faqIds": ["G02", "G03", "W04", "W01", "W02", "G09", "W03"],
       "footer": "¿Te quedó otra duda? Escríbele a Kain por WhatsApp o escríbenos a contacto@ingeniak.mx."
     },
     "relacionados": {

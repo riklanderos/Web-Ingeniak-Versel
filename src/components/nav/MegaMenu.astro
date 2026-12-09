@@ -39,7 +39,7 @@ let i = 0; // índice de escalonado (stagger 20 ms)
 const metricLine = (id?: MetricId) => (id ? METRICS[id] : undefined);
 const caseCtx = (id?: MetricId) => (id ? METRICS[id].ctx : '');
 const VKTOR = [['V', 'Verify'], ['K', 'Koncept'], ['T', 'Transform'], ['O', 'Operate'], ['R', 'Rise']];
-// Nunca una landing oculta (R17). "Planes desde USD 997 al mes" (priceFrom) abre el modal de cotización: bandera
+// Nunca una landing oculta (R17). "Planes desde USD 497" (priceFrom) abre el modal de cotización: bandera
 // cotizar: true de navegacion.json (o, mientras llega, un destino oculto) → data-cotizar data-section="mega-planes".
 const footLinks = (data?.footerLinks ?? []).filter((l: any) => !l.priceFrom && !isHiddenHref(l.href) && !(panel === 'servicios' && l.href === '/metodologia/'));
 const priceLink = (l: any) => (l.cotizar || isHiddenHref(l.href) ? { href: quoteHref(current), ...quoteAttrs('mega-planes') } : { href: l.href });

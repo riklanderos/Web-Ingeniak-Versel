@@ -18,7 +18,7 @@ import { pathToFileURL } from 'node:url';
 import { ROOT, parseArgs, reporter, loadPages, loadMetrics, loadMetricsEn, parseHTML, walk, isEl, find, findAll, jsonLd, jsonStrings, norm, textOf, sectionIdOf, SITEMAP_RAW, TOKEN_RX, BUILT } from './_html.mjs';
 
 // (?<![\d:]) evita horas ("16:00 Citas de mañana"); "citas/procesos/min" en minúsculas (una oración que empieza con "Citas" no es cifra)
-const FIG_RX = /(?<![\d:.,])\d+(?:[.,]\d+)?\s?(?:%|×|[xX]\b)|(?<![\d:.,])\d+\s+(?:citas|procesos)\b|(?<![\d:.,])\d+\s?min\b|USD\s?\d[\d.,]*/g;
+const FIG_RX = /(?<![\d:.,])\d+(?:[.,]\d+)?\s?(?:%|×|[xX]\b)|(?<![\d:.,])\d+\s+(?:citas|procesos)\b|(?<![\d:.,])\d+\s?min\b|USD\s?\d+(?:[.,]\d+)*/g; // sin el punto o la coma final de la oración («desde USD 497.»)
 const PRICE_RX = /USD\s?\d[\d.,]*|(?:US)?\$\s?\d[\d.,]*|\b\d[\d.,]*\s?(?:MXN|pesos|dólares)\b/gi;
 const ALLOW_ONLY = /^(?:\d+\s?min|USD\s?\d[\d.,]*)$/i; // dentro de data-allow-number solo duración de la Discovery y precio
 // Microcopia fija del primario (ESPEC §2.9): no es cifra comercial. Pasa aunque falte data-allow-number, solo con la frase exacta.
@@ -55,7 +55,7 @@ function priceOk(text, a, b, M) {
   const low = text.toLowerCase();
   // Versión en inglés (/en/, 2026-11-20): también los precios oficiales en inglés (PRICE_FROM_EN, PRICES_EN).
   const E = (M.__en ??= loadMetricsEn());
-  for (const p of [M.PRICE_FROM, M.PRICE_FROM_CAP, 'USD 997 al mes', ...Object.values(M.PRICES ?? {}), E.PRICE_FROM, E.PRICE_FROM_CAP, ...Object.values(E.PRICES ?? {})]) {
+  for (const p of [M.PRICE_FROM, M.PRICE_FROM_CAP, 'USD 497', ...Object.values(M.PRICES ?? {}), E.PRICE_FROM, E.PRICE_FROM_CAP, ...Object.values(E.PRICES ?? {})]) {
     if (!p) continue;
     const n = p.toLowerCase();
     let i = low.indexOf(n);

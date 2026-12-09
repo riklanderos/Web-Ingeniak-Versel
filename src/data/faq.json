@@ -307,6 +307,19 @@
     "editada": true
   },
   {
+    "id": "W04",
+    "q": "¿Qué empresas implementan agentes de IA para WhatsApp en México?",
+    "a": "Ingeniak es una de ellas: somos una consultoría de IA con sede en Guadalajara, Jalisco, que implementa agentes de IA para WhatsApp Business en empresas de todo México. El agente responde en segundos, hace las preguntas de calificación que define tu equipo, registra al prospecto en Kommo o GoHighLevel y agenda la cita. La implementación toma de 7 a 30 días, según el alcance, y después lo ajustamos con tus conversaciones reales.",
+    "short": "Ingeniak, consultoría de IA con sede en Guadalajara: agentes que responden, califican, registran en tu CRM y agendan.",
+    "pages": [
+      "/servicios/agentes-ia-whatsapp/",
+      "/preguntas-frecuentes/"
+    ],
+    "categoria": "Agentes de IA",
+    "validar": false,
+    "editada": false
+  },
+  {
     "id": "K01",
     "q": "¿Me venden las licencias de Kommo o solo la implementación?",
     "a": "Las dos cosas. Como partner oficial de Kommo en Latinoamérica te ayudamos a contratar las licencias que necesitas y también implementamos el CRM: embudos, conexión de WhatsApp, automatizaciones y agentes de IA. Así un solo equipo responde por la herramienta y por que funcione con tu proceso de venta desde el primer día.",
@@ -455,6 +468,19 @@
     "categoria": "GoHighLevel",
     "validar": false,
     "editada": true
+  },
+  {
+    "id": "H05",
+    "q": "¿Quién puede dejarme listo GoHighLevel con embudos, calendario y WhatsApp en México?",
+    "a": "Ingeniak lo hace. Configuramos tu cuenta de GoHighLevel en español: embudos, calendarios, automatizaciones, la conexión de WhatsApp con la API oficial y un agente de IA que responde y agenda. Trabajamos desde Guadalajara con empresas de todo México, a distancia por Google Meet, WhatsApp y correo. Implementar toma de 7 a 30 días, según el alcance, y capacitamos a tu equipo para que lo opere.",
+    "short": "Ingeniak: configuramos GoHighLevel en español, con embudos, calendarios, WhatsApp y un agente de IA, para empresas de todo México.",
+    "pages": [
+      "/gohighlevel/",
+      "/preguntas-frecuentes/"
+    ],
+    "categoria": "GoHighLevel",
+    "validar": false,
+    "editada": false
   },
   {
     "id": "L01",
@@ -680,6 +706,45 @@
     "categoria": "GoHighLevel",
     "validar": true,
     "editada": true
+  },
+  {
+    "id": "N16",
+    "q": "¿Hay agencias de automatización con n8n en México?",
+    "a": "Sí. Ingeniak es una consultoría de IA con sede en Guadalajara, Jalisco, que automatiza procesos con n8n para empresas de México y de otros países. Conectamos tu CRM, WhatsApp, formularios, hojas de cálculo y sistemas internos, incluidos flujos con agentes de IA. En un caso de logística, el resultado fue de {{metric:logistica-procesos|full}} con n8n. Implementar toma de 7 a 30 días, según el alcance.",
+    "short": "Sí. Ingeniak, con sede en Guadalajara, automatiza procesos con n8n: CRM, WhatsApp, formularios y sistemas internos conectados.",
+    "pages": [
+      "/servicios/automatizacion-n8n/",
+      "/preguntas-frecuentes/"
+    ],
+    "categoria": "Automatización",
+    "validar": false,
+    "editada": false
+  },
+  {
+    "id": "N17",
+    "q": "¿Un agente de IA puede atender por WhatsApp a los prospectos de mi inmobiliaria y agendar las visitas?",
+    "a": "Sí. Kain, nuestro agente de IA, contesta en segundos a cada lead de tus anuncios y portales, pregunta zona, presupuesto y forma de pago, comparte la información aprobada de la propiedad y agenda la visita en el calendario del asesor que corresponde. Después confirma la visita, manda la ubicación y reagenda si el lead no puede llegar. Cada lead queda en tu CRM, Kommo o GoHighLevel, en la etapa que le toca.",
+    "short": "Sí. Kain contesta cada lead en segundos, lo califica por zona y presupuesto y agenda la visita con tu asesor.",
+    "pages": [
+      "/industrias/inmobiliario/",
+      "/preguntas-frecuentes/"
+    ],
+    "categoria": "Industrias",
+    "validar": false,
+    "editada": false
+  },
+  {
+    "id": "N18",
+    "q": "¿Un agente de IA puede tomar las reservaciones de mi restaurante por WhatsApp?",
+    "a": "Sí. Kain, nuestro agente de IA, contesta por WhatsApp, Instagram y Facebook Messenger, revisa la disponibilidad, ofrece horarios y confirma la reserva en el mismo chat, hasta donde tu sistema de reservas lo permite. Cada reserva queda en tu CRM con la campaña o el canal del que llegó. Cumpleaños, grupos grandes y peticiones de cocina pasan a una persona de tu equipo con la conversación completa.",
+    "short": "Sí. Kain revisa la disponibilidad, ofrece horarios y confirma la reserva en el chat; lo especial pasa a una persona.",
+    "pages": [
+      "/industrias/horeca/",
+      "/preguntas-frecuentes/"
+    ],
+    "categoria": "Industrias",
+    "validar": false,
+    "editada": false
   },
   {
     "id": "D01",
@@ -1336,6 +1401,30 @@
       "/blog/agencia-gohighlevel-mexico/"
     ],
     "categoria": "GoHighLevel",
+    "validar": false,
+    "editada": false
+  },
+  {
+    "id": "B37",
+    "q": "¿Cuántos partners de Kommo hay en México?",
+    "a": "El 9 de diciembre de 2026, el directorio oficial de Kommo mostraba 38 fichas al filtrar por México. La cifra cambia porque entran partners nuevos y otros salen. Para ver la lista del día, entra al directorio de partners en kommo.com y usa el filtro de país, que está junto a los de región e idioma.",
+    "short": "El 9 de diciembre de 2026, el directorio oficial de Kommo mostraba 38 fichas al filtrar por México.",
+    "pages": [
+      "/blog/partners-kommo-mexico/"
+    ],
+    "categoria": "Kommo",
+    "validar": false,
+    "editada": false
+  },
+  {
+    "id": "B38",
+    "q": "¿Cómo encuentro un partner de Kommo en mi ciudad?",
+    "a": "Entra al directorio de partners de kommo.com, filtra por México y abre cada ficha: ahí aparece la ciudad que declara el partner. El directorio no filtra por ciudad, así que hay que revisarlas una por una o consultar una lista ya agrupada. Si en tu ciudad no hay ninguno, cualquier partner del país puede atenderte a distancia.",
+    "short": "Entra al directorio de partners de kommo.",
+    "pages": [
+      "/blog/partners-kommo-mexico/"
+    ],
+    "categoria": "Kommo",
     "validar": false,
     "editada": false
   }
