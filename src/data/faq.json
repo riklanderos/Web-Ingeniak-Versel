@@ -361,6 +361,45 @@
     "editada": true
   },
   {
+    "id": "K05",
+    "q": "¿Configuran los salesbots y las automatizaciones de Kommo?",
+    "a": "Sí. Salesbot es el constructor de bots sin código de Kommo. Lo configuramos según tu proceso de venta: mensaje de bienvenida, preguntas para calificar, plantillas de WhatsApp, cambios de etapa, tareas y recordatorios para tu equipo. Cuando la conversación necesita entender lenguaje natural o conectarse con otros sistemas, sumamos a Kain, nuestro agente de IA, y automatizaciones con n8n. Las funciones disponibles dependen del plan de Kommo que contrates.",
+    "short": "Sí. Configuramos Salesbot según tu proceso de venta y, cuando hace falta, sumamos a Kain y automatizaciones con n8n.",
+    "pages": [
+      "/kommo/",
+      "/preguntas-frecuentes/"
+    ],
+    "categoria": "Kommo",
+    "validar": false,
+    "editada": false
+  },
+  {
+    "id": "K06",
+    "q": "¿Implementan Kommo para clínicas que agendan citas por WhatsApp?",
+    "a": "Sí. Configuramos Kommo para clínicas y consultorios: un embudo con las etapas de tu atención, tu WhatsApp Business conectado y Kain, nuestro agente de IA, que responde, hace las preguntas de registro y agenda la cita con todo guardado en el CRM. Kain no da consejo médico: esas dudas las pasa a una persona de tu equipo. Como referencia, la clínica dental de nuestros casos usa este mismo tipo de agente, con GoHighLevel como CRM.",
+    "short": "Sí. Kommo con tu WhatsApp conectado y Kain, que responde, registra y agenda la cita sin dar consejo médico.",
+    "pages": [
+      "/kommo/",
+      "/preguntas-frecuentes/"
+    ],
+    "categoria": "Kommo",
+    "validar": false,
+    "editada": false
+  },
+  {
+    "id": "K07",
+    "q": "¿Hay un partner oficial de Kommo en Guadalajara?",
+    "a": "Sí. Ingeniak es partner oficial de Kommo con sede en Guadalajara, Jalisco, y oficina en Tlajomulco de Zúñiga; puedes verificarlo en el directorio de partners de Kommo. Te ayudamos con las licencias, la implementación, la conexión de WhatsApp, los salesbots y la capacitación de tu equipo, en español. Atendemos a empresas de la zona metropolitana de Guadalajara y del resto de México, también a distancia por Google Meet, WhatsApp y correo.",
+    "short": "Sí. Ingeniak es partner oficial de Kommo con sede en Guadalajara, Jalisco: licencias, implementación, salesbots y capacitación.",
+    "pages": [
+      "/kommo/",
+      "/preguntas-frecuentes/"
+    ],
+    "categoria": "Kommo",
+    "validar": false,
+    "editada": false
+  },
+  {
     "id": "H01",
     "q": "¿Qué es GoHighLevel?",
     "a": "GoHighLevel, también llamado HighLevel o GHL, es una plataforma que junta CRM, embudos, páginas, calendarios y campañas. Sirve para captar prospectos, darles seguimiento y agendarlos sin usar varias herramientas sueltas. Conviene sobre todo a negocios que venden con citas y campañas, y que quieren todo eso en una sola cuenta.",

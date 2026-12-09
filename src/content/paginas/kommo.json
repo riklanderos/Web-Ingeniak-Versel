@@ -5,8 +5,9 @@
   "estado": "aprobado",
   "autor": "Equipo de Ingeniak (redactado con IA)",
   "aprobadoPor": "Rik Landeros",
-  "actualizado": "2026-12-04",
+  "actualizado": "2026-12-09",
   "pendientes": [
+    "APROBACIÓN · 2026-12-09, pedido por Rik Landeros (revisión del directorio de Kommo y de las respuestas de los asistentes de IA): tres bloques nuevos, uno por cada pregunta donde Ingeniak no salió nombrada. (1) Salesbots: fila 'Salesbots de Kommo' en #que-hacemos (Automatizar) y pregunta K05. (2) Clínicas: pregunta K06; aclara que la clínica dental de los casos usa GoHighLevel, no Kommo. (3) Guadalajara: pregunta K07. Las tres preguntas son redacción nueva del banco (faq.json) y también salen en /preguntas-frecuentes/. Rik las lee antes de publicar.",
     "CAMBIO DE TEXTO · 2026-11-14, pedido por Rik Landeros (revisión SEO): \"Sigue explorando\" muestra tres tarjetas; ahora la primera es la guía nueva \"Kommo precios 2026\".",
     "RESUELTO 2026-11-11 · aprobación R1 por escrito en el chat de construcción · aprobado por Rik Landeros.",
     "RESUELTO 2026-12-04 · Kommo publicó la ficha de Ingeniak en su directorio de partners (https://www.kommo.com/partners/ingeniak/) y Rik Landeros pidió enlazarla · #licencias la enlaza desde la credencial (licencias.directory), además del sello, que sigue enlazando a kommo.com como pide el programa de partners.",
@@ -123,6 +124,7 @@
           "label": "Automatizar",
           "glyph": "automatizar",
           "items": [
+            { "title": "Salesbots de Kommo", "line": "Configuramos los bots sin código de Kommo: bienvenida, preguntas para calificar, cambios de etapa y tareas para tu equipo." },
             { "title": "Seguimiento automático", "line": "Recordatorios, tareas y mensajes que salen solos. Con n8n conectamos Kommo con tus otros sistemas.", "href": "/servicios/automatizacion-n8n/" }
           ]
         },
@@ -281,7 +283,7 @@
       "rail": "Preguntas",
       "eyebrow": "Preguntas frecuentes",
       "h2": { "text": "Preguntas", "soft": "sobre Kommo." },
-      "faqIds": ["G04", "K01", "K02", "G05", "K03", "K04"],
+      "faqIds": ["G04", "K07", "K01", "K02", "K05", "K06", "G05", "K03", "K04"],
       "footer": "¿Te quedó otra duda? Escríbele a Kain por WhatsApp o escríbenos a contacto@ingeniak.mx."
     },
     "relacionados": {
