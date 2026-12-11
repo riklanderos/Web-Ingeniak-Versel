@@ -20,7 +20,7 @@
   "autor": "Equipo de Ingeniak (redactado con IA)",
   "aprobadoPor": "Rik Landeros",
   "publicado": "2026-10-19",
-  "actualizado": "2026-12-04",
+  "actualizado": "2026-12-09",
   "articulo": {
     "categoria": "CRM",
     "about": [
@@ -66,6 +66,18 @@
     "cuerpo": {
       "_componente": "Prose (bloques) con escena a sangre y CTA intermedio",
       "blocks": [
+        {
+          "variant": "video",
+          "youtube": "R2mEAUxKkTs",
+          "title": "Cómo verificar que una agencia es partner oficial de Kommo (4 pasos)",
+          "description": "Kain, el agente de IA de Ingeniak, resume cómo comprobar que una agencia es partner oficial de Kommo: el directorio, el sello, qué incluye la propuesta, los casos con cifras y las señales de alerta.",
+          "poster": "/img/blog/kommo-partner-video-1280.webp",
+          "label": "Ver el video",
+          "length": "1:40",
+          "duration": "PT1M40S",
+          "uploadDate": "2026-12-09",
+          "caption": "El resumen de esta guía en video, con Kain. También está en [YouTube](https://www.youtube.com/watch?v=R2mEAUxKkTs)."
+        },
         { "variant": "h2", "id": "por-que-importa", "text": "Por qué importa comprar con un partner oficial", "rail": "Por qué importa" },
         "Puedes comprar las licencias de Kommo directo en su sitio o con uno de sus partners: agencias y consultores que pasaron su certificación. Kommo factura en dólares, por usuario y con un plazo mínimo de seis meses, y su propia página de precios aclara que algunos partners oficiales revenden las licencias en moneda local.[^1]",
         "Un partner oficial no es solo alguien que sabe usar Kommo. Para serlo, abrió una cuenta en el portal de partners y aprobó el examen de certificación de Kommo, de 61 preguntas, en el que hay que acertar al menos 50. Además, las licencias de sus clientes las tramita desde ese portal: crea la cuenta de prueba con el correo de tu empresa, levanta la orden y Kommo activa tu suscripción.[^2]",
