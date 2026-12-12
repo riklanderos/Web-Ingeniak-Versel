@@ -75,7 +75,7 @@
       "hud": [
         {
           "pos": "tr",
-          "text": "01 / 13 — El agente"
+          "text": "01 / 14 — El agente"
         },
         {
           "pos": "bl",
@@ -192,7 +192,7 @@
       "hud": [
         {
           "pos": "tr",
-          "text": "03 / 13 — El problema"
+          "text": "03 / 14 — El problema"
         }
       ]
     },
@@ -236,6 +236,76 @@
         {
           "pos": "tr",
           "text": "00:00"
+        }
+      ]
+    },
+    "ecosistema": {
+      "_componente": "Ecosistema (Kain al centro, ocho fichas conectadas por líneas de luz)",
+      "rail": "Ecosistema",
+      "eyebrow": "Ecosistema Ingeniak",
+      "h2": {
+        "text": "La IA es el núcleo.",
+        "soft": "Todo lo demás se conecta a ella."
+      },
+      "lede": "El agente de IA atiende, califica y agenda. Alrededor trabajan tu sitio, tu posicionamiento, tus anuncios, tu CRM, tus automatizaciones y tu software a medida: un solo ecosistema, no servicios sueltos.",
+      "core": {
+        "label": "Núcleo",
+        "title": "Agentes de IA",
+        "line": "Kain atiende, califica y agenda a cualquier hora.",
+        "href": "/servicios/agentes-ia-whatsapp/",
+        "alt": "Kain, el agente de IA de Ingeniak, al centro del ecosistema de servicios"
+      },
+      "nodes": [
+        {
+          "title": "Sitios web",
+          "line": "Páginas y tiendas donde el agente atiende desde el primer clic.",
+          "href": "/servicios/paginas-web/"
+        },
+        {
+          "title": "Posicionamiento SEO, GEO y AEO",
+          "line": "Que te encuentre Google y te recomienden ChatGPT y Gemini.",
+          "href": "/servicios/seo/"
+        },
+        {
+          "title": "Paid media",
+          "line": "Anuncios que terminan en una conversación atendida por IA.",
+          "href": "/servicios/paid-media/"
+        },
+        {
+          "title": "Branding y contenido",
+          "line": "La voz de marca con la que hablan tu agente y tu contenido.",
+          "href": "/servicios/branding/"
+        },
+        {
+          "title": "CRM con IA",
+          "line": "Kommo o GoHighLevel: cada conversación se registra sola.",
+          "href": "/servicios/crm-con-ia/"
+        },
+        {
+          "title": "Automatización",
+          "line": "Flujos con n8n que dan seguimiento sin trabajo manual.",
+          "href": "/servicios/automatizacion-n8n/"
+        },
+        {
+          "title": "Software a medida",
+          "line": "El sistema interno de tu operación, conectado al agente.",
+          "href": "/servicios/desarrollo-software/"
+        },
+        {
+          "title": "Consultoría en IA",
+          "line": "Diagnóstico y plan para saber dónde la IA sí te conviene.",
+          "href": "/servicios/consultoria-ia-empresas/"
+        }
+      ],
+      "remate": "Puedes empezar por una pieza. Todas quedan listas para conectarse.",
+      "links": [
+        {
+          "label": "Ver proyectos hechos",
+          "href": "/proyectos/"
+        },
+        {
+          "label": "Ver todos los servicios",
+          "href": "/servicios/"
         }
       ]
     },
@@ -330,7 +400,7 @@
       "hud": [
         {
           "pos": "tr",
-          "text": "05 / 13 — El sistema"
+          "text": "06 / 14 — El sistema"
         }
       ]
     },
@@ -905,7 +975,7 @@
       "hud": [
         {
           "pos": "tr",
-          "text": "13 / 13 — 06:00"
+          "text": "14 / 14 — 06:00"
         }
       ]
     }

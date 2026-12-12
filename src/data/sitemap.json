@@ -93,6 +93,13 @@
       },
       {
         "order": 5,
+        "id": "ecosistema",
+        "name": "Ecosistema",
+        "spec": "La IA (Kain) como núcleo y ocho servicios conectados a ella: sitios web, posicionamiento, paid media, branding, CRM con IA, automatización, software a medida y consultoría. Enlaces a cada servicio y a /proyectos/. Pedido de Rik Landeros, 2026-12-12.",
+        "cinematic": false
+      },
+      {
+        "order": 6,
         "id": "sistema",
         "name": "El sistema Ingeniak",
         "spec": "H2 'Creamos el tráfico, lo convertimos y lo operamos con IA y con nuestro equipo.' (sin 'automáticamente': en la operación interviene todo el equipo, RESPUESTAS-CLIENTE 2026-10-19 #6). 5 etapas fijadas al scroll (Atraer, Atender, Organizar, Automatizar, Medir) con el motion graphic de Remotion (video/sistema-1920) sincronizado; cada etapa enlaza a su servicio.",
@@ -124,7 +131,7 @@
         }
       },
       {
-        "order": 6,
+        "order": 7,
         "id": "kain",
         "name": "Conoce a Kain",
         "spec": "'Soy Kain, el agente de IA de tu empresa. Respondo, agendo y confirmo por ti en WhatsApp, Instagram y tu web, y registro cada conversación en tu CRM.' + 4 viñetas + slogan 'Tu negocio trabajando, sin depender más de ti.' + video del chat (kain-chat) en un celular de cristal junto a KAIN + 'Escríbele a Kain' + enlace /kain/ y app.kain.mx.",
@@ -150,14 +157,14 @@
         }
       },
       {
-        "order": 7,
+        "order": 8,
         "id": "servicios",
         "name": "Servicios",
         "spec": "11 tarjetas de cristal en 3 grupos (Atraer · Atender y vender · Operar y escalar), cada una con una línea y enlace a su página; botón 'Ver todos los servicios' → /servicios/.",
         "cinematic": false
       },
       {
-        "order": 8,
+        "order": 9,
         "id": "casos",
         "name": "Casos de éxito",
         "spec": "'Sistemas reales, operando hoy mismo.' (confirmado: los cinco siguen activos, RESPUESTAS-CLIENTE 2026-10-19 #3) 5 tarjetas con la cifra como titular (3.2×, +340%, −58%, ROAS 4.8×, 27 procesos) → /casos/*; botón 'Ver todos los casos'.",
@@ -189,7 +196,7 @@
         }
       },
       {
-        "order": 9,
+        "order": 10,
         "id": "vktor",
         "name": "Metodología VKTOR™",
         "spec": "'Tu crecimiento tiene un protocolo. Nosotros lo activamos.' 5 fases en línea de tiempo con trazo cian que se dibuja al hacer scroll → /metodologia/.",
@@ -215,7 +222,7 @@
         }
       },
       {
-        "order": 10,
+        "order": 11,
         "id": "industrias",
         "name": "Industrias",
         "spec": "8 tarjetas con imagen (Salud, Belleza, Nutrición, Finanzas, Inmobiliario, Industrial y logística, Retail y e-commerce, HoReCa) → /industrias/*. Cifra solo si metrics.ts tiene una real para ese sector; sin cifra donde no la hay (nunca inventada, RESPUESTAS-CLIENTE 2026-10-19 #10).",
@@ -250,7 +257,7 @@
         }
       },
       {
-        "order": 11,
+        "order": 12,
         "id": "equipo",
         "name": "El equipo",
         "spec": "'Estrategas que construyen, operan y miden.' + 'No somos una agencia tradicional…' + nombres y cargos del equipo en línea + enlace /nosotros/. El texto no dice cuántas personas son (pueden ser más, RESPUESTAS-CLIENTE 2026-10-19 #7).",
@@ -276,14 +283,14 @@
         }
       },
       {
-        "order": 12,
+        "order": 13,
         "id": "faq",
         "name": "Preguntas frecuentes",
         "spec": "Acordeón de 6 preguntas sobre Ingeniak (G01, G02, G04, G07, G08, G11); texto idéntico al FAQPage del <head>.",
         "cinematic": false
       },
       {
-        "order": 13,
+        "order": 14,
         "id": "cta-final",
         "name": "Cierre",
         "spec": "Cierre cinematográfico con H2 propio, distinto del H1 de /discovery/ (esa frase se queda solo allá; RESPUESTAS-CLIENTE 2026-10-19 #8): la propuesta es el siguiente paso, la Discovery Session de 30 minutos sin costo (copy: 'Que tu negocio amanezca al día, aunque tú sí hayas dormido.'). La Power Session (90 min) es otra oferta con su propia propuesta: decisión abierta en materiales/v2/build/lanzamiento.md, no se menciona en el sitio. + botón Discovery + WhatsApp + microcopy \"Sin costo · Sin compromiso · 30 minutos por Google Meet\". Imagen de la variante compartida A: KAIN de cuerpo completo saludando en el tercio derecho, texto a la izquierda.",

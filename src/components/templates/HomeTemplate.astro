@@ -26,6 +26,7 @@ import SumarioCover from '../ui/SumarioCover.astro';
 import PainList from '../ui/PainList.astro';
 import DefinitionBlock from '../ui/DefinitionBlock.astro';
 import ScriptList from '../ui/ScriptList.astro';
+import Ecosistema from '../ui/Ecosistema.astro';
 import ChatSim from '../ui/ChatSim.astro';
 import ChatTabs from '../ui/ChatTabs.astro';
 import HomeStation from './HomeStation.astro';
@@ -230,7 +231,10 @@ const fin = S('cta-final');
 const finPlate = plateOf('cta-final');
 
 // Riel en 3 actos (I · La noche 01–03 · II · El sistema 04–09 · III · El amanecer 10–13).
-const railGroups = [3, 6, 4];
+// Con la sección `ecosistema` (04b) el segundo acto tiene siete escenas y los contadores de home.json van sobre 14.
+// La sección `ecosistema` (2026-12-12, solo en la portada en español) suma una escena al segundo acto.
+const hasEco = has('ecosistema') && (S('ecosistema').nodes ?? []).length > 0;
+const railGroups = [3, hasEco ? 7 : 6, 4];
 // Textos escritos en código (versión en inglés, 2026-11-20).
 const T = {
   wa: L({ es: 'Escríbele a Kain', en: 'Message Kain' }),
@@ -332,6 +336,9 @@ const T = {
       )}
     </Intertitle>
   )}
+
+  {/* ── 04b · Ecosistema: la IA como núcleo y los demás servicios conectados a ella (Rik Landeros, 2026-12-12) ── */}
+  {hasEco && <Ecosistema id="ecosistema" copy={S('ecosistema')} />}
 
   {/* ── 05 · El sistema (SystemRuntime, fijada +280 % en escritorio) ──────── */}
   {has('sistema') && stations.length > 0 && (

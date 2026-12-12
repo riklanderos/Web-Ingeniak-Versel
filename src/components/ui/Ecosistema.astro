@@ -1,0 +1,92 @@
+---
+// Ecosistema · bloque de la portada (sección `ecosistema`): la IA como núcleo y los demás servicios conectados a ella.
+// Escritorio: Kain de cuerpo completo al centro; de su nodo del pecho salen ocho líneas de luz, cuatro a cada lado, hacia las
+// fichas de servicio. Celular: Kain arriba y las fichas en una sola columna unidas por una línea vertical.
+// El texto sale de src/content/paginas/home.json → sections.ecosistema (core, nodes[8], links). Sin cifras ni fondo propio (§3.11).
+// Las líneas son decorativas (aria-hidden); sin JavaScript ni movimiento, el bloque se lee completo.
+import Copy from './Copy.astro';
+import { annotateFigures } from './ui-data';
+import { linkTarget } from '../../lib/site';
+import '../../styles/tpl/Ecosistema.css';
+
+interface Props { id?: string; copy: any }
+const { id = 'ecosistema', copy: c } = Astro.props;
+const head = (h: any) => (h ? annotateFigures(h.text ?? '') + (h.soft ? ` <span class="soft">${annotateFigures(h.soft)}</span>` : '') : '');
+const pad = (n: number) => String(n).padStart(2, '0');
+const nodes = ((c.nodes ?? []) as any[]).map((n) => ({ ...n, to: linkTarget(n.href) })).filter((n) => n.to).slice(0, 8);
+const half = Math.ceil(nodes.length / 2);
+const coreTo = c.core?.href ? linkTarget(c.core.href) : null;
+const links = ((c.links ?? []) as any[]).map((l) => ({ ...l, to: linkTarget(l.href) })).filter((l) => l.to);
+
+/* Geometría de las líneas (viewBox 0 0 100 100, estirado a la caja del mapa): salen del nodo del pecho de Kain (50, 38.9)
+   y llegan al borde interior de cada ficha (x = 34 a la izquierda, 66 a la derecha; la fila i queda centrada en su cuarto). */
+const CX = 50, CY = 38.9; // pecho de Kain: 47.4 % de su alto, y Kain ocupa el 82 % superior del mapa
+const rowY = (i: number, n: number) => ((i + 0.5) / n) * 100;
+const wires = nodes.map((_, i) => {
+  const left = i < half;
+  const k = left ? i : i - half;
+  const n = left ? half : nodes.length - half;
+  const y = rowY(k, n).toFixed(2);
+  const x = left ? 34 : 66;
+  const c1 = left ? 43 : 57;
+  return { d: `M${CX} ${CY} C ${c1} ${CY}, ${c1} ${y}, ${x} ${y}`, i };
+});
+---
+{nodes.length > 0 && (
+  <section id={id} class="eco tpl-glow" aria-labelledby={`${id}-t`}>
+    <div class="frame">
+      <div class="eco__head">
+        {c.eyebrow && <p class="t-label t-label--cyan eyebrow"><span class="node" aria-hidden="true"></span>{c.eyebrow}</p>}
+        <h2 id={`${id}-t`} class="t-h2" data-split set:html={head(c.h2)} />
+        {c.lede && <Copy text={c.lede} as="p" class="t-lede t-lede--2 eco__lede" data-reveal />}
+      </div>
+
+      <div class="eco__map" style={`--rows:${half}`} data-reveal>
+        <svg class="eco__wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          {wires.map((w) => <path class={`eco__wire eco__wire--${w.i + 1}`} d={w.d} />)}
+          {wires.map((w) => <path class={`eco__pulse eco__pulse--${w.i + 1}`} d={w.d} style={`--d:${(w.i * 0.55).toFixed(2)}s`} />)}
+        </svg>
+
+        <div class="eco__core">
+          <span class="eco__halo" aria-hidden="true"></span>
+          <span class="eco__ring eco__ring--a" aria-hidden="true"></span>
+          <span class="eco__ring eco__ring--b" aria-hidden="true"></span>
+          <img class="eco__kain" src="/img/kain/kain-saludo-final.webp" alt={c.core?.alt ?? 'Kain, el agente de IA de Ingeniak, al centro del ecosistema'} width="560" height="996" loading="lazy" decoding="async" />
+          <span class="eco__spark" aria-hidden="true"></span>
+          {c.core && (
+            <p class="eco__corecard glass-panel">
+              {c.core.label && <span class="t-label t-label--cyan">{c.core.label}</span>}
+              {coreTo
+                ? <a class="eco__coret" href={coreTo}>{c.core.title} <span aria-hidden="true">→</span></a>
+                : <b class="eco__coret">{c.core.title}</b>}
+              {c.core.line && <span class="eco__corel">{c.core.line}</span>}
+            </p>
+          )}
+        </div>
+
+        <ul class="eco__nodes" role="list">
+          {nodes.map((n, i) => (
+            <li class:list={['eco__li', i < half ? 'eco__li--l' : 'eco__li--r']} style={`--i:${i};--row:${(i < half ? i : i - half) + 1}`}>
+              <a class:list={['eco__node glass-panel', `eco__node--${i + 1}`]} href={n.to}>
+                <span class="eco__port" aria-hidden="true"></span>
+                <span class="eco__n" aria-hidden="true">{pad(i + 1)}</span>
+                <b class="eco__t">{n.title}</b>
+                <span class="eco__l">{n.line}</span>
+                <span class="eco__go" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {(c.remate || links.length > 0) && (
+        <div class="eco__foot" data-reveal>
+          {c.remate && <Copy text={c.remate} as="p" class="eco__remate" />}
+          {links.length > 0 && (
+            <p class="hm-links">{links.map((l) => <a class="lnk" href={l.to}>{l.label} <span aria-hidden="true">→</span></a>)}</p>
+          )}
+        </div>
+      )}
+    </div>
+  </section>
+)}
