@@ -149,6 +149,15 @@
         ]
       }
     },
+    "ejemplos": {
+      "_componente": "ProyectosStrip (kind posicionamiento): muestra de /proyectos/#posicionamiento",
+      "rail": "Ejemplos",
+      "eyebrow": "Nuestro propio ejemplo",
+      "kind": "posicionamiento",
+      "h2": { "text": "Lo que medimos", "soft": "en ingeniak.mx." },
+      "lede": "Aplicamos en nuestro sitio lo mismo que hacemos para clientes, y publicamos la lectura con su fuente y su fecha.",
+      "link": { "label": "Ver la lectura completa en Proyectos" }
+    },
     "vktor": {
       "_componente": "VktorRail variant=phases (sobre metodologia-hero a sangre si la placa está lista)",
       "rail": "VKTOR™",

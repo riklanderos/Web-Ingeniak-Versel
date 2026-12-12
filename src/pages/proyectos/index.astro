@@ -1,0 +1,9 @@
+---
+// /proyectos/ · T-PORTFOLIO. Estructura: sitemap.json (secciones, CTA); texto y fichas: src/content/paginas/proyectos.json.
+import ProyectosTemplate from '../../components/templates/ProyectosTemplate.astro';
+import { getPage, getCopy } from '../../lib/site';
+
+const page = getPage('/proyectos/');
+const copy = getCopy(page.id);
+---
+<ProyectosTemplate page={page} copy={copy} />

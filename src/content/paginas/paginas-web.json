@@ -140,6 +140,16 @@
         "layers": ["HTML estático", "Imágenes AVIF · WebP", "Movimiento GSAP", "JSON-LD", "llms.txt"]
       }
     },
+    "ejemplos": {
+      "_componente": "ProyectosStrip (kind sitios): muestra de /proyectos/#sitios",
+      "rail": "Ejemplos",
+      "eyebrow": "Sitios que ya hicimos",
+      "kind": "sitios",
+      "h2": { "text": "Míralos funcionando:", "soft": "sitios que ya están en línea." },
+      "lede": "Una cafetería, una florería, una firma de ingeniería, una constructora y marcas de consumo en México, Colombia, Costa Rica y Argentina. Cada sitio parte de la identidad del negocio y lleva a una sola acción.",
+      "pick": ["amanecidos", "lunbaldi", "argi", "raire", "sandwichoneria", "casta"],
+      "link": { "label": "Ver los trece sitios con su recorrido" }
+    },
     "vktor": {
       "_componente": "VktorRail variant=phases (sobre metodologia-hero a sangre si la placa está lista)",
       "rail": "VKTOR™",

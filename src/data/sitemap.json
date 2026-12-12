@@ -3012,13 +3012,20 @@
       },
       {
         "order": 7,
+        "id": "ejemplos",
+        "name": "Ejemplos",
+        "spec": "Muestra de sitios en vivo (seis portadas) con enlace a /proyectos/#sitios.",
+        "cinematic": false
+      },
+      {
+        "order": 8,
         "id": "vktor",
         "name": "Metodología VKTOR™",
         "spec": "Las 5 fases (Verify, Koncept, Transform, Operate, Rise) con una línea por fase aplicada a tu sitio web; enlace a /metodologia/.",
         "cinematic": false
       },
       {
-        "order": 8,
+        "order": 9,
         "id": "inversion",
         "name": "Inversión",
         "spec": "Intertitle de una línea: \"Desde USD 497.\" (PRICE_FROM) + 3 factores del alcance (canales, integraciones, volumen) + \"El alcance exacto lo definimos en tu Discovery Session.\" Sin tabla ni paquetes.",
@@ -3026,21 +3033,21 @@
         "origin": "ESPEC r1"
       },
       {
-        "order": 9,
+        "order": 10,
         "id": "faq",
         "name": "Preguntas frecuentes",
         "spec": "Acordeón de 4 preguntas sobre páginas web (N09, G14, G08, G07); texto idéntico al FAQPage del <head>.",
         "cinematic": false
       },
       {
-        "order": 10,
+        "order": 11,
         "id": "relacionados",
         "name": "Sigue explorando",
         "spec": "3 tarjetas a páginas relacionadas: /servicios/seo/ · /servicios/paid-media/ · /servicios/branding/.",
         "cinematic": false
       },
       {
-        "order": 11,
+        "order": 12,
         "id": "cta-final",
         "name": "Cierre",
         "spec": "Cierre cinematográfico: \"¿Tu web trae citas o solo visitas? Lo vemos en 30 minutos.\" + botón Discovery + WhatsApp + microcopy \"Sin costo · Sin compromiso · 30 minutos por Google Meet\". Imagen de la variante compartida B: KAIN de cuerpo completo a la izquierda señalando hacia el botón, texto a la derecha.",
@@ -3086,7 +3093,8 @@
       "/servicios/seo/",
       "/servicios/paid-media/",
       "/servicios/branding/",
-      "/servicios/crm-con-ia/"
+      "/servicios/crm-con-ia/",
+      "/proyectos/"
     ],
     "jsonLd": [
       "WebPage",
@@ -3297,13 +3305,20 @@
       },
       {
         "order": 7,
+        "id": "ejemplos",
+        "name": "Ejemplos",
+        "spec": "Los sistemas a medida en uso, con enlace a /proyectos/#sistemas.",
+        "cinematic": false
+      },
+      {
+        "order": 8,
         "id": "vktor",
         "name": "Metodología VKTOR™",
         "spec": "Las 5 fases (Verify, Koncept, Transform, Operate, Rise) con una línea por fase aplicada a construir tu sistema; enlace a /metodologia/.",
         "cinematic": false
       },
       {
-        "order": 8,
+        "order": 9,
         "id": "inversion",
         "name": "Inversión",
         "spec": "Intertitle de una línea: \"Desde USD 497.\" (PRICE_FROM) + 3 factores del alcance (canales, integraciones, volumen) + \"El alcance exacto lo definimos en tu Discovery Session.\" Sin tabla ni paquetes.",
@@ -3311,21 +3326,21 @@
         "origin": "ESPEC r1"
       },
       {
-        "order": 9,
+        "order": 10,
         "id": "faq",
         "name": "Preguntas frecuentes",
         "spec": "Acordeón de 4 preguntas sobre software a la medida (N08, G09, G08, G07); texto idéntico al FAQPage del <head>.",
         "cinematic": false
       },
       {
-        "order": 10,
+        "order": 11,
         "id": "relacionados",
         "name": "Sigue explorando",
         "spec": "3 tarjetas a páginas relacionadas: /servicios/automatizacion-n8n/ · /tecnologias/ · /casos/ecommerce-cdmx-costo-por-lead/.",
         "cinematic": false
       },
       {
-        "order": 11,
+        "order": 12,
         "id": "cta-final",
         "name": "Cierre",
         "spec": "Cierre cinematográfico: \"¿Ninguna herramienta encaja? Diseñemos la tuya.\" + botón Discovery + WhatsApp + microcopy \"Sin costo · Sin compromiso · 30 minutos por Google Meet\". Imagen de la variante compartida A: KAIN de cuerpo completo saludando en el tercio derecho, texto a la izquierda.",
@@ -3371,7 +3386,8 @@
       "/servicios/automatizacion-n8n/",
       "/tecnologias/",
       "/industrias/retail-ecommerce/",
-      "/servicios/consultoria-ia-empresas/"
+      "/servicios/consultoria-ia-empresas/",
+      "/proyectos/"
     ],
     "jsonLd": [
       "WebPage",
@@ -3588,13 +3604,20 @@
       },
       {
         "order": 7,
+        "id": "ejemplos",
+        "name": "Ejemplos",
+        "spec": "Lectura de ingeniak.mx en Google y en asistentes de IA, con fuente y fecha, y enlace a /proyectos/#posicionamiento.",
+        "cinematic": false
+      },
+      {
+        "order": 8,
         "id": "vktor",
         "name": "Metodología VKTOR™",
         "spec": "Las 5 fases (Verify, Koncept, Transform, Operate, Rise) con una línea por fase aplicada a tu visibilidad; enlace a /metodologia/.",
         "cinematic": false
       },
       {
-        "order": 8,
+        "order": 9,
         "id": "inversion",
         "name": "Inversión",
         "spec": "Intertitle de una línea: \"Desde USD 497.\" (PRICE_FROM) + 3 factores del alcance (canales, integraciones, volumen) + \"El alcance exacto lo definimos en tu Discovery Session.\" Sin tabla ni paquetes.",
@@ -3602,21 +3625,21 @@
         "origin": "ESPEC r1"
       },
       {
-        "order": 9,
+        "order": 10,
         "id": "faq",
         "name": "Preguntas frecuentes",
         "spec": "Acordeón de 4 preguntas sobre SEO y visibilidad en IA (N04, G14, G08, G07); texto idéntico al FAQPage del <head>.",
         "cinematic": false
       },
       {
-        "order": 10,
+        "order": 11,
         "id": "relacionados",
         "name": "Sigue explorando",
         "spec": "3 tarjetas a páginas relacionadas: /servicios/paginas-web/ · /servicios/branding/ · /blog/.",
         "cinematic": false
       },
       {
-        "order": 11,
+        "order": 12,
         "id": "cta-final",
         "name": "Cierre",
         "spec": "Cierre cinematográfico: \"¿Qué responde ChatGPT cuando preguntan por tu sector? Lo revisamos juntos.\" + botón Discovery + WhatsApp + microcopy \"Sin costo · Sin compromiso · 30 minutos por Google Meet\". Imagen de la variante compartida B: KAIN de cuerpo completo a la izquierda señalando hacia el botón, texto a la derecha.",
@@ -3662,7 +3685,8 @@
       "/servicios/paginas-web/",
       "/servicios/branding/",
       "/blog/",
-      "/agentes-ia-guadalajara/"
+      "/agentes-ia-guadalajara/",
+      "/proyectos/"
     ],
     "jsonLd": [
       "WebPage",
@@ -7383,6 +7407,129 @@
       ],
       "ifMissing": "Sale como \"caso breve\" (hero, ficha solo con lo confirmado, cifra, replicar, relacionados, cierre) con <meta name=\"robots\" content=\"noindex,follow\">, fuera de sitemap.xml y de llms-full.txt hasta completarse. El hub y el inicio la siguen enlazando.",
       "confirmado": "2026-11-14 · Rik Landeros, chat de construcción, 2026-11-14: autoriza publicar el caso completo e indexable con lo ya redactado; lo no confirmado (ciudad, punto de partida, plazo, testimonio) se omite. El interruptor es \"publishGate\": { \"ok\": true } en el copy."
+    }
+  },
+  {
+    "id": "proyectos",
+    "group": "Casos",
+    "url": "/proyectos/",
+    "canonical": "https://ingeniak.mx/proyectos/",
+    "indexable": true,
+    "status": "nueva",
+    "template": "T-PORTFOLIO",
+    "purpose": "Mostrar el trabajo hecho en los tres frentes que no tenían prueba en el sitio: sitios web en vivo, software a medida y posicionamiento en Google y en asistentes de IA.",
+    "primaryKeyword": "portafolio de sitios web y software a medida",
+    "secondaryKeywords": [
+      "proyectos de desarrollo web",
+      "ejemplos de software a medida",
+      "ejemplos de posicionamiento SEO y GEO"
+    ],
+    "title": "Proyectos: sitios web, SEO y software a medida | Ingeniak",
+    "titleLength": 57,
+    "metaDescription": "Sitios web, sistemas a medida y posicionamiento en Google y en asistentes de IA hechos por Ingeniak. Mira cada proyecto en vivo y lo que resuelve.",
+    "metaLength": 146,
+    "h1": "Proyectos: sitios web, posicionamiento y software a medida",
+    "breadcrumbs": [
+      {
+        "name": "Inicio",
+        "url": "/"
+      },
+      {
+        "name": "Proyectos",
+        "url": "/proyectos/"
+      }
+    ],
+    "sections": [
+      {
+        "order": 1,
+        "id": "hero",
+        "name": "Portada",
+        "spec": "H1 + muro en movimiento con las portadas reales de los sitios. Sin placa de Kain: la imagen son los proyectos.",
+        "cinematic": false
+      },
+      {
+        "order": 2,
+        "id": "sitios",
+        "name": "Sitios web",
+        "spec": "Fichas de sitios en vivo: recorrido en video corto, sector, ciudad, qué incluye y enlace al sitio.",
+        "cinematic": false
+      },
+      {
+        "order": 3,
+        "id": "sistemas",
+        "name": "Software a medida",
+        "spec": "Sistemas internos: para quién, módulos, conexiones y una vista demo con datos de ejemplo (nunca datos del cliente).",
+        "cinematic": false
+      },
+      {
+        "order": 4,
+        "id": "posicionamiento",
+        "name": "Posicionamiento",
+        "spec": "ingeniak.mx como ejemplo propio: Search Console y medición de menciones en asistentes de IA, con fuente y fecha.",
+        "cinematic": false
+      },
+      {
+        "order": 5,
+        "id": "servicios",
+        "name": "Servicios",
+        "spec": "Enlaces a los cuatro servicios que hay detrás de los proyectos.",
+        "cinematic": false
+      },
+      {
+        "order": 6,
+        "id": "cta-final",
+        "name": "Cierre",
+        "spec": "Cierre cinematográfico compartido (Dawn) con «Cotizar proyecto» y WhatsApp.",
+        "cinematic": true,
+        "plate": {
+          "id": "cta-amanecer",
+          "component": "Dawn",
+          "layout": "subject-right",
+          "mirror": false,
+          "height": "cta",
+          "tone": "sol",
+          "mobile": "top",
+          "srcsetMax": 1920,
+          "priority": "P1"
+        }
+      }
+    ],
+    "cinematicSections": [
+      "cta-final"
+    ],
+    "primaryCta": {
+      "label": "Cotizar proyecto",
+      "href": "/contacto/#cotizar",
+      "action": "cotizar"
+    },
+    "secondaryCta": {
+      "label": "Escríbele a Kain",
+      "waMessage": "Hola Kain, vi los proyectos de Ingeniak y quiero uno así para mi empresa.",
+      "href": "https://wa.me/523321017799?text=Hola%20Kain%2C%20vi%20los%20proyectos%20de%20Ingeniak%20y%20quiero%20uno%20as%C3%AD%20para%20mi%20empresa."
+    },
+    "internalLinks": [
+      "/servicios/paginas-web/",
+      "/servicios/desarrollo-software/",
+      "/servicios/seo/",
+      "/servicios/agentes-ia-whatsapp/",
+      "/casos/"
+    ],
+    "jsonLd": [
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
+    "faq": [],
+    "redirectsFrom": [],
+    "sitemap": {
+      "priority": 0.8,
+      "changefreq": "monthly"
+    },
+    "folio": "306",
+    "copy": {
+      "status": "brief",
+      "minWords": 350,
+      "owner": "Rik Landeros",
+      "note": "Pedida por Rik Landeros el 2026-12-12 con la lista de sitios y sistemas; texto en src/content/paginas/proyectos.json."
     }
   },
   {

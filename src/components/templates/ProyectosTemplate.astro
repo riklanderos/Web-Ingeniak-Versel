@@ -1,0 +1,460 @@
+---
+// ProyectosTemplate · T-PORTFOLIO · /proyectos/
+// Data-driven: recorre page.sections (src/data/sitemap.json); el texto y las fichas salen de src/content/paginas/proyectos.json.
+//   hero             Encabezado sobre aura (sin placa de Kain: la imagen son los proyectos) + muro en movimiento con las
+//                    portadas reales de los sitios (decorativo, aria-hidden; con movimiento reducido queda quieto).
+//   sitios           Fichas de sitios en vivo: ventana con la portada (imagen diferida) y, encima, el recorrido grabado del
+//                    sitio (video[data-ambient]: solo se descarga y reproduce al entrar en pantalla). Las destacadas llevan
+//                    además la vista de celular. Enlace al sitio en vivo.
+//   sistemas         Software a medida: para quién, qué incluye, con qué se conecta y una VISTA DEMO dibujada en HTML con
+//                    datos de ejemplo (nunca una captura del sistema: llevan datos de clientes).
+//   posicionamiento  ingeniak.mx como ejemplo propio: Search Console y menciones en asistentes de IA, con fuente y fecha.
+//   servicios        Los cuatro frentes, cada uno con enlace a su servicio.
+//   cta-final        Dawn (placa de sitemap.json).
+// JSON-LD: WebPage/CollectionPage + BreadcrumbList (SEOHead) + ItemList de los proyectos visibles.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Dawn from '../cine/Dawn.astro';
+import Breadcrumbs from '../nav/Breadcrumbs.astro';
+import Btn from '../ui/Btn.astro';
+import Copy from '../ui/Copy.astro';
+import TemsoBadge from '../ui/TemsoBadge.astro';
+import { annotateFigures, esc } from '../ui/ui-data';
+import HeroCtas from './HeroCtas.astro';
+import { primaryLabel } from '../layout/cta';
+import { ORG_ID } from '../layout/jsonld';
+import Aura from './Aura.astro';
+import { builtCrumbs } from './heroKit';
+import { SITE, waHref, linkTarget, type Page } from '../../lib/site';
+import '../../styles/tpl/ProyectosTemplate.css';
+
+interface Props { page: Page; copy: any }
+const { page, copy } = Astro.props;
+const P = page as any;
+const C = copy?.sections ?? {};
+const dev = import.meta.env.DEV;
+
+const sec = (id: string) => (P.sections as any[]).find((s) => s.id === id);
+const cp = (id: string) => (C[id] && !C[id]._omitir ? C[id] : null);
+/** Titular de dos voces ({text, soft, lit?}) → HTML; `lit` envuelve su subcadena en .lit. */
+function headHtml(h: any): string {
+  if (!h) return '';
+  let first = annotateFigures(h.text ?? '');
+  if (h.lit && (h.text ?? '').includes(h.lit)) {
+    const i = (h.text as string).lastIndexOf(h.lit);
+    first = annotateFigures(h.text.slice(0, i)) + `<span class="lit">${esc(h.lit)}</span>` + annotateFigures(h.text.slice(i + h.lit.length));
+  }
+  return h.soft ? `${first} <span class="soft">${annotateFigures(h.soft)}</span>` : first;
+}
+const wa = P.secondaryCta?.href ?? waHref(C.hero?.ctaSecondary?.waMessage ?? 'Hola Kain');
+const waLabel = (c: any) => c?.ctaSecondary?.label ?? P.secondaryCta?.label ?? 'Escríbele a Kain';
+const order: string[] = (P.sections as any[]).map((s) => s.id);
+const pad = (n: number) => String(n).padStart(2, '0');
+const inLink = (l: any) => (l?.href ? { ...l, href: linkTarget(l.href) } : null);
+
+const hero = cp('hero');
+const st = cp('sitios');
+const sy = cp('sistemas');
+const po = cp('posicionamiento');
+const sv = cp('servicios');
+const cta = cp('cta-final');
+const ctaPlate = sec('cta-final')?.plate ?? null;
+
+/* ── sitios ── */
+type Site = { slug: string; name: string; host: string; url: string; sector: string; place: string; line: string; tags?: string[]; featured?: boolean };
+const sites: Site[] = st?.items ?? [];
+const IMG = (slug: string, v: string, ext: string) => `/img/proyectos/${slug}-${v}.${ext}`;
+const VID = (slug: string, ext: string) => `/video/proyectos/${slug}.${ext}`;
+// Muro de la portada: tres columnas con las portadas (dos vueltas cada una para que el bucle no tenga corte)
+const wallCols = [0, 1, 2].map((c) => sites.filter((_, i) => i % 3 === c));
+
+/* ── sistemas: vistas demo (datos de ejemplo escritos aquí; no son datos de ningún cliente) ── */
+const DEMO: Record<string, any> = {
+  pedidos: {
+    rows: [
+      { a: 'Pedido 0142', b: 'Cold brew · Latte de taro', s: 'En preparación', k: 'on' },
+      { a: 'Pedido 0141', b: 'Matcha frío · Pan de la casa', s: 'En camino', k: 'go' },
+      { a: 'Pedido 0140', b: 'Cold brew doble', s: 'Entregado', k: 'ok' },
+      { a: 'Pedido 0139', b: 'Latte de vainilla', s: 'Entregado', k: 'ok' },
+    ],
+    side: { t: 'Producción de mañana', bars: [['Cold brew', 86], ['Matcha', 58], ['Taro', 44], ['Jarabes', 30]] },
+  },
+  cotizador: {
+    steps: ['Cliente', 'Servicios', 'Proyecto', 'Variables', 'Sitio', 'Revisión', 'Cotización'],
+    at: 3,
+    fields: ['Tipo de estudio', 'Superficie del predio', 'Profundidad de sondeo', 'Acceso al sitio'],
+    side: { t: 'Resumen', lines: ['Levantamiento topográfico', 'Mecánica de suelos', 'Estudio hidrológico'] },
+  },
+  agenda: {
+    cols: ['Dra. A', 'Dra. B', 'Cabina 1'],
+    hours: ['10:00', '11:00', '12:00', '13:00', '14:00'],
+    // [columna, fila inicial, filas, texto, tono]
+    blocks: [[0, 1, 2, 'Valoración', 'a'], [0, 4, 1, 'Seguimiento', 'c'], [1, 2, 2, 'Facial', 'b'], [1, 5, 1, 'Valoración', 'a'], [2, 1, 1, 'Láser', 'c'], [2, 3, 2, 'Corporal', 'b']],
+  },
+  tienda: {
+    rows: [
+      { a: 'Pedido 2087', b: 'Arreglo signature', steps: 3 },
+      { a: 'Pedido 2086', b: 'Caja de rosas', steps: 2 },
+      { a: 'Pedido 2085', b: 'Centro de mesa · evento', steps: 1 },
+    ],
+    track: ['Pagado', 'En ruta', 'Entregado con foto'],
+    side: [['Membresías activas', 72], ['Carritos recuperados', 46], ['Fechas por recordar', 61]],
+  },
+  menu: {
+    days: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie'],
+    meals: [
+      ['Desayuno', ['Avena y fruta', 'Huevo y nopales', 'Yogur y nuez', 'Omelette', 'Chilaquiles al horno']],
+      ['Comida', ['Pollo y arroz', 'Pescado y verduras', 'Tinga y frijol', 'Res y ensalada', 'Pasta integral']],
+      ['Cena', ['Sándwich', 'Sopa de verduras', 'Tostadas', 'Ensalada', 'Quesadillas']],
+    ],
+  },
+  embudo: {
+    cols: [
+      ['Nuevo', ['Evaluación del sitio', 'Llamada de primera vez']],
+      ['Documentos', ['Formulario por llenar', 'Pago de derechos', 'Fotografía']],
+      ['Cita', ['Cita agendada', 'Recordatorio enviado']],
+      ['Entregado', ['Visa en mano']],
+    ],
+  },
+};
+type Sys = { id: string; demo: string; name: string; kind: string; place?: string; line: string; modules: string[]; links: string[]; window: string };
+const systems: Sys[] = (sy?.items ?? []).filter((s: Sys) => DEMO[s.demo]);
+
+/* ── posicionamiento ── */
+const g = po?.google;
+const ia = po?.ia;
+const pct = (a: number, b: number) => `${Math.max(4, Math.round((a / Math.max(a, b)) * 100))}%`;
+const iaMax = Math.max(1, ...((ia?.rows ?? []) as any[]).map((r) => r.mentions / r.answers));
+
+/* ── JSON-LD: los proyectos visibles ── */
+const items = [
+  ...sites.map((s) => ({ '@type': 'WebSite', name: s.name, url: s.url, description: s.line, about: s.sector, creator: { '@id': ORG_ID } })),
+  ...systems.map((s) => ({ '@type': 'SoftwareApplication', name: `${s.kind} · ${s.name}`, description: s.line, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', creator: { '@id': ORG_ID } })),
+];
+const itemList = items.length ? [{
+  '@type': 'ItemList',
+  '@id': `${SITE.url}${P.url}#itemlist`,
+  name: P.h1,
+  numberOfItems: items.length,
+  itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, item: it })),
+}] : undefined;
+
+if (dev) {
+  const known = new Set(['hero', 'sitios', 'sistemas', 'posicionamiento', 'servicios', 'cta-final']);
+  for (const id of order) {
+    if (!known.has(id)) console.warn(`[ProyectosTemplate] ${P.id}: sección "${id}" sin componente en la plantilla`);
+    else if (!C[id]) console.warn(`[ProyectosTemplate] ${P.id}: falta el copy de la sección "${id}"`);
+  }
+}
+---
+<BaseLayout page={page} bodyClass="pry" jsonLd={itemList}>
+  {order.map((id) => {
+    /* ── 01 · portada ── */
+    if (id === 'hero' && hero) return (
+      <section id="hero" class="pry-sec pry-hero tpl-glow" aria-labelledby="hero-t">
+        <Aura kind="isotipo" x="22%" y="40%" w="min(60vw,880px)" o={0.85} only="d" />
+        <Aura kind="isotipo" x="74%" y="18%" o={0.7} only="m" />
+        <div class="frame pry-hero__frame">
+          <div class="pry-hero__copy">
+            <Breadcrumbs page={page} items={builtCrumbs(P.breadcrumbs)} class="pry-crumbs" />
+            <p class="t-label t-label--cyan eyebrow"><span class="node" aria-hidden="true"></span>{hero.eyebrow}</p>
+            <h1 id="hero-t" class="t-display-2 pry-h1" data-split set:html={headHtml(hero.h1)} />
+            <Copy as="p" class="t-lede t-lede--2 pry-hero__lede" text={hero.lede} />
+            <HeroCtas label={primaryLabel(hero)} section="hero" waHref={wa} waLabel={waLabel(hero)} />
+            {hero.stats?.length > 0 && (
+              <ul class="pry-stats" role="list">
+                {hero.stats.map((s: any) => (
+                  <li class="pry-stats__i"><b class="pry-stats__n">{s.n}</b><span class="pry-stats__l">{s.label}</span></li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+        {sites.length > 0 && (
+          <div class="pry-wall" aria-hidden="true">
+            <div class="pry-wall__tilt">
+              {wallCols.map((col, c) => (
+                <div class="pry-wall__col" style={`--d:${[58, 74, 64][c]}s;--dir:${c === 1 ? 'reverse' : 'normal'}`}>
+                  <div class="pry-wall__run">
+                    {[0, 1].flatMap(() => col).map((s) => (
+                      <picture class="pry-wall__shot">
+                        <source type="image/avif" srcset={IMG(s.slug, '360', 'avif')} />
+                        <img src={IMG(s.slug, '360', 'webp')} alt="" width="360" height="225" loading="lazy" decoding="async" />
+                      </picture>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+        {hero.jump?.length > 0 && (
+          <div class="frame pry-jump__frame">
+            <nav class="pry-jump" aria-label="Secciones de la página">
+              {hero.jump.map((j: any, i: number) => (
+                <a class="pry-jump__a glass-chip" href={j.href}><span class="pry-jump__n" aria-hidden="true">{pad(i + 1)}</span>{j.label}<span class="pry-jump__go" aria-hidden="true">↓</span></a>
+              ))}
+            </nav>
+          </div>
+        )}
+      </section>
+    );
+
+    /* ── 02 · sitios web ── */
+    if (id === 'sitios' && st) return (
+      <section id="sitios" class="pry-sec pry-sites tpl-glow" aria-labelledby="sitios-t">
+        <Aura kind="ondas" x="78%" y="6%" o={0.9} only="d" />
+        <div class="frame">
+          <header class="pry-head">
+            <p class="t-label t-label--cyan eyebrow"><span class="node" aria-hidden="true"></span>{st.eyebrow}</p>
+            <h2 id="sitios-t" class="t-h2" data-split set:html={headHtml(st.h2)} />
+            {st.lede && <Copy as="p" class="t-lede t-lede--2 pry-head__lede" text={st.lede} data-reveal />}
+          </header>
+          <ul class="pry-grid" role="list">
+            {sites.map((s, i) => (
+              <li class:list={['pry-site', s.featured && 'pry-site--feat']} data-reveal>
+                <article class="pry-site__in">
+                  <div class="pry-site__win">
+                    <div class="pry-bar">
+                      <span class="pry-bar__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                      <span class="pry-bar__url">{s.host}</span>
+                    </div>
+                    <div class="pry-site__media">
+                      <picture>
+                        <source type="image/avif" srcset={`${IMG(s.slug, '360', 'avif')} 360w, ${IMG(s.slug, '720', 'avif')} 720w`} sizes={s.featured ? '(min-width:768px) 44vw, 92vw' : '(min-width:768px) 30vw, 92vw'} />
+                        <img src={IMG(s.slug, '720', 'webp')} srcset={`${IMG(s.slug, '360', 'webp')} 360w, ${IMG(s.slug, '720', 'webp')} 720w`} sizes={s.featured ? '(min-width:768px) 44vw, 92vw' : '(min-width:768px) 30vw, 92vw'}
+                          alt={`Portada del sitio de ${s.name}, ${s.sector.toLowerCase()} en ${s.place}`} width="720" height="450" loading="lazy" decoding="async" />
+                      </picture>
+                      <video class="pry-site__video" data-ambient muted loop playsinline preload="none" width="960" height="600" aria-label={`${st.videoLabel ?? 'Recorrido del sitio'} de ${s.name}`}>
+                        <source src={VID(s.slug, 'webm')} type="video/webm" />
+                        <source src={VID(s.slug, 'mp4')} type="video/mp4" />
+                      </video>
+                    </div>
+                    {s.featured && (
+                      <span class="pry-phone" aria-hidden="true">
+                        <picture>
+                          <source type="image/avif" srcset={IMG(s.slug, 'm-360', 'avif')} />
+                          <img src={IMG(s.slug, 'm-360', 'webp')} alt="" width="360" height="780" loading="lazy" decoding="async" />
+                        </picture>
+                      </span>
+                    )}
+                  </div>
+                  <div class="pry-site__body">
+                    <p class="t-label pry-site__meta">{s.sector} · {s.place}</p>
+                    <h3 class="pry-site__name">{s.name}</h3>
+                    <p class="pry-site__line">{s.line}</p>
+                    {s.tags?.length > 0 && <ul class="pry-tags" role="list">{s.tags.map((t) => <li>{t}</li>)}</ul>}
+                    <a class="lnk pry-site__go" href={s.url} target="_blank" rel="noopener">{st.liveLabel ?? 'Ver sitio en vivo'}<span class="sr-only"> de {s.name}</span> <span aria-hidden="true">↗</span></a>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
+          {st.base?.items?.length > 0 && (
+            <div class="pry-base" data-reveal>
+              <h3 class="t-label pry-base__t">{st.base.title}</h3>
+              <ul class="pry-base__list" role="list">
+                {st.base.items.map((b: any, i: number) => (
+                  <li class="pry-base__i"><span class="pry-base__n" aria-hidden="true">{pad(i + 1)}</span><b>{b.title}</b><span>{b.line}</span></li>
+                ))}
+              </ul>
+              {inLink(st.link)?.href && <a class="lnk" href={inLink(st.link).href}>{st.link.label} <span aria-hidden="true">→</span></a>}
+            </div>
+          )}
+        </div>
+      </section>
+    );
+
+    /* ── 03 · software a medida ── */
+    if (id === 'sistemas' && sy) return (
+      <section id="sistemas" class="pry-sec pry-systems tpl-glow" aria-labelledby="sistemas-t">
+        <Aura kind="isotipo" x="12%" y="8%" w="min(48vw,700px)" o={0.7} only="d" />
+        <div class="frame">
+          <header class="pry-head">
+            <p class="t-label t-label--cyan eyebrow"><span class="node" aria-hidden="true"></span>{sy.eyebrow}</p>
+            <h2 id="sistemas-t" class="t-h2" data-split set:html={headHtml(sy.h2)} />
+            {sy.lede && <Copy as="p" class="t-lede t-lede--2 pry-head__lede" text={sy.lede} data-reveal />}
+          </header>
+          <ol class="pry-sys" role="list">
+            {systems.map((s, i) => {
+              const d = DEMO[s.demo];
+              return (
+                <li class="pry-sys__i" data-reveal>
+                  <figure class={`pry-demo pry-demo--${s.id}`} data-nosnippet>
+                    <div class="pry-demo__win">
+                      <div class="pry-bar pry-bar--demo">
+                        <span class="pry-bar__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span class="pry-bar__url">{s.window}</span>
+                        <span class="chip-sim pry-bar__sim">Vista demo</span>
+                      </div>
+                      <div class={`pry-demo__body pry-mock pry-mock--${s.demo}`} aria-hidden="true">
+                        {s.demo === 'pedidos' && (<>
+                          <ul class="mk-list">
+                            {d.rows.map((r: any, k: number) => <li style={`--k:${k}`}><b>{r.a}</b><span>{r.b}</span><em class={`mk-pill mk-pill--${r.k}`}>{r.s}</em></li>)}
+                          </ul>
+                          <div class="mk-side"><p class="mk-t">{d.side.t}</p>{d.side.bars.map((b: any, k: number) => <p class="mk-bar" style={`--w:${b[1]}%;--k:${k}`}><span>{b[0]}</span><i></i></p>)}</div>
+                        </>)}
+                        {s.demo === 'cotizador' && (<>
+                          <ol class="mk-steps">{d.steps.map((t: string, k: number) => <li class:list={[k < d.at && 'is-done', k === d.at && 'is-at']}><i>{k + 1}</i><span>{t}</span></li>)}</ol>
+                          <div class="mk-form">{d.fields.map((f: string, k: number) => <p style={`--k:${k}`}><span>{f}</span><i></i></p>)}</div>
+                          <div class="mk-side"><p class="mk-t">{d.side.t}</p>{d.side.lines.map((l: string) => <p class="mk-line"><span>{l}</span><i></i></p>)}<p class="mk-total"><span>Total</span><i></i></p></div>
+                        </>)}
+                        {s.demo === 'agenda' && (
+                          <div class="mk-cal" style={`--rows:${d.hours.length}`}>
+                            <span class="mk-cal__corner"></span>
+                            {d.cols.map((c: string) => <b class="mk-cal__h">{c}</b>)}
+                            {d.hours.map((h: string, r: number) => <span class="mk-cal__t" style={`grid-row:${r + 2}`}>{h}</span>)}
+                            {d.blocks.map((b: any, k: number) => <span class={`mk-cal__b mk-cal__b--${b[4]}`} style={`grid-column:${b[0] + 2};grid-row:${b[1] + 1} / span ${b[2]};--k:${k}`}>{b[3]}</span>)}
+                            <i class="mk-cal__now"></i>
+                          </div>
+                        )}
+                        {s.demo === 'tienda' && (<>
+                          <ul class="mk-orders">
+                            {d.rows.map((r: any, k: number) => (
+                              <li style={`--k:${k}`}><b>{r.a}</b><span>{r.b}</span>
+                                <ol class="mk-track">{d.track.map((t: string, j: number) => <li class:list={[j < r.steps && 'is-done']}>{t}</li>)}</ol>
+                              </li>
+                            ))}
+                          </ul>
+                          <div class="mk-side">{d.side.map((b: any, k: number) => <p class="mk-bar" style={`--w:${b[1]}%;--k:${k}`}><span>{b[0]}</span><i></i></p>)}</div>
+                        </>)}
+                        {s.demo === 'menu' && (
+                          <div class="mk-menu">
+                            <span></span>{d.days.map((x: string) => <b>{x}</b>)}
+                            {d.meals.map((m: any, r: number) => (<><em>{m[0]}</em>{m[1].map((x: string, k: number) => <span class="mk-menu__c" style={`--k:${r * 5 + k}`}>{x}</span>)}</>))}
+                          </div>
+                        )}
+                        {s.demo === 'embudo' && (
+                          <div class="mk-board">
+                            {d.cols.map((c: any, k: number) => (
+                              <div class="mk-board__col"><b>{c[0]}<i>{c[1].length}</i></b>{c[1].map((x: string, j: number) => <span style={`--k:${k + j}`}>{x}</span>)}</div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </figure>
+                  <div class="pry-sys__body">
+                    <p class="t-label pry-sys__meta"><span class="pry-sys__n" aria-hidden="true">{pad(i + 1)}</span>{s.name}{s.place ? ` · ${s.place}` : ''}</p>
+                    <h3 class="t-h3 pry-sys__name">{s.kind}</h3>
+                    <p class="pry-sys__line">{s.line}</p>
+                    <p class="t-label pry-sys__k">{sy.modulesLabel ?? 'Qué incluye'}</p>
+                    <ul class="pry-tags pry-tags--mod" role="list">{s.modules.map((m) => <li>{m}</li>)}</ul>
+                    <p class="t-label pry-sys__k">{sy.linksLabel ?? 'Se conecta con'}</p>
+                    <ul class="pry-tags pry-tags--link" role="list">{s.links.map((m) => <li><span class="node" aria-hidden="true"></span>{m}</li>)}</ul>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+          <div class="pry-foot" data-reveal>
+            {sy.demoNote && <p class="t-micro pry-foot__note"><span class="node" aria-hidden="true"></span>{sy.demoNote}</p>}
+            {inLink(sy.link)?.href && <a class="lnk" href={inLink(sy.link).href}>{sy.link.label} <span aria-hidden="true">→</span></a>}
+          </div>
+        </div>
+      </section>
+    );
+
+    /* ── 04 · posicionamiento ── */
+    if (id === 'posicionamiento' && po) return (
+      <section id="posicionamiento" class="pry-sec pry-pos tpl-glow" aria-labelledby="posicionamiento-t">
+        <Aura kind="ondas" x="50%" y="100%" o={1} only="d" />
+        <div class="frame">
+          <header class="pry-head">
+            <p class="t-label t-label--cyan eyebrow"><span class="node" aria-hidden="true"></span>{po.eyebrow}</p>
+            <h2 id="posicionamiento-t" class="t-h2" data-split set:html={headHtml(po.h2)} />
+            {po.lede && <Copy as="p" class="t-lede t-lede--2 pry-head__lede" text={po.lede} data-reveal />}
+          </header>
+          <div class="pry-pos__grid">
+            {g && (
+              <article class="pry-card glass-panel" data-reveal>
+                <h3 class="t-h4 pry-card__t">{g.title}</h3>
+                {g.rows.map((r: any) => (
+                  <div class="pry-pair">
+                    <p class="pry-pair__l">{r.label}</p>
+                    <p class="pry-pair__row pry-pair__row--now"><span class="pry-pair__k">{g.nowLabel}</span><i style={`--w:${pct(r.now, r.before)}`}></i><b>{r.nowText}</b></p>
+                    <p class="pry-pair__row"><span class="pry-pair__k">{g.beforeLabel}</span><i style={`--w:${pct(r.before, r.now)}`}></i><b>{r.beforeText}</b></p>
+                  </div>
+                ))}
+                {g.note && <p class="pry-card__note">{g.note}</p>}
+                <p class="t-micro pry-card__src">{g.source}</p>
+              </article>
+            )}
+            {ia && (
+              <article class="pry-card glass-panel" data-reveal>
+                <h3 class="t-h4 pry-card__t">{ia.title}</h3>
+                {ia.rank && <p class="pry-rank"><b class="pry-rank__n"><span aria-hidden="true">#</span>{ia.rank.n}</b><span class="pry-rank__l">{ia.rank.label}</span></p>}
+                <p class="t-label pry-card__k">{ia.rowsLabel}</p>
+                <ul class="pry-ia" role="list">
+                  {ia.rows.map((r: any) => (
+                    <li><span class="pry-ia__n">{r.name}</span><i style={`--w:${Math.max(6, Math.round((r.mentions / r.answers / iaMax) * 100))}%`}></i><b>{r.mentions} <span>{ia.of ?? 'de'} {r.answers}</span></b></li>
+                  ))}
+                </ul>
+                {ia.note && <p class="pry-card__note">{ia.note}</p>}
+                <p class="t-micro pry-card__src">{ia.source}</p>
+                <TemsoBadge size="sm" label={false} class="pry-card__badge" />
+              </article>
+            )}
+          </div>
+          {po.steps?.items?.length > 0 && (
+            <div class="pry-base pry-base--pos" data-reveal>
+              <h3 class="t-label pry-base__t">{po.steps.title}</h3>
+              <ul class="pry-base__list pry-base__list--3" role="list">
+                {po.steps.items.map((b: any, i: number) => (
+                  <li class="pry-base__i"><span class="pry-base__n" aria-hidden="true">{pad(i + 1)}</span><b>{b.title}</b><span>{b.line}</span></li>
+                ))}
+              </ul>
+              {inLink(po.link)?.href && <a class="lnk" href={inLink(po.link).href}>{po.link.label} <span aria-hidden="true">→</span></a>}
+            </div>
+          )}
+        </div>
+      </section>
+    );
+
+    /* ── 05 · los cuatro frentes ── */
+    if (id === 'servicios' && sv) return (
+      <section id="servicios" class="pry-sec pry-svc tpl-glow" aria-labelledby="servicios-t">
+        <div class="frame">
+          <header class="pry-head">
+            <p class="t-label t-label--cyan eyebrow"><span class="node" aria-hidden="true"></span>{sv.eyebrow}</p>
+            <h2 id="servicios-t" class="t-h2" data-split set:html={headHtml(sv.h2)} />
+            {sv.lede && <Copy as="p" class="t-lede t-lede--2 pry-head__lede" text={sv.lede} data-reveal />}
+          </header>
+          <ul class="pry-fronts" role="list">
+            {(sv.items ?? []).map((it: any) => inLink(it)?.href && (
+              <li data-reveal>
+                <a class="pry-front glass-panel" href={inLink(it).href}>
+                  <span class="pry-front__n" aria-hidden="true">{it.n}</span>
+                  <b class="pry-front__t">{it.title}</b>
+                  <span class="pry-front__l">{it.line}</span>
+                  <span class="pry-front__go">{it.label} <span aria-hidden="true">→</span></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          {inLink(sv.more)?.href && <p class="pry-foot" data-reveal><a class="lnk" href={inLink(sv.more).href}>{sv.more.label} <span aria-hidden="true">→</span></a></p>}
+        </div>
+      </section>
+    );
+
+    /* ── 06 · cierre ── */
+    if (id === 'cta-final' && cta) return (
+      <Dawn id="cta-final" plate={ctaPlate?.id ?? 'cta-amanecer'} mirror={!!ctaPlate?.mirror} fallbackPlate={ctaPlate?.launchFallback} layout={ctaPlate?.layout} class="pry-dawn tpl-glow-m">
+        {cta.eyebrow && <p class="t-label t-label--cyan eyebrow"><span class="node" aria-hidden="true"></span>{cta.eyebrow}</p>}
+        <h2 id="cta-final-t" class="t-h2" data-split set:html={headHtml(cta.h2)} />
+        {cta.lede && <Copy as="p" class="t-lede t-lede--2" text={cta.lede} />}
+        <div class="ctas">
+          <Btn variant="primary" cotizar data-section="cta-final" label={primaryLabel(cta)} micro />
+          <Btn variant="ghost" href={wa} label={waLabel(cta)} />
+        </div>
+      </Dawn>
+    );
+    return null;
+  })}
+</BaseLayout>
+
+<script>
+  // El recorrido de cada sitio va encima de su portada: aparece (fundido) solo cuando ya está reproduciendo.
+  for (const v of document.querySelectorAll<HTMLVideoElement>(".pry-site__video")) {
+    v.addEventListener("playing", () => v.classList.add("is-on"), { once: true });
+  }
+</script>

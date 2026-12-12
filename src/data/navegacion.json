@@ -241,6 +241,10 @@
           "href": "/casos/"
         },
         {
+          "label": "Proyectos: sitios web, posicionamiento y software",
+          "href": "/proyectos/"
+        },
+        {
           "label": "Registro de resultados",
           "href": "/casos/#registro"
         }
@@ -383,6 +387,7 @@
           "/casos/ecommerce-cdmx-costo-por-lead/",
           "/casos/horeca-roas/",
           "/casos/logistica-n8n/",
+          "/proyectos/",
           "/casos/"
         ]
       },

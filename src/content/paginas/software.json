@@ -145,6 +145,15 @@
         ]
       }
     },
+    "ejemplos": {
+      "_componente": "ProyectosStrip (kind sistemas): muestra de /proyectos/#sistemas",
+      "rail": "Ejemplos",
+      "eyebrow": "Sistemas que ya operan",
+      "kind": "sistemas",
+      "h2": { "text": "Seis sistemas en uso,", "soft": "de la cafetería a la clínica." },
+      "lede": "Agenda, caja, inventario, cotizador y tienda en línea. Cada uno se construyó para la forma de trabajar de un negocio y hoy lo usa su equipo todos los días.",
+      "link": { "label": "Ver los seis sistemas y lo que incluye cada uno" }
+    },
     "vktor": {
       "_componente": "VktorRail variant=phases (sobre metodologia-hero a sangre si la placa está lista)",
       "rail": "VKTOR™",

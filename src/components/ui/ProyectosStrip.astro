@@ -1,0 +1,95 @@
+---
+// ProyectosStrip · bloque «ejemplos» de las páginas de servicio (T-SERVICE, sección `ejemplos`): una muestra compacta de
+// /proyectos/ con enlace a su estante. Los datos salen de src/content/paginas/proyectos.json (una sola fuente); la página de
+// servicio solo pone eyebrow, titular, lede, `kind` y el rótulo del enlace.
+//   kind 'sitios'           → seis portadas de sitios en vivo (imagen diferida de 360 px; sin video, para no cargar la página)
+//   kind 'sistemas'         → los sistemas a medida: qué es cada uno y tres de sus módulos
+//   kind 'posicionamiento'  → la lectura de ingeniak.mx en Google y en asistentes de IA, con fuente y fecha
+import Copy from './Copy.astro';
+import { annotateFigures } from './ui-data';
+import { getCopy, linkTarget } from '../../lib/site';
+import '../../styles/tpl/ProyectosStrip.css';
+
+interface Props { id: string; copy: any }
+const { id, copy: c } = Astro.props;
+const PR = getCopy('proyectos')?.sections ?? {};
+const kind: 'sitios' | 'sistemas' | 'posicionamiento' = c.kind ?? 'sitios';
+const head = (h: any) => (h ? annotateFigures(h.text ?? '') + (h.soft ? ` <span class="soft">${annotateFigures(h.soft)}</span>` : '') : '');
+const pad = (n: number) => String(n).padStart(2, '0');
+const href = linkTarget(`/proyectos/#${kind}`) ?? linkTarget('/proyectos/');
+
+const allSites: any[] = PR.sitios?.items ?? [];
+const sites = (c.pick?.length ? c.pick.map((s: string) => allSites.find((x) => x.slug === s)).filter(Boolean) : allSites.slice(0, 6)) as any[];
+const systems: any[] = PR.sistemas?.items ?? [];
+const g = PR.posicionamiento?.google;
+const ia = PR.posicionamiento?.ia;
+const row = g?.rows?.[0];
+const pct = (a: number, b: number) => `${Math.max(4, Math.round((a / Math.max(a, b)) * 100))}%`;
+const top = ia?.rows?.[0];
+const show = href && ((kind === 'sitios' && sites.length) || (kind === 'sistemas' && systems.length) || (kind === 'posicionamiento' && (row || ia)));
+---
+{show && (
+  <section id={id} class:list={['svc-sec pstrip tpl-glow', `pstrip--${kind}`]} aria-labelledby={`${id}-t`}>
+    <div class="frame">
+      <div class="svc-sec__head">
+        {c.eyebrow && <p class="t-label t-label--cyan eyebrow"><span class="node" aria-hidden="true"></span>{c.eyebrow}</p>}
+        <h2 id={`${id}-t`} class="t-h2" data-split set:html={head(c.h2)} />
+        {c.lede && <Copy text={c.lede} as="p" class="t-lede t-lede--2 pstrip__lede" data-reveal />}
+      </div>
+
+      {kind === 'sitios' && (
+        <ul class="pstrip__sites" role="list" data-reveal>
+          {sites.map((s) => (
+            <li class="pstrip__site">
+              <span class="pstrip__shot">
+                <picture>
+                  <source type="image/avif" srcset={`/img/proyectos/${s.slug}-360.avif 360w, /img/proyectos/${s.slug}-720.avif 720w`} sizes="(min-width:768px) 30vw, 70vw" />
+                  <img src={`/img/proyectos/${s.slug}-360.webp`} srcset={`/img/proyectos/${s.slug}-360.webp 360w, /img/proyectos/${s.slug}-720.webp 720w`} sizes="(min-width:768px) 30vw, 70vw"
+                    alt={`Portada del sitio de ${s.name}, ${s.sector.toLowerCase()} en ${s.place}`} width="360" height="225" loading="lazy" decoding="async" />
+                </picture>
+              </span>
+              <b class="pstrip__name">{s.name}</b>
+              <span class="t-label pstrip__meta">{s.sector} · {s.place}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {kind === 'sistemas' && (
+        <ol class="pstrip__sys" role="list" data-reveal>
+          {systems.map((s, i) => (
+            <li class="pstrip__sysi">
+              <span class="pstrip__n" aria-hidden="true">{pad(i + 1)}</span>
+              <b class="pstrip__name">{s.kind}</b>
+              <span class="t-label pstrip__meta">{s.name}{s.place ? ` · ${s.place}` : ''}</span>
+              <span class="pstrip__mods">{(s.modules ?? []).slice(0, 3).join(' · ')}</span>
+            </li>
+          ))}
+        </ol>
+      )}
+
+      {kind === 'posicionamiento' && (
+        <div class="pstrip__pos" data-reveal>
+          {row && (
+            <div class="pstrip__card glass-panel">
+              <p class="t-label">{g.title} · {row.label}</p>
+              <p class="pstrip__bar pstrip__bar--now"><span>{g.nowLabel}</span><i style={`--w:${pct(row.now, row.before)}`}></i><b>{row.nowText}</b></p>
+              <p class="pstrip__bar"><span>{g.beforeLabel}</span><i style={`--w:${pct(row.before, row.now)}`}></i><b>{row.beforeText}</b></p>
+              <p class="t-micro pstrip__src">{g.source}</p>
+            </div>
+          )}
+          {ia?.rank && (
+            <div class="pstrip__card glass-panel">
+              <p class="t-label">{ia.title}</p>
+              <p class="pstrip__rank"><b><span aria-hidden="true">#</span>{ia.rank.n}</b><span>{ia.rank.label}</span></p>
+              {top && <p class="pstrip__top">{top.name}: {top.mentions} {ia.of ?? 'de'} {top.answers} respuestas mencionan a Ingeniak.</p>}
+              <p class="t-micro pstrip__src">{ia.source}</p>
+            </div>
+          )}
+        </div>
+      )}
+
+      <p class="pstrip__more" data-reveal><a class="lnk" href={href}>{c.link?.label ?? 'Ver todos los proyectos'} <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+)}

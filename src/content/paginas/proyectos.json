@@ -1,0 +1,184 @@
+{
+  "_schema": "Texto de /proyectos/ (T-PORTFOLIO). Las claves que empiezan con _ no se imprimen. Los sitios y sistemas salen de la lista que dio Rik Landeros el 2026-12-12; las fichas se escribieron recorriendo cada sitio y auditando cada sistema ese mismo día.",
+  "pageId": "proyectos",
+  "url": "/proyectos/",
+  "estado": "aprobado",
+  "autor": "Ingeniak",
+  "aprobadoPor": "Rik Landeros",
+  "publicado": "2026-12-12",
+  "actualizado": "2026-12-12",
+  "_aprobacion": "Rik Landeros aprobó publicar la página el 2026-12-12 («Sí, publícala») con los clientes por nombre y enlace, las dos clínicas solo por giro, las pantallas de sistemas como vista demo con datos de ejemplo y las cifras de posicionamiento de ingeniak.mx leídas ese día.",
+  "pendientes": [
+    "Si algún cliente pide no aparecer con nombre, dejar solo el giro y la ciudad.",
+    "Al actualizar las cifras de posicionamiento, cambiar también la fecha de lectura."
+  ],
+  "sections": {
+    "hero": {
+      "rail": "Portada",
+      "eyebrow": "Trabajo hecho",
+      "h1": { "text": "Proyectos:", "soft": "sitios web, posicionamiento y software a medida", "lit": "Proyectos:" },
+      "lede": "Además de agentes de IA, en Ingeniak construimos el sitio que vende, el sistema que ordena la operación y la presencia en Google y en los asistentes de IA. Aquí está el trabajo, para que lo recorras antes de hablar con nosotros.",
+      "stats": [
+        { "n": "13", "label": "sitios web en vivo" },
+        { "n": "6", "label": "sistemas a medida en uso" },
+        { "n": "4", "label": "países: México, Colombia, Costa Rica y Argentina" }
+      ],
+      "jump": [
+        { "label": "Sitios web", "href": "#sitios" },
+        { "label": "Software a medida", "href": "#sistemas" },
+        { "label": "Posicionamiento", "href": "#posicionamiento" }
+      ],
+      "ctaPrimary": { "label": "Cotizar proyecto" },
+      "ctaSecondary": { "label": "Escríbele a Kain", "waMessage": "Hola Kain, vi los proyectos de Ingeniak y quiero uno así para mi empresa." }
+    },
+    "sitios": {
+      "rail": "Sitios web",
+      "eyebrow": "Sitios web",
+      "h2": { "text": "Trece sitios en vivo.", "soft": "Cada uno con la cara de su marca." },
+      "lede": "Ninguno sale de una plantilla. Cada sitio se diseña desde la identidad del negocio, se piensa primero para celular y sale con lo necesario para que Google y los asistentes de IA lo entiendan. Los recorridos de abajo son grabaciones reales de cada sitio.",
+      "liveLabel": "Ver sitio en vivo",
+      "videoLabel": "Recorrido del sitio",
+      "items": [
+        { "slug": "amanecidos", "name": "Amanecidos", "host": "amanecidos.mx", "url": "https://amanecidos.mx/", "sector": "Cafetería", "place": "Guadalajara", "line": "Una carta de cold brew, matcha, taro y lattes ordenada por momentos del día, con pedido a tu hora y club de clientes.", "tags": ["Carta por horas", "Pedido en línea", "Club de clientes"], "featured": true },
+        { "slug": "lunbaldi", "name": "Lunbaldi Fiore", "host": "lunbaldifloreria.com", "url": "https://lunbaldifloreria.com/", "sector": "Florería boutique", "place": "Monterrey", "line": "Tienda en línea de arreglos de autor con entrega el mismo día, membresías, concierge floral y eventos.", "tags": ["Tienda en línea", "Entrega el mismo día", "Membresías"], "featured": true },
+        { "slug": "argi", "name": "ARGI", "host": "argi.mx", "url": "https://argi.mx/", "sector": "Ingeniería civil y topografía", "place": "Monterrey", "line": "Estudios de ingeniería, topografía y mecánica de suelos, con servicios, proyectos, blog y cotización de proyecto.", "tags": ["Servicios", "Proyectos", "Cotización"], "featured": true },
+        { "slug": "deportdev", "name": "DeportDev", "host": "deportdev.com", "url": "https://deportdev.com/", "sector": "Plataformas de juego en línea para operadores", "place": "Latinoamérica", "line": "Sitio para un proveedor de plataformas que vende a operadores, publicado en español, inglés y portugués.", "tags": ["Tres idiomas", "Productos", "Precios"], "featured": true },
+        { "slug": "raire", "name": "RAIRE Construcciones", "host": "raire.mx", "url": "https://raire.mx/", "sector": "Constructora", "place": "Monterrey", "line": "Diseño, construcción, remodelación y mantenimiento para industria, vivienda y comercio, con proyectos y blog.", "tags": ["Sectores", "Proyectos", "Blog"] },
+        { "slug": "arkova", "name": "Arkova", "host": "arkova.mx", "url": "https://arkova.mx/", "sector": "Consultoría de dirección", "place": "México", "line": "Un sistema de dirección con tableros e IA para empresas que crecieron más rápido de lo que se organizaron.", "tags": ["Metodología", "Resultados", "Diagnóstico"] },
+        { "slug": "rik-landeros", "name": "Rik Landeros", "host": "riklanderos.tech", "url": "https://www.riklanderos.tech/", "sector": "Marca personal · Consultor de IA", "place": "México", "line": "El sitio del fundador de Ingeniak: método, casos, recursos y dos formas de empezar a trabajar con él.", "tags": ["Método", "Casos", "Agenda de sesiones"] },
+        { "slug": "world-of-colors", "name": "World of Colors", "host": "worldofcolors1.com", "url": "https://www.worldofcolors1.com/", "sector": "Eventos con pintura", "place": "Barrio Antiguo, Monterrey", "line": "Cumpleaños, baby showers y eventos privados con actividad de pintura: paquetes, qué pintar y reserva de fecha.", "tags": ["Paquetes", "Reserva de fecha", "WhatsApp"] },
+        { "slug": "sandwichoneria", "name": "La Sandwichonería", "host": "lasandwichoneria.com", "url": "https://www.lasandwichoneria.com/", "sector": "Sandwichón casero", "place": "Monterrey", "line": "Menú de individuales, barras y planchas con sus precios, cómo pedir y pedido directo por WhatsApp.", "tags": ["Menú y precios", "Cómo pedir", "WhatsApp"] },
+        { "slug": "casta", "name": "Casta", "host": "casta.ingeniak.agency", "url": "https://casta.ingeniak.agency/", "sector": "Comida cocinada para perros", "place": "Bogotá", "line": "La cocina, cómo funciona y una calculadora que arma la ración de cada perro antes de pedir el kit de transición.", "tags": ["Calculadora de ración", "Kit de transición", "Preguntas"] },
+        { "slug": "neuroinsight", "name": "NeuroInsight", "host": "neuroinsight.ingeniak.agency", "url": "https://neuroinsight.ingeniak.agency/", "sector": "Neuroinclusión", "place": "Cartago, Costa Rica", "line": "Capacitación para empresas y centros educativos, y evaluación y acompañamiento para personas y familias.", "tags": ["Organizaciones", "Familias", "Blog"] },
+        { "slug": "gripcooler", "name": "Gripcooler", "host": "gripcooler.ingeniak.agency", "url": "https://gripcooler.ingeniak.agency/", "sector": "Fraperas con logo", "place": "Argentina", "line": "Producto, colores, combos y una ruta de cotización para empresas que quieren la frapera con su marca.", "tags": ["Producto", "Empresas", "Cotización"] },
+        { "slug": "visas-sos", "name": "Visas SOS", "host": "visassos.com", "url": "https://visassos.com/", "sector": "Trámite de visa americana", "place": "Monterrey", "line": "Servicios, proceso y requisitos del trámite, con un evaluador de perfil y agenda de cita.", "tags": ["Evaluador de perfil", "Requisitos", "Agenda de cita"] }
+      ],
+      "base": {
+        "title": "Lo que trae cada sitio",
+        "items": [
+          { "title": "Diseño propio", "line": "Colores, letras y movimiento salen de la marca del negocio, no de un tema comprado." },
+          { "title": "Celular primero", "line": "Se diseña y se revisa en pantalla de teléfono antes que en escritorio." },
+          { "title": "Listo para buscadores", "line": "Títulos por servicio y ciudad, mapa del sitio y datos estructurados para Google y asistentes de IA." },
+          { "title": "Una acción clara", "line": "Cada página lleva a un solo paso: pedir, cotizar, reservar o escribir por WhatsApp." }
+        ]
+      },
+      "link": { "label": "Cómo trabajamos un sitio web", "href": "/servicios/paginas-web/" }
+    },
+    "sistemas": {
+      "rail": "Software a medida",
+      "eyebrow": "Software a medida",
+      "h2": { "text": "Seis sistemas que ya operan negocios.", "soft": "Hechos para su forma de trabajar." },
+      "lede": "Cuando una hoja de cálculo ya no alcanza y un sistema genérico no encaja, construimos el propio: agenda, caja, inventario, cotizador o tienda, conectados a WhatsApp y a lo que el equipo ya usa.",
+      "demoNote": "Las pantallas son vistas demo con datos de ejemplo. No mostramos información de ningún cliente.",
+      "modulesLabel": "Qué incluye",
+      "linksLabel": "Se conecta con",
+      "items": [
+        {
+          "id": "cafeteria", "demo": "pedidos", "name": "Amanecidos", "kind": "Operación completa de una cafetería", "place": "Guadalajara",
+          "line": "Del pedido al corte del día en un solo lugar: lo que se vende, lo que cuesta cada bebida y lo que hay que producir mañana.",
+          "modules": ["Carta y recetario", "Costo por bebida", "Producción e inventario", "Pedidos y reparto", "Ventas y corte diario", "Club de lealtad con insignias", "Campañas por WhatsApp", "Reportes"],
+          "links": ["WhatsApp", "Avisos al celular", "Medición de anuncios"],
+          "window": "Pedidos del día"
+        },
+        {
+          "id": "ingenieria", "demo": "cotizador", "name": "ARGI", "kind": "Cotizador y gestión de proyectos de ingeniería", "place": "Monterrey",
+          "line": "Un cotizador guiado en siete pasos que termina en una cotización lista para enviar, y después el proyecto con su bitácora.",
+          "modules": ["Cotizador en siete pasos", "Cotización por enlace", "Clientes y portal del cliente", "Contratos y facturas", "Proyectos en tablero", "Bitácora de obra", "Calendario", "Reportes y equipo"],
+          "links": ["Correo al cliente", "Asistente de IA para redactar"],
+          "window": "Nueva cotización"
+        },
+        {
+          "id": "clinica-estetica", "demo": "agenda", "name": "Clínica de medicina estética", "kind": "Agenda, caja y pacientes en dos sucursales", "place": "México",
+          "line": "La recepción ve el día completo, la caja cierra con su corte y cada paciente tiene su historial, sus paquetes y sus recompensas.",
+          "modules": ["Agenda por profesional", "Pacientes y seguimiento", "Caja y corte", "Paquetes, promociones y cupones", "Recompensas por niveles", "Bandeja de WhatsApp", "Portal del paciente", "Reportes por sucursal"],
+          "links": ["WhatsApp", "Google Calendar", "Correo", "Agente de IA"],
+          "window": "Agenda de hoy"
+        },
+        {
+          "id": "floreria", "demo": "tienda", "name": "Lunbaldi Fiore", "kind": "Tienda en línea con su administración", "place": "Monterrey",
+          "line": "La tienda que ve el cliente y el tablero que usa el equipo: pedidos, entregas con prueba, membresías y eventos cotizados.",
+          "modules": ["Catálogo y colecciones", "Pago y facturación", "Membresías y crédito de tienda", "Cupones y referidos", "Carritos abandonados", "Recordatorio de fechas", "Cotización de eventos", "Prueba de entrega"],
+          "links": ["WhatsApp con asistente", "Redes sociales", "Telefonía", "Medición de anuncios"],
+          "window": "Pedidos y entregas"
+        },
+        {
+          "id": "clinica-nutricion", "demo": "menu", "name": "Clínica de nutrición", "kind": "Menús, pacientes y academia", "place": "México",
+          "line": "La nutrióloga arma el menú de la semana desde plantillas y el paciente lo recibe en su portal, con bitácora e historial.",
+          "modules": ["Pacientes y consultas", "Generador de menús", "Plantillas y recetario", "Catálogo de alimentos", "Portal del paciente", "Formularios y consentimientos", "Academia con cursos"],
+          "links": ["Plantillas de WhatsApp", "Documentos en PDF"],
+          "window": "Menú de la semana"
+        },
+        {
+          "id": "visas", "demo": "embudo", "name": "Visas SOS", "kind": "Expedientes, cobranza y calendario de trámites", "place": "Monterrey",
+          "line": "Cada cliente con su expediente, sus pagos y sus fechas, y un evaluador de perfil en el sitio que alimenta al equipo.",
+          "modules": ["Clientes y expedientes", "Solicitudes del sitio", "Cobranza y adelantos", "Calendario de citas", "Archivos", "Vencimientos", "Usuarios y auditoría"],
+          "links": ["Calendarios", "Evaluador de perfil del sitio"],
+          "window": "Trámites en curso"
+        }
+      ],
+      "link": { "label": "Cómo desarrollamos software a medida", "href": "/servicios/desarrollo-software/" }
+    },
+    "posicionamiento": {
+      "rail": "Posicionamiento",
+      "eyebrow": "Posicionamiento · SEO, GEO y AEO",
+      "h2": { "text": "Lo probamos primero en casa.", "soft": "ingeniak.mx es nuestro propio ejemplo." },
+      "lede": "El mismo trabajo que hacemos para clientes lo medimos en nuestro sitio: lo que pasa en Google y cuántas veces nos nombran los asistentes de IA cuando alguien pregunta por lo que vendemos.",
+      "google": {
+        "title": "En Google",
+        "source": "Google Search Console · ingeniak.mx · últimos 28 días frente a los 28 anteriores · lectura del 12 de diciembre de 2026",
+        "rows": [
+          { "label": "Clics desde la búsqueda", "now": 58, "nowText": "58", "before": 30, "beforeText": "30" },
+          { "label": "Veces que aparecimos", "now": 8020, "nowText": "8.02 mil", "before": 3480, "beforeText": "3.48 mil" }
+        ],
+        "nowLabel": "Últimos 28 días",
+        "beforeLabel": "28 días anteriores",
+        "note": "Casi el doble de clics y más del doble de apariciones de un periodo al siguiente."
+      },
+      "ia": {
+        "title": "En asistentes de IA",
+        "source": "Temso · preguntas de compradores medidas cada semana en cinco asistentes · últimos 90 días · lectura del 12 de diciembre de 2026",
+        "rank": { "n": "1", "label": "Primer lugar en cuota de visibilidad entre las nueve marcas que medimos" },
+        "rowsLabel": "Respuestas que mencionan a Ingeniak",
+        "of": "de",
+        "rows": [
+          { "name": "ChatGPT", "mentions": 89, "answers": 340 },
+          { "name": "Google AI Mode", "mentions": 36, "answers": 280 },
+          { "name": "Microsoft Copilot", "mentions": 35, "answers": 280 },
+          { "name": "Google AI Overview", "mentions": 34, "answers": 297 },
+          { "name": "Gemini", "mentions": 21, "answers": 280 }
+        ],
+        "note": "Medimos las mismas preguntas cada semana para saber qué contenido mueve la respuesta."
+      },
+      "steps": {
+        "title": "Qué hacemos para lograrlo",
+        "items": [
+          { "title": "SEO", "line": "Que Google encuentre, entienda y muestre cada página para la búsqueda correcta." },
+          { "title": "GEO", "line": "Que los asistentes de IA nombren tu marca cuando recomiendan proveedores." },
+          { "title": "AEO", "line": "Que tu sitio sea la respuesta directa a las preguntas que hace tu cliente." }
+        ]
+      },
+      "link": { "label": "Cómo trabajamos el posicionamiento", "href": "/servicios/seo/" }
+    },
+    "servicios": {
+      "rail": "Servicios",
+      "eyebrow": "Lo que hay detrás",
+      "h2": { "text": "Cuatro frentes,", "soft": "un mismo equipo." },
+      "lede": "Un agente atiende mejor cuando el sitio convierte, el sistema guarda el dato y la marca aparece donde la buscan. Por eso los trabajamos juntos.",
+      "items": [
+        { "n": "01", "title": "Agentes de IA", "line": "Atienden WhatsApp, califican y agendan a cualquier hora.", "href": "/servicios/agentes-ia-whatsapp/", "label": "Ver agentes de IA" },
+        { "n": "02", "title": "Sitios web", "line": "Páginas y tiendas diseñadas desde tu marca, hechas para vender.", "href": "/servicios/paginas-web/", "label": "Ver páginas web" },
+        { "n": "03", "title": "Posicionamiento", "line": "SEO, GEO y AEO para aparecer en Google y en asistentes de IA.", "href": "/servicios/seo/", "label": "Ver posicionamiento" },
+        { "n": "04", "title": "Software a medida", "line": "Sistemas internos que ordenan la operación y el área comercial.", "href": "/servicios/desarrollo-software/", "label": "Ver software a medida" }
+      ],
+      "more": { "label": "Ver casos con resultados medidos", "href": "/casos/" }
+    },
+    "cta-final": {
+      "rail": "Cierre",
+      "eyebrow": "El siguiente proyecto",
+      "h2": { "text": "¿Quieres uno así?", "soft": "Cuéntanos qué necesitas construir." },
+      "lede": "Dinos si es un sitio, un sistema o aparecer en buscadores, y te respondemos con alcance, tiempos y costo.",
+      "ctaPrimary": { "label": "Cotizar proyecto" },
+      "ctaSecondary": { "label": "Escríbele a Kain", "waMessage": "Hola Kain, vi los proyectos de Ingeniak y quiero uno así para mi empresa." }
+    }
+  }
+}

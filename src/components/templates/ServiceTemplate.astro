@@ -30,6 +30,7 @@ import LightBranch from '../cine/LightBranch.astro';
 import { resolvePlate, anchorStyle, plateReady, camCap, AURA_ISOTIPO, AURA_ONDAS, type Resolved } from '../cine/plate';
 import Btn from '../ui/Btn.astro';
 import Copy from '../ui/Copy.astro';
+import ProyectosStrip from '../ui/ProyectosStrip.astro';
 import Metric from '../ui/Metric.astro';
 import ScriptList from '../ui/ScriptList.astro';
 import ChatSim from '../ui/ChatSim.astro';
@@ -72,11 +73,12 @@ const PAIN = ['senales', 'dolores'];
 const SCRIPT = ['capacidades', 'entregables', 'que-hacemos', 'incluye', 'construimos', 'implementamos', 'que-automatizamos', 'casos-uso', 'contenido', 'licencias', 'que-sigue'];
 const TWO = ['vs-chatbot', 'comparativa', 'selector', 'fit', 'si-no', 'antes-despues'];
 const SCENE = ['crm-vivo', 'agente-chat', 'calendario', 'este-sitio', 'dashboard', 'como-medimos', 'kain-ejemplo', 'vktor-cine'];
-type Kind = 'hero' | 'def' | 'pain' | 'script' | 'flow' | 'compare' | 'two' | 'logos' | 'cases' | 'ind' | 'vktor' | 'iflow' | 'price' | 'faq' | 'related' | 'dawn' | 'scene' | 'generic';
+type Kind = 'hero' | 'def' | 'pain' | 'script' | 'flow' | 'compare' | 'two' | 'logos' | 'cases' | 'ind' | 'vktor' | 'iflow' | 'price' | 'faq' | 'related' | 'dawn' | 'scene' | 'examples' | 'generic';
 function kindOf(s: any): Kind {
   const id: string = s.id; const c = C[id] ?? {};
   if (id === 'hero') return 'hero';
   if (id === 'cta-final') return 'dawn';
+  if (id === 'ejemplos') return 'examples'; // muestra de /proyectos/ (ProyectosStrip)
   if (DEF.includes(id)) return 'def';
   if (PAIN.includes(id)) return 'pain';
   if (id === 'como-funciona') return 'flow';
@@ -1329,6 +1331,9 @@ const relItems: any[] = relS ? builtRelated(C.relacionados?.items, { self: P.url
         </div>
       </Intertitle>
     );
+
+    /* ───────────── Ejemplos: muestra de /proyectos/ (sitios, sistemas o posicionamiento) ───────────── */
+    if (b.kind === 'examples') return <ProyectosStrip id={s.id} copy={c} />;
 
     /* ───────────── 11 · Preguntas frecuentes ───────────── */
     if (b.kind === 'faq') return (

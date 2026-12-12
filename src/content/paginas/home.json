@@ -558,6 +558,10 @@
         {
           "label": "Registro de resultados",
           "href": "/casos/#registro"
+        },
+        {
+          "label": "Ver proyectos: sitios web, software y posicionamiento",
+          "href": "/proyectos/"
         }
       ]
     },
