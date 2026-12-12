@@ -5,8 +5,9 @@
   "estado": "aprobado",
   "autor": "Equipo de Ingeniak (redactado con IA)",
   "aprobadoPor": "Rik Landeros",
-  "actualizado": "2026-10-20",
+  "actualizado": "2026-12-10",
   "pendientes": [
+    "APROBACIÓN · 2026-12-10, pedido por Rik Landeros («Sí, ármalo»): Temso aprobó a Ingeniak como partner certificado (programa de partners para agencias 2026) el 2026-12-10. Temso entra como herramienta en #canales-ads (medición de visibilidad en IA, enlace a /servicios/seo/) y el aviso de marcas lo nombra.",
     "RESUELTO 2026-11-11 · aprobación R1 por escrito en el chat de construcción · aprobado por Rik Landeros.",
     "PREGUNTA AL CLIENTE · lista de herramientas: la página muestra las del brief de D y del sitio actual (OpenAI, Claude, Gemini, Kommo, GoHighLevel, HubSpot, n8n, Make, Zapier, WhatsApp Business, Instagram, Facebook Messenger, Meta Ads, Google Ads, TikTok Ads, Google Analytics, Supabase, Stripe, Notion, ElevenLabs y HeyGen). ¿Sobra alguna o falta alguna que sí usen hoy (por ejemplo, Pinterest o LinkedIn Ads, que el sitio actual menciona en paid media)?",
     "PREGUNTA AL CLIENTE · HubSpot: el brief dice 'integramos'. ¿Lo integran cuando el cliente ya lo usa (así lo dice la página) o también lo implementan desde cero?",
@@ -208,6 +209,12 @@
           "slug": "analytics",
           "name": "Google Analytics",
           "role": "Medición de tu sitio y de tus campañas."
+        },
+        {
+          "slug": "temso",
+          "name": "Temso",
+          "role": "Medición de tu visibilidad en ChatGPT, Gemini y otros motores de IA. Somos partner certificado.",
+          "href": "/servicios/seo/"
         }
       ],
       "links": [
@@ -273,7 +280,7 @@
       "_componente": "EditorNote 'Aviso de marcas' + sello de Kommo",
       "rail": "Aviso de marcas",
       "label": "Aviso de marcas",
-      "text": "Las marcas mostradas son de sus dueños. Kommo, GoHighLevel, Google y Meta son alianzas oficiales; las demás son herramientas que usamos o integramos."
+      "text": "Las marcas mostradas son de sus dueños. Kommo, GoHighLevel, Google y Meta son alianzas oficiales, y somos partner certificado de Temso; las demás son herramientas que usamos o integramos."
     },
     "faq": {
       "_componente": "FAQAccordion (G09, W02, H04; H04 sale cuando se apruebe)",

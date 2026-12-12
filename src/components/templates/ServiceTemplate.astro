@@ -44,6 +44,7 @@ import FigCaption from '../cine/FigCaption.astro';
 import Still from '../ui/Still.astro';
 import KommoBadge from '../ui/KommoBadge.astro';
 import PartnerBadges from '../ui/PartnerBadges.astro';
+import TemsoBadge from '../ui/TemsoBadge.astro';
 import IndustryFlows from '../ui/IndustryFlows.astro';
 import Icon from '../ui/Icon.astro';
 import { annotateFigures, esc, logoUrl, logoWide, tokensToText, TOOLS, VKTOR, SIM } from '../ui/ui-data';
@@ -745,8 +746,8 @@ const relItems: any[] = relS ? builtRelated(C.relacionados?.items, { self: P.url
             <HeroCtas label={primaryLabel(c)} section="hero"
               waHref={wa(c)} waLabel={c.ctaSecondary?.label ?? 'Escríbele a Kain'} />
           )}
-          {/* Sello de Kommo (único partner) cuando el copy lo pide en la portada (hero.badge) */}
-          {c.badge && <div class="svc-hero__badge"><KommoBadge size="sm" text={/latam/i.test(String(c.badge))} /></div>}
+          {/* Sello en la portada cuando el copy lo pide (hero.badge): el de Kommo, o la insignia de Temso si el texto la nombra (/servicios/seo/) */}
+          {c.badge && <div class="svc-hero__badge">{/temso/i.test(String(c.badge)) ? <TemsoBadge size="md" /> : <KommoBadge size="sm" text={/latam/i.test(String(c.badge))} />}</div>}
           {heroLines && heroPanel && <LightBranch from="mano" via=".svc-ui" />}
           {/* La rama sale de la tarjeta visible, no de la caja del ancla (más alta que la tarjeta: la rama nacía en el aire) */}
           {heroHud && <LightBranch from="mano" via=".svc-hud--reg > .svc-hud__card" />}

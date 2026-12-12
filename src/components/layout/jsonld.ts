@@ -86,6 +86,12 @@ export function organization(lang: Lang = currentLang()) {
     contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', telephone: SITE.phoneE164, email: SITE.email, availableLanguage: ['es', 'en'] }],
     sameAs: [...Object.values(SITE.social), SITE.googleBusiness],
     brand: { '@type': 'Brand', name: 'kain', url: `${SITE.kainApp}/` },
+    // Partner certificado de Temso (medición de visibilidad en IA) desde 2026-12-10: programa de partners para agencias 2026.
+    memberOf: {
+      '@type': 'ProgramMembership',
+      programName: lang === 'en' ? 'Temso Agency Partner Program 2026 · Certified partner' : 'Programa de partners para agencias de Temso 2026 · Partner certificado',
+      hostingOrganization: { '@type': 'Organization', name: 'Temso', url: SITE.temso },
+    },
     knowsAbout: TXT[lang].knowsAbout,
   };
 }

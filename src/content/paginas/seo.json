@@ -4,8 +4,9 @@
   "estado": "aprobado",
   "autor": "Equipo de Ingeniak (redactado con IA)",
   "aprobadoPor": "Rik Landeros",
-  "actualizado": "2026-10-20",
+  "actualizado": "2026-12-10",
   "pendientes": [
+    "APROBACIÓN · 2026-12-10, pedido por Rik Landeros («Sí, ármalo»): Temso aprobó a Ingeniak como partner certificado (programa de partners para agencias 2026) el 2026-12-10. La portada lleva la insignia oficial (hero.badge → TemsoBadge, enlace a temso.ai) y #como-medimos nombra a Temso como la fuente de las menciones en IA (quinto punto y fila «Menciones en IA» de la vista demo).",
     "RESUELTO 2026-11-11 · aprobación R1 por escrito en el chat de construcción · aprobado por Rik Landeros.",
     "FAQ N04 (¿Qué es la visibilidad en IA o GEO?) sigue en validar: true en faq.json: no sale en el acordeón ni en el FAQPage hasta que se apruebe. #definicion usa un texto propio que dice lo mismo que N04 de D (sin depender del banco).",
     "FAQ DISTINTA DE D · G14: agrega 'medido hasta la venta' y la cifra como token (horeca-roas, 'sostenido').",
@@ -28,6 +29,7 @@
       "eyebrow": "Servicio · Atraer",
       "h1": { "text": "SEO y visibilidad en IA:", "soft": "que te encuentre Google y te citen los asistentes", "lit": "visibilidad" },
       "lede": "Texto en el HTML, respuestas claras y datos estructurados: lo que Google y la IA necesitan para mostrarte y citarte.",
+    "badge": "Partner certificado de Temso 2026",
       "ctaPrimary": { "label": "Cotizar proyecto" },
       "ctaSecondary": {
         "label": "Escríbele a Kain",
@@ -130,7 +132,8 @@
         "Páginas indexadas: cuántas de tus páginas ya están en Google.",
         "Posiciones por palabra clave, en los temas que de verdad te traen clientes.",
         "Clics e impresiones, tal como los reporta Google Search Console.",
-        "Menciones de tu marca en las respuestas de ChatGPT, Gemini, Perplexity y Claude."
+        "Menciones de tu marca en las respuestas de ChatGPT, Gemini, Perplexity y Claude.",
+      "Las menciones en IA las medimos con Temso, plataforma de la que somos partner certificado."
       ],
       "slogan": "Y la pregunta que importa: cuántas de esas visitas terminaron en una conversación.",
       "ui": {
@@ -142,7 +145,7 @@
           { "k": "Páginas indexadas", "src": "Search Console" },
           { "k": "Posiciones", "src": "Por palabra clave" },
           { "k": "Clics", "src": "Search Console" },
-          { "k": "Menciones en IA", "src": "Respuestas de asistentes" }
+          { "k": "Menciones en IA", "src": "Temso" }
         ]
       }
     },

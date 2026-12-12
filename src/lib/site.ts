@@ -50,6 +50,7 @@ export const SITE = {
    *  y del pie; se abre en la misma pestaña. Nunca compite con el primario «Cotizar proyecto». */
   clients: { label: 'Acceso clientes', labelEn: 'Client login', href: 'https://agentes.ingeniak.mx/login' },
   kommo: 'https://www.kommo.com/',
+  temso: 'https://temso.ai/',
 } as const;
 
 export type Page = (typeof sitemap)[number];

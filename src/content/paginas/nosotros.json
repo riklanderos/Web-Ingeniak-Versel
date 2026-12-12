@@ -5,8 +5,9 @@
   "estado": "aprobado",
   "autor": "Equipo de Ingeniak (redactado con IA)",
   "aprobadoPor": "Rik Landeros",
-  "actualizado": "2026-11-30",
+  "actualizado": "2026-12-10",
   "pendientes": [
+    "APROBACIÓN · 2026-12-10, pedido por Rik Landeros («Sí, ármalo»): Temso aprobó a Ingeniak como partner certificado (programa de partners para agencias 2026) el 2026-12-10. #alianzas y la fila «Alianzas» de la ficha lo nombran; la franja de sellos (PartnerBadges) sigue siendo la de las plataformas.",
     "RESUELTO 2026-11-11 · aprobación R1 por escrito en el chat de construcción · aprobado por Rik Landeros.",
     "PREGUNTA AL CLIENTE · portada (ESPEC §12.2 R6): sin la sesión de fotos del equipo, la portada usa la escena de Kain sobre Guadalajara (nosotros-manifiesto) y el equipo vive en la sección 'El equipo' con sus fotos reales. ¿Fecha de la sesión de fotos? Y mientras tanto: ¿una persona de Ingeniak aprueba por escrito la composición cta-equipo (los retratos actuales sobre el horizonte del amanecer) como 'no se ve collage' para usarla de portada?",
     "PREGUNTA AL CLIENTE · cargos y líneas del equipo (cada persona confirma el suyo): Rik Landeros (Director de Estrategia Comercial), Barb Mendoza (Project Manager; sustituye a Andy Pizano por indicación del cliente 2026-10-21), Alonso Vega (Arquitecto de IA y Automatización), César Ovalle (Director Creativo), Richard Vela (Medios de Performance), Marcos González (Líder Comercial). Rik, Barb y Alonso van al centro de la línea de retratos del inicio. El texto no dice cuántas personas son (RESPUESTAS-CLIENTE 2026-10-19 #7).",
@@ -71,7 +72,7 @@
         },
         {
           "term": "Alianzas",
-          "value": "Partners de Kommo (LATAM), GoHighLevel, Google y Meta"
+          "value": "Partners de Kommo (LATAM), GoHighLevel, Google y Meta · partner certificado de Temso"
         },
         {
           "term": "En producción",
@@ -275,7 +276,7 @@
       },
       "kommo": {
         "title": "Partners de Kommo, GoHighLevel, Google y Meta",
-        "body": "Somos partner oficial y distribuidor de Kommo en Latinoamérica —licencias, implementación del CRM y conexión de WhatsApp con el mismo equipo— y partners de GoHighLevel, Google y Meta: las plataformas donde construimos tu CRM, tus campañas y tus canales. n8n, Make, OpenAI y las demás son herramientas que usamos e integramos.",
+        "body": "Somos partner oficial y distribuidor de Kommo en Latinoamérica —licencias, implementación del CRM y conexión de WhatsApp con el mismo equipo— y partners de GoHighLevel, Google y Meta: las plataformas donde construimos tu CRM, tus campañas y tus canales. Para medir tu visibilidad en los motores de IA somos partner certificado de Temso. n8n, Make, OpenAI y las demás son herramientas que usamos e integramos.",
         "links": [
           {
             "label": "Kommo con Ingeniak",

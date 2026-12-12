@@ -32,6 +32,7 @@ export function entityLines(): string[] {
     `Entidad: Ingeniak · consultoría de IA · Sede: ${SITE.city}`,
     `Oficina: ${SITE.address.street}, ${SITE.address.locality}, ${SITE.address.region} ${SITE.address.postal} · ${SITE.email} · WhatsApp ${SITE.phone}`,
     `Partner oficial de Kommo en LATAM (${SITE.kommo})`,
+    `Partner certificado de Temso para medir la visibilidad en motores de IA · programa de partners para agencias 2026 (${SITE.temso})`,
     `Metodología VKTOR™: ${VKTOR.map((v) => `${v.name} (${v.verb.toLowerCase()})`).join(' · ')}`,
     `En producción: ${s.value} ${s.label} · ${p.value} ${p.label}: ${p.ctx}`,
     `Sub-marca de agentes: kain (${SITE.kainApp.replace(/^https?:\/\//, '')})`,
@@ -44,7 +45,7 @@ export function entityLines(): string[] {
 const SUMMARY =
   `Consultora de IA en Guadalajara, Jalisco (México). Diseña, implementa y opera agentes de IA para WhatsApp, CRM con Kommo ` +
   `(partner oficial en LATAM) y GoHighLevel, automatización con n8n y Make, paid media, sitios web, software a la medida y SEO ` +
-  `para motores de IA. Sub-marca de agentes: kain (app.kain.mx). Inversión ${PRICE_FROM}.`;
+  `para motores de IA (partner certificado de Temso). Sub-marca de agentes: kain (app.kain.mx). Inversión ${PRICE_FROM}.`;
 
 const GROUPS: [string, string[]][] = [
   ['Servicios', ['Servicios']],
