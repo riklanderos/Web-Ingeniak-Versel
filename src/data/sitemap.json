@@ -1104,6 +1104,13 @@
       },
       {
         "order": 6,
+        "id": "api-oficial",
+        "name": "Conexión por la API oficial",
+        "spec": "Junto a «Cómo funciona»: cómo se conecta el agente al CRM por la API oficial de WhatsApp Business. Ruta de cuatro pasos (número → API oficial de Meta → Kain → Kommo o GoHighLevel) y tres columnas: cuándo se usa la API oficial, qué configura Ingeniak y qué necesita tener listo el cliente. Solo afirmaciones ya publicadas en los artículos del blog. Pedido de Rik Landeros, 2026-12-16 (lectura de Temso).",
+        "cinematic": false
+      },
+      {
+        "order": 7,
         "id": "vs-chatbot",
         "name": "Agente de IA, no chatbot de menús",
         "spec": "Tabla comparativa de 6 filas (lenguaje natural, acciones, CRM, agenda, horario, cuando la pregunta se sale del guion) → enlace al artículo /blog/agente-ia-whatsapp-vs-chatbot/.",
@@ -1116,7 +1123,7 @@
         "cinematic": false
       },
       {
-        "order": 7,
+        "order": 8,
         "id": "si-no",
         "name": "Lo que sí hace y lo que no",
         "spec": "Dos listas de v1: 'Lo que sí hace' (cian) / 'Lo que no hace' (no es chatbot de menús, no obliga a opciones fijas, no da consejo médico ni legal). Slogan 'Tu negocio trabajando, sin depender más de ti.'",
@@ -1132,28 +1139,28 @@
         }
       },
       {
-        "order": 8,
+        "order": 9,
         "id": "casos",
         "name": "Agentes reales, operando hoy",
         "spec": "2 tarjetas de caso: clínica dental (8 min → 12 s, 3.2×) y retail multimarca (+340%) → páginas de caso.",
         "cinematic": false
       },
       {
-        "order": 9,
+        "order": 10,
         "id": "integraciones",
         "name": "Dónde trabaja y con qué se conecta",
         "spec": "Canales (WhatsApp, Instagram, web) + CRM (Kommo, GoHighLevel) + calendarios + n8n; logos en blanco y enlaces a /kommo/, /gohighlevel/, /servicios/automatizacion-n8n/.",
         "cinematic": false
       },
       {
-        "order": 10,
+        "order": 11,
         "id": "industrias",
         "name": "Dónde más rinde",
         "spec": "Chips a /industrias/salud/, /industrias/belleza-estetica/, /industrias/inmobiliario/, /industrias/retail-ecommerce/ con una línea de uso por sector.",
         "cinematic": false
       },
       {
-        "order": 11,
+        "order": 12,
         "id": "vktor",
         "name": "Metodología VKTOR™",
         "spec": "Las 5 fases (Verify, Koncept, Transform, Operate, Rise) con una línea por fase aplicada a poner tu agente en producción; enlace a /metodologia/.",
@@ -1166,7 +1173,7 @@
         "cinematic": false
       },
       {
-        "order": 12,
+        "order": 13,
         "id": "inversion",
         "name": "Inversión",
         "spec": "Intertitle de una línea: \"Desde USD 497.\" (PRICE_FROM) + 3 factores del alcance (canales, integraciones, volumen) + \"El alcance exacto lo definimos en tu Discovery Session.\" Sin tabla ni paquetes.",
@@ -1174,21 +1181,21 @@
         "origin": "ESPEC r1"
       },
       {
-        "order": 13,
+        "order": 14,
         "id": "faq",
         "name": "Preguntas frecuentes",
         "spec": "Acordeón de 6 preguntas sobre agentes de IA para WhatsApp (G02, G03, W01, W02, G09, W03); texto idéntico al FAQPage del <head>.",
         "cinematic": false
       },
       {
-        "order": 14,
+        "order": 15,
         "id": "relacionados",
         "name": "Sigue explorando",
         "spec": "3 tarjetas a páginas relacionadas: /kain/ · /kommo/ · /blog/cuanto-cuesta-agente-ia-whatsapp-mexico/.",
         "cinematic": false
       },
       {
-        "order": 15,
+        "order": 16,
         "id": "cta-final",
         "name": "Cierre",
         "spec": "Cierre cinematográfico: \"¿Qué respondería un agente de IA en tu WhatsApp?\" + botón Discovery + WhatsApp + microcopy \"Sin costo · Sin compromiso · 30 minutos por Google Meet\". Imagen de la variante compartida A: KAIN de cuerpo completo saludando en el tercio derecho, texto a la izquierda.",
@@ -1241,7 +1248,9 @@
       "/casos/retail-multimarca-kommo/",
       "/industrias/salud/",
       "/blog/agente-ia-whatsapp-vs-chatbot/",
-      "/blog/cuanto-cuesta-agente-ia-whatsapp-mexico/"
+      "/blog/cuanto-cuesta-agente-ia-whatsapp-mexico/",
+      "/blog/que-es-agente-ia-whatsapp/",
+      "/blog/gohighlevel-whatsapp/"
     ],
     "jsonLd": [
       "WebPage",

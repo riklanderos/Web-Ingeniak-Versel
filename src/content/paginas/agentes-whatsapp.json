@@ -4,8 +4,9 @@
   "estado": "aprobado",
   "autor": "Equipo de Ingeniak (redactado con IA)",
   "aprobadoPor": "Rik Landeros",
-  "actualizado": "2026-12-09",
+  "actualizado": "2026-12-16",
   "pendientes": [
+    "APROBACIÓN · 2026-12-16, pedido por Rik Landeros («Sí, publícalo», a partir de una lectura de Temso): sección nueva #api-oficial después de #como-funciona (cómo se conecta el agente al CRM por la API oficial de WhatsApp Business). Solo repite afirmaciones ya publicadas en /blog/que-es-agente-ia-whatsapp/, /blog/gohighlevel-whatsapp/ y /blog/kommo-precios/. POR CONFIRMAR CON EL EQUIPO TÉCNICO (avisado a Rik antes de publicar): que con Kommo la conexión siempre es por la API oficial; que la lista de «Qué necesitas tener listo» está completa; que el código por SMS o llamada aplica igual en Kommo y en GoHighLevel; que la capacitación va en toda implementación.",
     "APROBACIÓN · 2026-12-09, pedido por Rik Landeros («aplica todas», tras revisar en Temso qué citan los asistentes de IA): pregunta nueva W04 del banco (faq.json), primera de esta página y también en /preguntas-frecuentes/. Usa solo afirmaciones ya aprobadas en esta página y el plazo de 7 a 30 días. El título de la página suma «en México» (sitemap.json).",
     "CAMBIO DE TEXTO · 2026-11-14, pedido por Rik Landeros (revisión SEO): \"Sigue explorando\" muestra tres tarjetas; ahora la primera es la guía nueva \"Qué es un agente de IA para WhatsApp\" (la de Kain pasa al cuarto lugar y ya no se pinta).",
     "RESUELTO 2026-11-11 · aprobación R1 por escrito en el chat de construcción · aprobado por Rik Landeros.",
@@ -125,6 +126,40 @@
         { "label": "Tu equipo", "line": "Recibe el aviso con la conversación completa.", "confirmed": true }
       ],
       "note": "Las herramientas exactas se definen en la fase Koncept de VKTOR™, con lo que tu equipo ya usa."
+    },
+    "api-oficial": {
+      "_componente": "ConexionOficial (ruta de cuatro pasos + tres columnas)",
+      "rail": "API oficial",
+      "eyebrow": "WhatsApp Business y tu CRM",
+      "h2": { "text": "Tu agente se conecta por la API oficial de WhatsApp Business", "soft": "y escribe directo en tu CRM." },
+      "lede": "Kain no vive en la app de WhatsApp de un celular. Conectamos tu número a la WhatsApp Business Platform de Meta, la API oficial, y desde ahí el agente registra cada conversación en Kommo o GoHighLevel.",
+      "routeLabel": "Ruta de cada mensaje",
+      "route": ["Tu número de WhatsApp Business", "API oficial de Meta", "Kain, tu agente de IA", "Tu CRM: Kommo o GoHighLevel"],
+      "cols": [
+        { "title": "Cuándo se usa la API oficial", "items": [
+          "Siempre que un agente de IA atiende tu número: para eso el número debe estar en la plataforma oficial de Meta, conectado directo o a través de un partner.",
+          "Cuando quieres que cada mensaje entre solo a tu CRM, sin que nadie copie datos a mano.",
+          "Cuando necesitas escribirle al cliente fuera de la ventana de atención: los recordatorios y seguimientos salen con plantillas de mensaje."
+        ] },
+        { "title": "Qué configuramos nosotros", "items": [
+          "La conexión de tu número con la API oficial dentro de Kommo o GoHighLevel.",
+          "El agente: su base de conocimiento, sus reglas para calificar y el traspaso a una persona.",
+          "El registro en el CRM: crea o actualiza el contacto, lo mueve de etapa y deja notas para tu equipo.",
+          "Las plantillas de recordatorio y seguimiento, las pruebas con conversaciones reales y la capacitación de tu equipo."
+        ] },
+        { "title": "Qué necesitas tener listo", "items": [
+          "Un número de WhatsApp Business que reciba un SMS o una llamada con el código de verificación.",
+          "Acceso de administrador al portafolio comercial de Meta de tu empresa, el antiguo Business Manager.",
+          "Tu información ordenada: servicios, precios, políticas y preguntas frecuentes.",
+          "Una persona responsable de tomar los casos que el agente le pasa."
+        ] }
+      ],
+      "note": "Meta cobra por mensaje según la categoría y el país. Ese costo, igual que la licencia del CRM, es aparte de la implementación.",
+      "links": [
+        { "label": "Guía: qué es un agente de IA para WhatsApp", "href": "/blog/que-es-agente-ia-whatsapp/" },
+        { "label": "Cómo conectar WhatsApp a GoHighLevel", "href": "/blog/gohighlevel-whatsapp/" },
+        { "label": "Kommo con Ingeniak", "href": "/kommo/" }
+      ]
     },
     "vs-chatbot": {
       "_componente": "TwoColumnScript variant=compare (6 filas por pares)",

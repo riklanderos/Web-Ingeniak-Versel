@@ -1,0 +1,40 @@
+/* ConexionOficial · bloque «api-oficial» de las páginas de servicio. Sin fondo propio (§3.11). */
+.cxo > .frame > *{grid-column:1 / -1}
+.cxo .svc-sec__head{max-width:60rem}
+.cxo .svc-sec__head .t-h2{font-size:clamp(1.875rem,1rem + 2.6vw,3.5rem)}
+.cxo__lede{max-width:62ch;margin-top:var(--s-5)}
+
+/* ruta: número → API oficial → Kain → CRM */
+.cxo__route{list-style:none;margin:0 0 var(--s-7);padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.cxo__route::before{content:'';position:absolute;left:6px;right:12%;top:5px;height:1px;
+  background:linear-gradient(90deg,rgb(0 229 255 / .7),rgb(0 229 255 / .25))}
+.cxo__stop{position:relative;display:grid;gap:12px;padding-right:var(--s-5)}
+.cxo__dot{width:11px;height:11px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px rgb(0 229 255 / .14),0 0 14px rgb(0 229 255 / .8)}
+.cxo__stopt{font:500 1rem/1.3 var(--f-display);letter-spacing:-.01em;color:var(--text)}
+
+/* columnas */
+.cxo__cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap,20px)}
+.cxo__col{padding:var(--s-6);display:grid;align-content:start;gap:var(--s-4)}
+.cxo__n{margin:0}
+.cxo__t{margin:0;font:500 1.375rem/1.2 var(--f-display);letter-spacing:-.015em;color:var(--text)}
+.cxo__list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.cxo__list li{position:relative;padding-left:22px;font:400 .9375rem/1.5 var(--f-body);color:var(--text-2)}
+.cxo__list li::before{content:'';position:absolute;left:0;top:.62em;width:10px;height:1px;background:var(--cyan)}
+
+.cxo__foot{display:grid;gap:var(--s-4);margin-top:var(--s-6)}
+.cxo__note{margin:0;max-width:70ch;color:var(--text-2)}
+
+/* entrada en cascada */
+html.js:not([data-motion="reduced"]) .cxo__cols:not(.is-revealed) .cxo__col{opacity:0;transform:translateY(22px)}
+html.js:not([data-motion="reduced"]) .cxo__col{transition:opacity .7s cubic-bezier(.16,1,.3,1) calc(var(--i) * .09s),transform .9s cubic-bezier(.16,1,.3,1) calc(var(--i) * .09s)}
+
+@media (max-width:1023px){
+  .cxo__cols{grid-template-columns:1fr}
+}
+@media (max-width:767px),(max-aspect-ratio:5/6){
+  .cxo__route{grid-template-columns:1fr;gap:14px;padding-left:2px}
+  .cxo__route::before{left:7px;right:auto;top:6px;bottom:12px;width:1px;height:auto;
+    background:linear-gradient(180deg,rgb(0 229 255 / .7),rgb(0 229 255 / .25))}
+  .cxo__stop{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;padding-right:0}
+  .cxo__col{padding:var(--s-5)}
+}

@@ -1,0 +1,61 @@
+---
+// ConexionOficial · bloque «api-oficial» de las páginas de servicio (T-SERVICE, sección `api-oficial`, junto a «Cómo funciona»):
+// aclara cómo se conecta el agente al CRM por la API oficial de WhatsApp Business. Una ruta de cuatro pasos y tres columnas
+// (cuándo se usa, qué configura Ingeniak, qué necesita tener listo el cliente). El texto sale del copy de la página
+// (sections['api-oficial']): route[], cols[{ title, items[] }], note, links[]. Sin cifras ni fondo propio (§3.11).
+import Copy from './Copy.astro';
+import { annotateFigures } from './ui-data';
+import { linkTarget } from '../../lib/site';
+import '../../styles/tpl/ConexionOficial.css';
+
+interface Props { id: string; copy: any }
+const { id, copy: c } = Astro.props;
+const head = (h: any) => (h ? annotateFigures(h.text ?? '') + (h.soft ? ` <span class="soft">${annotateFigures(h.soft)}</span>` : '') : '');
+const pad = (n: number) => String(n).padStart(2, '0');
+const route = (c.route ?? []) as string[];
+const cols = ((c.cols ?? []) as any[]).filter((x) => x?.title && x.items?.length);
+const links = ((c.links ?? []) as any[]).map((l) => ({ ...l, to: linkTarget(l.href) })).filter((l) => l.to);
+---
+{cols.length > 0 && (
+  <section id={id} class="svc-sec cxo tpl-glow" aria-labelledby={`${id}-t`}>
+    <div class="frame">
+      <div class="svc-sec__head">
+        {c.eyebrow && <p class="t-label t-label--cyan eyebrow"><span class="node" aria-hidden="true"></span>{c.eyebrow}</p>}
+        <h2 id={`${id}-t`} class="t-h2" data-split set:html={head(c.h2)} />
+        {c.lede && <Copy text={c.lede} as="p" class="t-lede t-lede--2 cxo__lede" data-reveal />}
+      </div>
+
+      {route.length > 1 && (
+        <ol class="cxo__route" role="list" aria-label={c.routeLabel ?? 'Ruta de cada mensaje'} data-reveal>
+          {route.map((r, i) => (
+            <li class="cxo__stop" style={`--i:${i}`}>
+              <span class="cxo__dot" aria-hidden="true"></span>
+              <span class="cxo__stopt">{r}</span>
+            </li>
+          ))}
+        </ol>
+      )}
+
+      <div class="cxo__cols" data-reveal>
+        {cols.map((col, i) => (
+          <article class="cxo__col glass-panel" style={`--i:${i}`}>
+            <p class="cxo__n t-label t-label--cyan" aria-hidden="true">{pad(i + 1)}</p>
+            <h3 class="cxo__t">{col.title}</h3>
+            <ul class="cxo__list" role="list">
+              {(col.items as string[]).map((it) => <li><Copy text={it} as="span" /></li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+
+      {(c.note || links.length > 0) && (
+        <div class="cxo__foot" data-reveal>
+          {c.note && <Copy text={c.note} as="p" class="t-small cxo__note" />}
+          {links.length > 0 && (
+            <p class="hm-links">{links.map((l) => <a class="lnk" href={l.to}>{l.label} <span aria-hidden="true">→</span></a>)}</p>
+          )}
+        </div>
+      )}
+    </div>
+  </section>
+)}
