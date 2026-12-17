@@ -15734,7 +15734,7 @@
       "action": "cotizar"
     },
     "secondaryCta": {
-      "label": "Escríbele a Kain",
+      "label": "Escríbenos por WhatsApp",
       "waMessage": "Hola Kain, vi su anuncio de agentes de IA para WhatsApp y quiero ver cómo atenderías a mis clientes.",
       "href": "https://wa.me/523321017799?text=Hola%20Kain%2C%20vi%20su%20anuncio%20de%20agentes%20de%20IA%20para%20WhatsApp%20y%20quiero%20ver%20c%C3%B3mo%20atender%C3%ADas%20a%20mis%20clientes."
     },
@@ -15745,7 +15745,7 @@
       "WebPage"
     ],
     "redirectsFrom": [],
-    "notes": "Landing oculta de anuncios: nav reducida (logo + «Cotizar»), barra móvil propia y footer mínimo. Reutiliza la plantilla de servicio (ServiceTemplate en modo anuncios) con la primera pregunta del formulario en la portada. Una versión por anuncio: cada una es una entrada T-ADS con su texto en src/content/paginas/<id>.json y se sirve desde src/pages/lp/[slug].astro. Sin salida a WhatsApp (\"whatsapp\": false; pedido de Rik Landeros, 2026-12-04): una sola acción, el formulario. Al terminar el formulario, la pantalla de éxito lleva a ingeniak.mx (\"afterQuote\": \"/\"; pedido de Rik Landeros, 2026-12-04). Formulario corto de dos pasos (\"quoteForm\": \"corto\"; pedido de Rik Landeros, 2026-12-04): objetivo, industria, nombre, WhatsApp y correo; empresa opcional; lo demás no se pregunta.",
+    "notes": "Landing oculta de anuncios: nav reducida (logo + «Cotizar»), barra móvil propia y footer mínimo. Reutiliza la plantilla de servicio (ServiceTemplate en modo anuncios) con la primera pregunta del formulario en la portada. Una versión por anuncio: cada una es una entrada T-ADS con su texto en src/content/paginas/<id>.json y se sirve desde src/pages/lp/[slug].astro. Con botón de WhatsApp (\"whatsapp\": true; pedido de Rik Landeros, 2026-12-17, tras la caída de volumen de los anuncios): junto a «Cotizar proyecto» en la portada, en la inversión, en las preguntas y en el cierre, y en la barra móvil. Del 2026-12-05 al 2026-12-17 estuvo sin WhatsApp (\"whatsapp\": false; pedido del 2026-12-04): con false vuelve a una sola acción, el formulario. Al terminar el formulario, la pantalla de éxito lleva a ingeniak.mx (\"afterQuote\": \"/\"; pedido de Rik Landeros, 2026-12-04). Formulario corto de dos pasos (\"quoteForm\": \"corto\"; pedido de Rik Landeros, 2026-12-04): objetivo, industria, nombre, WhatsApp y correo; empresa opcional; lo demás no se pregunta.",
     "folio": "607",
     "hidden": true,
     "footerAnchors": [
@@ -15770,7 +15770,7 @@
         "href": "#faq"
       }
     ],
-    "whatsapp": false,
+    "whatsapp": true,
     "afterQuote": "/",
     "quoteForm": "corto"
   },

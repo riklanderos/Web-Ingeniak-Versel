@@ -8,6 +8,7 @@
 // rótulos, y el resto del formulario, el borrador, la validación, el envío y la medición son los de siempre.
 // Sin JS cada opción es un enlace a /contacto/#cotizar (el formulario completo).
 import Icon from '../ui/Icon.astro';
+import Btn from '../ui/Btn.astro';
 import { COTIZAR, QUOTE, quoteAttrs } from '../layout/cta';
 import { annotateFigures } from '../ui/ui-data';
 
@@ -27,11 +28,14 @@ interface Props {
   micro?: string;
   /** Pasos del formulario que abre: 3, o 2 en las páginas con el formulario corto (sitemap.json → "quoteForm": "corto"). */
   steps?: number;
+  /** Enlace a WhatsApp (wa.me) junto a la tarjeta: solo las landings con "whatsapp": true en sitemap.json. */
+  waHref?: string;
+  waLabel?: string;
   class?: string;
 }
 const {
   section = 'hero', objetivos = ['respuesta', 'prospectos', 'orden', 'tiempo'], label = QUOTE.label,
-  question = '¿Qué quieres lograr primero?', hint, otro, price, micro = QUOTE.micro, steps = 3, class: cls,
+  question = '¿Qué quieres lograr primero?', hint, otro, price, micro = QUOTE.micro, steps = 3, waHref, waLabel = 'WhatsApp', class: cls,
 } = Astro.props;
 
 const cat: any[] = COTIZAR?.objetivos ?? [];
@@ -63,6 +67,7 @@ const attrs = quoteAttrs(section);
       </ul>
       {price && <p class="qs__price"><span class="qs__tag" aria-hidden="true"></span><span set:html={annotateFigures(price)} /></p>}
     </div>
+    {waHref && <div class="qs__wa"><Btn variant="ghost" href={waHref} label={waLabel} data-section={section} /></div>}
     <div class="qs__foot">
       {groups.length > 0 && (
         <p class="t-micro btn-micro qs__micro">{groups.map((g, i) => <>{i > 0 && ' · '}<span class="tpl-nw">{g}</span></>)}</p>
@@ -76,6 +81,8 @@ const attrs = quoteAttrs(section);
   /* Tarjeta de cristal en la columna de texto de la portada. El ancho lo pone la columna; nunca crece hacia el sujeto. */
   .qs{margin-top:var(--s-6);width:100%;max-width:560px}
   .qs__card{padding:18px 18px 16px;box-shadow:var(--e-2),var(--e-hi)}
+  .qs__wa{margin-top:12px}
+  .qs__wa .btn{width:100%;justify-content:center}
   .qs__top{display:flex;align-items:center;gap:12px;margin:0}
   .qs__label{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
   .qs__prog{display:inline-flex;gap:4px;margin-left:auto}

@@ -65,6 +65,11 @@ const C: Record<string, any> = copy?.sections ?? {};
 /* Landing de anuncios (T-ADS, src/pages/lp/[slug].astro): misma plantilla, sin migas, con la primera pregunta del formulario
    de cotización en la portada (QuoteStarter) en lugar de la fila de botones. */
 const ads = P.template === 'T-ADS';
+/* WhatsApp en la landing de anuncios (sitemap.json → "whatsapp": true; pedido de Rik Landeros, 2026-12-17): botón junto a
+   «Cotizar proyecto» en la portada, en la inversión, en las preguntas y en el cierre, además de la barra móvil. Con
+   "whatsapp": false la landing vuelve a una sola acción (el formulario), como del 2026-12-05 al 2026-12-17. */
+const adsWa = ads && (P as any).whatsapp === true;
+const waShow = !ads || adsWa;
 
 /* ── Secciones en el orden del sitemap (sin condicionales ni las que el copy omite) ── */
 const list = ((P.sections ?? []) as any[]).filter((s) => s?.id && C[s.id] && !C[s.id]._omitir && s.status !== 'conditional');
@@ -147,6 +152,7 @@ function headRaw(h: any, lit = false): string {
 }
 const toneOf = (t?: string) => (t === 'ambar' || t === 'amber' ? 'amber' : t === 'muted' ? 'muted' : 'cyan') as 'cyan' | 'amber' | 'muted';
 const wa = (c: any) => (c?.ctaSecondary?.waMessage ? waHref(c.ctaSecondary.waMessage) : P.secondaryCta?.href ?? waHref('Hola Kain'));
+const waText = (c: any) => c?.ctaSecondary?.label ?? (ads ? P.secondaryCta?.label : undefined) ?? 'Escríbele a Kain';
 const ext = (href = '') => /^https?:\/\//.test(href);
 /** Precio de metrics.ts → PRICES por id, en el idioma de la página (falla la compilación si el id no existe). */
 const tokenPrice = (id: string) => tokensToText(`{{price:${id}}}`);
@@ -745,7 +751,8 @@ const relItems: any[] = relS ? builtRelated(C.relacionados?.items, { self: P.url
           )}
           {ads ? (
             <QuoteStarter section="hero" objetivos={c.starter?.objetivos} label={c.starter?.label} question={c.starter?.question}
-              hint={c.starter?.hint} otro={c.starter?.otro} price={c.starter?.price} steps={(P as any).quoteForm === 'corto' ? 2 : 3} />
+              hint={c.starter?.hint} otro={c.starter?.otro} price={c.starter?.price} steps={(P as any).quoteForm === 'corto' ? 2 : 3}
+              waHref={adsWa ? wa(c) : undefined} waLabel={waText(c)} />
           ) : (
             <HeroCtas label={primaryLabel(c)} section="hero"
               waHref={wa(c)} waLabel={c.ctaSecondary?.label ?? 'Escríbele a Kain'} />
@@ -1281,7 +1288,10 @@ const relItems: any[] = relS ? builtRelated(C.relacionados?.items, { self: P.url
                   </ul>
                 )}
               </div>
-              <div class="ctas pz__cta" data-reveal><Btn variant="primary" cotizar data-section={s.id} label={primaryLabel(c)} micro /></div>
+              <div class="ctas pz__cta" data-reveal>
+                <Btn variant="primary" cotizar data-section={s.id} label={primaryLabel(c)} micro />
+                {adsWa && <Btn variant="ghost" href={wa(C.hero)} label={waText(C.hero)} data-section={s.id} />}
+              </div>
             </div>
             <div class="pz__side">
               <Aura kind="ondas" x="50%" y="110%" o={1} only="d" />
@@ -1347,8 +1357,8 @@ const relItems: any[] = relS ? builtRelated(C.relacionados?.items, { self: P.url
           {c.footer && (
             <p class="svc-faq__foot t-small" data-reveal set:html={annotateFigures(c.footer).replace(SITE.email, `<a href="mailto:${SITE.email}">${SITE.email}</a>`)} />
           )}
-          {/* Landing de anuncios: una sola acción (cotizar), sin salida a WhatsApp (Rik Landeros, 2026-12-04) */}
-          {!ads && <div class="svc-faq__cta" data-reveal><Btn variant="ghost" href={wa(C.hero)} label={C.hero?.ctaSecondary?.label ?? 'Escríbele a Kain'} /></div>}
+          {/* Landing de anuncios: el botón de WhatsApp solo sale con "whatsapp": true en sitemap.json (adsWa) */}
+          {waShow && <div class="svc-faq__cta" data-reveal><Btn variant="ghost" href={wa(C.hero)} label={waText(C.hero)} /></div>}
         </Fragment>
         <Aura kind="ondas" x="50%" o={1} only="m" sticky />
         <FAQAccordion ids={c.faqIds ?? []} extra={c.faqExtra} glass id={`${s.id}-list`} label={c.h2?.text ?? 'Preguntas frecuentes'} />
@@ -1382,7 +1392,7 @@ const relItems: any[] = relS ? builtRelated(C.relacionados?.items, { self: P.url
         {c.lede && <Copy text={c.lede} as="p" class="t-lede t-lede--2" />}
         <div class="ctas">
           <Btn variant="primary" cotizar data-section={s.id} label={primaryLabel(c)} micro />
-          {!ads && <Btn variant="ghost" href={wa(c.ctaSecondary ? c : C.hero)} label={c.ctaSecondary?.label ?? 'Escríbele a Kain'} />}
+          {waShow && <Btn variant="ghost" href={wa(c.ctaSecondary ? c : C.hero)} label={waText(c.ctaSecondary ? c : C.hero)} />}
         </div>
         {/* c.micro repetiría la microcopia del primario (_comun.cta.micro) o el lede: solo se imprime si dice otra cosa
             (y nunca la microcopia heredada de la Discovery: «30 minutos por Google Meet»). */}

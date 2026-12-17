@@ -43,7 +43,18 @@ const prod = import.meta.env.PROD;
       var q = function () { q.q.push(arguments); };
       q.q = [];
       window.oaiq = q;
-      window.oaiq('init', { pixelId: id });
+      /* Referencia del clic del anuncio («oppref»). El archivo de OpenAI la guarda en la cookie __oppref; aquí además se
+         guarda en sessionStorage en cuanto llega, y si en otra página de la misma visita la cookie no está (navegador que
+         la bloqueó, o la persona cambió de página antes de que cargara el archivo), se le pasa a `init`, que es el camino
+         que da el propio archivo para eso. Con cookie presente no se toca: puede ser de un clic más reciente. */
+      var ref = '';
+      try {
+        var enUrl = new URLSearchParams(location.search).get('oppref');
+        if (enUrl) sessionStorage.setItem('ingeniak-oppref', enUrl.slice(0, 512));
+        else if (!/(?:^|;\s*)__oppref=[^;]/.test(document.cookie)) ref = sessionStorage.getItem('ingeniak-oppref') || '';
+      } catch (e) { ref = ''; }
+      if (ref) window.oaiq('init', { pixelId: id, oppref: ref });
+      else window.oaiq('init', { pixelId: id });
       window.oaiq('measure', 'page_viewed', { type: 'contents' });
 
       var pedido = false;
@@ -55,7 +66,7 @@ const prod = import.meta.env.PROD;
         s.src = 'https://bzrcdn.openai.com/sdk/oaiq.min.js';
         document.head.appendChild(s);
       }
-      if (/[?&]oppref=/.test(location.search) || document.readyState === 'complete') cargar();
+      if (/[?&]oppref=/.test(location.search) || ref || document.readyState === 'complete') cargar();
       else window.addEventListener('load', cargar, { once: true });
 
       /* Evento estándar; con identificador, lleva el mismo `event_id` que mandó el servidor. */
